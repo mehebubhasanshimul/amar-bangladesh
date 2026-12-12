@@ -135,10 +135,50 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
     .ab-tag-cooperation{background:#123528;color:#8fe3bd}
     .ab-tag-dispute{background:#3d1620;color:#ffb3bc}
   }
-</style></head><body><div id="progress"></div><div id="cursorGlow"></div><div id="intro"><div><div class="flag"></div><p style="text-align:center;margin-top:16px;font-weight:900">আমার বাংলাদেশ • Future 2030</p></div></div>
+</style>
+<style id="perf-ui-v6">
+/* v6 performance + app UI */
+html{scroll-padding-top:76px}
+body{font-size:17px;line-height:1.65;padding-bottom:0}
+section{padding:56px 18px}
+section h2{line-height:1.25}.lead{font-size:17px;line-height:1.7}
+.card p{font-size:15.5px;line-height:1.65}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.reveal.vis{opacity:1;transform:none}
+#intro{display:none!important}
+nav{background:rgba(4,18,13,.94)}
+.stat,.modal{backdrop-filter:none}
+input[type=search]{position:sticky;top:66px;z-index:20;background:#0a2a1ef2;box-shadow:0 10px 28px #0008}
+.skel{border-radius:20px;min-height:118px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(255,255,255,.05) 40%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.05) 60%);background-size:220% 100%;animation:shimmer 1.15s linear infinite}
+@keyframes shimmer{to{background-position:-220% 0}}
+.loadnote{grid-column:1/-1;text-align:center;padding:8px;font-weight:800;color:#b7ffd2}
+.emptybox{grid-column:1/-1;text-align:center;padding:26px 16px;border:1px dashed var(--line);border-radius:20px;background:rgba(255,255,255,.04)}
+.morebtn{grid-column:1/-1;justify-self:center;padding:12px 26px;font-size:16px}
+#bottomNav{display:none}
+#backTop{position:fixed;right:16px;bottom:92px;z-index:60;width:48px;height:48px;padding:0;font-size:20px;display:none;background:#006a4ee8;box-shadow:0 12px 30px #000a}
+#backTop.show{display:block}
+@media(max-width:760px){
+ html{scroll-behavior:auto}
+ body{font-size:16.5px;padding-bottom:76px}
+ nav{padding:10px 12px;backdrop-filter:none}
+ section{padding:44px 14px}
+ .hero{min-height:92svh;padding-top:92px}
+ .card{padding:17px}.card:hover{transform:none}
+ .stat{backdrop-filter:none;min-width:calc(50% - 8px)}
+ input[type=search]{top:58px}
+ #bottomNav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;top:auto;left:10px;right:10px;bottom:10px;z-index:70;background:rgba(4,26,18,.96);border:1px solid #00c85355;border-radius:22px;padding:7px 4px;box-shadow:0 18px 44px #000c}
+ #bottomNav a{display:block;color:#dff;text-decoration:none;text-align:center;font-size:12px;font-weight:800;padding:7px 2px;border-radius:15px;line-height:1.25}
+ #bottomNav a span{display:block;font-size:20px}
+ #bottomNav a.active{background:linear-gradient(135deg,var(--dg),var(--g));color:#fff}
+ body:before{animation:none}
+ .emo{animation-duration:3s}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.skel{animation:none}}
+</style><noscript><style>#intro{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head><body><div id="progress"></div><div id="cursorGlow"></div><div id="intro"><div><div class="flag"></div><p style="text-align:center;margin-top:16px;font-weight:900">আমার বাংলাদেশ • Future 2030</p></div></div>
 <nav><div class="logo">🇧🇩 আমার <b>বাংলাদেশ</b></div><a href="#map" data-i="map"></a><a href="#districts" data-i="districts"></a><a href="#history" data-i="history"></a><a href="#culture" data-i="culture"></a><a href="#tour" data-i="tour"></a><a href="#numbers" data-i="numbers"></a><a href="#admin" data-i="admin"></a><a href="#education" data-i="education"></a><a href="#health" data-i="health"></a><a href="#transport" data-i="transport"></a><a href="#records" data-i="records"></a><a href="#explorer">🧭 থানা-গ্রাম</a><a href="#war">⚔️ মুক্তিযুদ্ধ</a><a href="#india">🤝 ভারত সম্পর্ক</a><a href="#database">🗄️ ডেটাবেস</a><a href="#quran">📖 কুরআন-হাদিস</a><a href="#resources">🇧🇩 রিসোর্স</a><a href="#guide" data-i="guide"></a><div class="sp"></div><button id="bnBtn" class="on">বাংলা</button><button id="enBtn">English</button></nav>
 
-<header class="hero"><canvas id="scene"></canvas><div class="in">
+<header class="hero" id="top"><canvas id="scene"></canvas><div class="in">
 <div class="flag"></div>
 <h1 id="hTitle"></h1><p class="sub" id="hSub"></p>
 <div class="stats">
@@ -226,7 +266,7 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
 <section id="explorer" class="reveal"><h2>🧭 <span class="grad-anim">থানা • ইউনিয়ন • গ্রাম</span> এক্সপ্লোরার</h2>
 <p class="lead" id="expLead"></p>
 <input type="search" id="expQ" placeholder="থানা / উপজেলা / ইউনিয়ন / গ্রাম / জেলা খুঁজুন…">
-<div class="grid explorer-results" id="expGrid"></div>
+<div class="grid explorer-results" id="expGrid"><div class="emptybox">🧭 এলাকার নাম লিখে খুঁজুন, অথবা এই অংশে এলেই ডেটা লোড হবে।</div></div>
 <p class="note">পূর্ণ তালিকার অফিসিয়াল উৎস: <a class="ext" target="_blank" rel="noopener" href="https://bangladesh.gov.bd">bangladesh.gov.bd</a> • <a class="ext" target="_blank" rel="noopener" href="https://lgd.gov.bd">lgd.gov.bd</a> • <a class="ext" target="_blank" rel="noopener" href="https://nilg.gov.bd">nilg.gov.bd</a></p></section>
 
 <section id="war" class="reveal"><h2>⚔️ <span class="grad-anim">মুক্তিযুদ্ধের ইতিহাস</span> ১৯৪৮–১৯৭১</h2>
@@ -240,13 +280,13 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
 <p class="lead">এক সার্চে সব — ইউনিয়ন, হাসপাতাল, কলেজ-মাদ্রাসা, বিশ্ববিদ্যালয়, ব্যাংক শাখা, পোস্টকোড, নির্বাচনী আসন, ট্রেন, থানা, মাছ, ঐতিহ্য আরও অনেক। One search across all datasets.</p>
 <input type="search" id="uniQ" placeholder="🔎 সব খুঁজুন — যেমন: ঢাকা কলেজ, সোনালী ব্যাংক, ১০০০, পঞ্চগড়-১, ইলিশ…">
 <div id="uniChips" style="margin:12px 0;display:flex;gap:8px;flex-wrap:wrap"></div>
-<div class="grid explorer-results" id="uniGrid" style="margin-top:14px"></div>
+<div class="grid explorer-results" id="uniGrid" style="margin-top:14px"><div class="emptybox">🔎 উপরে নাম লিখুন বা ক্যাটাগরি বেছে নিন — শুধু দরকারি ডেটাই লোড হবে।</div></div>
 <div class="grid" id="dbCats" style="margin-top:16px"></div>
 <p style="font-size:10px;opacity:.45;margin-top:6px">Data: <a style="color:inherit" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database">open dataset (MIT)</a></p></section>
 <section id="quran" class="reveal"><h2>📖 <span class="grad-anim">কুরআন ও হাদিস</span></h2>
 <p class="lead">পবিত্র কুরআনের বাংলা অনুবাদ (মুহিউদ্দিন খান) আরবিসহ — ১১৪ সূরা, ৬,২৩৬ আয়াত। সহীহ বুখারী ও মুসলিমের বাংলা হাদিস অধ্যায় অনুযায়ী পড়ুন।</p>
 <input type="search" id="surahQ" placeholder="সূরা খুঁজুন — যেমন: ফাতিহা, বাকারা, 36…">
-<div class="grid explorer-results" id="surahGrid" style="margin-top:14px"></div>
+<div class="grid explorer-results" id="surahGrid" style="margin-top:14px"><div class="emptybox">📖 এই অংশে এলেই সূরার তালিকা আসবে।</div></div>
 <div id="ayahBox" style="margin-top:16px"></div>
 <h3 style="margin-top:26px">📚 হাদিস — সহীহ বুখারী ও সহীহ মুসলিম (বাংলা)</h3>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="chipbtn" onclick="hadithBook('bukhari')">সহীহ বুখারী</button><button class="chipbtn" onclick="hadithBook('muslim')">সহীহ মুসলিম</button></div>
@@ -265,6 +305,13 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
 <footer><div style="font-size:22px;font-weight:900">আমার বাংলাদেশ • Amar Bangladesh</div>
 <p style="margin:8px 0">POWERED BY CYBER TEAM HELP</p><p>Developed by <b>MEHEBUB HASAN SHIMUL</b></p><p style="font-size:10px;opacity:.45">Data: <a style="color:inherit" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database">open dataset (MIT)</a> • <a style="color:inherit" target="_blank" rel="noopener" href="https://github.com/nuhil/bangladesh-geocode">geocode</a></p></footer>
 
+<nav id="bottomNav" aria-label="মোবাইল নেভিগেশন">
+<a href="#top" data-sec="top"><span>🏠</span>হোম</a>
+<a href="#map" data-sec="map"><span>🗺️</span>মানচিত্র</a>
+<a href="#districts" data-sec="districts"><span>🏙️</span>জেলা</a>
+<a href="#database" data-sec="database"><span>🔎</span>সার্চ</a>
+<a href="#quran" data-sec="quran"><span>📖</span>কুরআন</a>
+</nav><button id="backTop" aria-label="উপরে যান" title="উপরে যান">↑</button>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 
 <script>
@@ -1683,7 +1730,7 @@ $('filters').innerHTML=divs.map(d=>`<button class="${d==divFilter?'on':''}" oncl
 function renderDistricts(){const q=$('q').value.toLowerCase();
 const list=DISTRICTS.filter(d=>(divFilter=='All'||d.div==divFilter)&&(d.en.toLowerCase().includes(q)||d.bn.includes(q)));
 $('dgrid').innerHTML=list.map(d=>{const i=DISTRICTS.indexOf(d);return `<div class="card" onclick="openDist(${i})" style="cursor:pointer"><span class="tag">${lang=='bn'?DIVBN[d.div]:d.div}</span><h3>${lang=='bn'?d.bn:d.en}</h3><p>${lang=='bn'?d.famous_bn:d.famous_en}</p><p style="margin-top:8px;opacity:.7">📍 ${d.spots.slice(0,2).join(' • ')}</p></div>`}).join('')||'<p>—</p>'}
-$('q').oninput=renderDistricts;
+let _dq;$('q').oninput=()=>{clearTimeout(_dq);_dq=setTimeout(renderDistricts,160)};
 function openDist(i){const d=DISTRICTS[i],bn=lang=='bn';
 $('mbox').innerHTML=`<button style="float:right" onclick="modal.classList.remove('open')">✕</button>
 <span class="tag">${bn?DIVBN[d.div]:d.div} ${bn?'বিভাগ':'Division'}</span>
@@ -1798,17 +1845,17 @@ $('recgrid').innerHTML=V2.records.map(cardHTML).join('');
 }
 
 /* counters + reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');
-e.target.querySelectorAll('[data-count]').forEach(el=>{if(el.closest('#numgrid'))return;const end=+el.dataset.count;let n=0;const iv=setInterval(()=>{n+=Math.ceil(end/40);if(n>=end){n=end;clearInterval(iv)}el.textContent=(lang=='bn'?n.toLocaleString('bn-BD'):n)},30)})}}),{threshold:.15});
-document.querySelectorAll('.reveal,.hero').forEach(e=>io.observe(e));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);
+e.target.querySelectorAll('[data-count]').forEach(el=>{if(el.closest('#numgrid'))return;const end=+el.dataset.count;let n=0;const iv=setInterval(()=>{n+=Math.ceil(end/40);if(n>=end){n=end;clearInterval(iv)}el.textContent=(lang=='bn'?n.toLocaleString('bn-BD'):n)},30)})}}),{threshold:0,rootMargin:'0px 0px -4% 0px'});
+document.querySelectorAll('.reveal,.hero').forEach(e=>io.observe(e));setTimeout(()=>document.querySelectorAll('.reveal:not(.vis)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('vis')}),900);setTimeout(()=>document.querySelectorAll('.reveal').forEach(e=>e.classList.add('vis')),3500);
 /* animated hero scene: sky, sun, river, boat, birds, particles */
 const cv=$('scene'),ctx=cv.getContext('2d');let W,H,t=0;
-function rs(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio}addEventListener('resize',rs);rs();
-const parts=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:Math.random()*2+1,v:Math.random()*.0006+.0002}));
-function draw(){t+=.008;const d=devicePixelRatio;
+let DPR=1;function rs(){DPR=Math.min(devicePixelRatio||1,innerWidth<760?1:1.5);W=cv.width=cv.offsetWidth*DPR;H=cv.height=cv.offsetHeight*DPR}let _rsT;addEventListener('resize',()=>{clearTimeout(_rsT);_rsT=setTimeout(rs,180)});rs();
+const parts=Array.from({length:innerWidth<760?30:55},()=>({x:Math.random(),y:Math.random(),s:Math.random()*2+1,v:Math.random()*.0006+.0002}));
+let heroVisible=true,rafId=0;function draw(){rafId=0;if(!heroVisible||document.hidden)return;t+=.008;const d=DPR;
 let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#031a12');sky.addColorStop(.55,'#065f46');sky.addColorStop(.72,'#0e7490');sky.addColorStop(1,'#082f49');
 ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-ctx.fillStyle='#f42a41';ctx.shadowColor='#f42a41';ctx.shadowBlur=60*d;ctx.beginPath();ctx.arc(W*.78,H*.26,54*d,0,7);ctx.fill();ctx.shadowBlur=0;
+ctx.fillStyle='#f42a41';ctx.shadowColor='#f42a41';ctx.shadowBlur=24*d;ctx.beginPath();ctx.arc(W*.78,H*.26,54*d,0,7);ctx.fill();ctx.shadowBlur=0;
 ctx.fillStyle='#064e3b';ctx.beginPath();ctx.moveTo(0,H*.68);for(let x=0;x<=W;x+=40*d)ctx.lineTo(x,H*.68-Math.sin(x*.004/d+t)*14*d-30*d);ctx.lineTo(W,H*.78);ctx.lineTo(0,H*.78);ctx.fill();
 let wat=ctx.createLinearGradient(0,H*.76,0,H);wat.addColorStop(0,'#0ea5b7');wat.addColorStop(1,'#083344');ctx.fillStyle=wat;ctx.fillRect(0,H*.76,W,H*.24);
 ctx.strokeStyle='rgba(255,255,255,.35)';for(let i=0;i<26;i++){const y=H*.78+((i*37)%(H*.2)),x=((i*173+t*900*d)%(W+200*d))-100*d;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+60*d,y);ctx.stroke()}
@@ -1820,7 +1867,7 @@ ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2*d;
 for(let i=0;i<7;i++){const fx=((i*.17+t*.02)%1.2-.1)*W,fy=H*(.14+(i%3)*.05)+Math.sin(t*3+i)*6*d,w=12*d+Math.sin(t*8+i)*4*d;
 ctx.beginPath();ctx.moveTo(fx-w,fy);ctx.quadraticCurveTo(fx,fy-w*.6,fx,fy);ctx.quadraticCurveTo(fx,fy-w*.6,fx+w,fy);ctx.stroke()}
 parts.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=1;ctx.fillStyle='rgba(255,220,120,.8)';ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.s*d,0,7);ctx.fill()});
-requestAnimationFrame(draw)}draw();
+rafId=requestAnimationFrame(draw)}function kickDraw(){if(!rafId&&heroVisible&&!document.hidden)rafId=requestAnimationFrame(draw)}new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;kickDraw()}).observe(cv);document.addEventListener('visibilitychange',kickDraw);draw();
 render();
 </script><script>
 // Coordinate formula (viewBox 0 0 600 700, same mapping used for the outline above):
@@ -2209,83 +2256,126 @@ if (typeof module !== 'undefined' && module.exports) {
 }
 
 // ===== v3 renderers =====
+let warDone=false,indiaDone=false;
 function renderV3(){const bn=lang=='bn';
- const totalUpa=Object.values(UPAZILAS).reduce((a,v)=>a+v.length,0);
- $('expLead').textContent=bn?`এই ডেটাবেসে এখন ${totalUpa}টি উপজেলা/থানার নাম ও ${NOTABLE_UNIONS_VILLAGES.length}টি বিখ্যাত ইউনিয়ন/গ্রাম আছে। পূর্ণ ৪,৫৭১ ইউনিয়ন ও প্রায় ৮৭,০০০ গ্রামের তথ্য ধাপে ধাপে যোগ হচ্ছে।`:`${totalUpa} upazila/thana names and ${NOTABLE_UNIONS_VILLAGES.length} notable unions/villages so far; full database is being added in phases.`;
- renderExplorer(); renderMapDots();
- try{$('warMount').innerHTML=renderWarSection();}catch(e){}
- try{$('indiaMount').innerHTML=renderIndiaSection();}catch(e){}
+ if(!GEO)$('expLead').textContent=bn?'থানা, উপজেলা ও ইউনিয়নের নাম খুঁজুন। এই অংশে এলে বা সার্চে চাপ দিলেই ডেটা লোড হবে।':'Search thana, upazila and union names. Data loads only when you reach this section or tap search.';
+ renderMapDots();
+ if(warDone)try{$('warMount').innerHTML=renderWarSection();}catch(e){}
+ if(indiaDone)try{$('indiaMount').innerHTML=renderIndiaSection();}catch(e){}
 }
 let GEO=null,HOSP=null;
-fetch('data/geo.json').then(r=>r.json()).then(g=>{GEO=g;renderExplorer();
- $('expLead').textContent=lang=='bn'?`আসল উন্মুক্ত ডেটা: ${g.divisions.length} বিভাগ • ${g.districts.length} জেলা • ${g.upazilas.length} উপজেলা/থানা • ${g.unions.length.toLocaleString('bn-BD')} ইউনিয়ন — নাম লিখে খুঁজুন।`:`Real open data: ${g.divisions.length} divisions, ${g.districts.length} districts, ${g.upazilas.length} upazilas, ${g.unions.length} unions.`;}).catch(()=>{});
+const _cache={};
+function loadJSON(u){if(!_cache[u])_cache[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete _cache[u];throw e});return _cache[u]}
+function skeleton(el,msg){el.innerHTML='<div class="loadnote">⏳ '+(msg||'লোড হচ্ছে…')+'</div><div class="skel"></div><div class="skel"></div><div class="skel"></div>'}
+function loadError(el,retryFn){el.innerHTML='<div class="emptybox">😕 ডেটা লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।<br><br><button class="chipbtn" id="retryBtn">🔄 আবার চেষ্টা</button></div>';const b=el.querySelector('#retryBtn');if(b)b.onclick=retryFn}
+let geoLoading=false;
+function ensureGeo(){if(GEO)return Promise.resolve(GEO);if(geoLoading)return geoLoading;
+ skeleton($('expGrid'),'এলাকার ডেটা লোড হচ্ছে…');
+ geoLoading=loadJSON('data/geo.json').then(g=>{GEO=g;geoLoading=false;
+  $('expLead').textContent=lang=='bn'?`আসল উন্মুক্ত ডেটা: ${g.divisions.length} বিভাগ • ${g.districts.length} জেলা • ${g.upazilas.length} উপজেলা/থানা • ${g.unions.length.toLocaleString('bn-BD')} ইউনিয়ন — নাম লিখে খুঁজুন।`:`Real open data: ${g.divisions.length} divisions, ${g.districts.length} districts, ${g.upazilas.length} upazilas, ${g.unions.length} unions.`;
+  renderExplorer();return g}).catch(e=>{geoLoading=false;loadError($('expGrid'),ensureGeo);throw e});
+ return geoLoading}
+let expLimit=50;
 function renderExplorer(){const q=($('expQ').value||'').trim().toLowerCase();let out=[];
- if(GEO){const D=GEO.districts,U=GEO.upazilas,V=GEO.divisions;
-  GEO.unions.forEach(u=>{const up=U[u[2]],d=D[up[2]];if(!q||u[0].includes(q)||u[1].toLowerCase().includes(q)||up[0].includes(q)||d[0].includes(q))out.push({t:u[0]+' ইউনিয়ন',s:`${V[d[2]][0]} বিভাগ › ${d[0]} জেলা › ${up[0]} উপজেলা › ${u[0]} (${u[1]})`});});
-  if(q)U.forEach(u=>{const d=D[u[2]];if(u[0].includes(q)||u[1].toLowerCase().includes(q))out.unshift({t:u[0]+' উপজেলা',s:`${V[d[2]][0]} বিভাগ › ${d[0]} জেলা › ${u[0]} (${u[1]})`});});
- }else{for(const [dist,list] of Object.entries(UPAZILAS))for(const u of list)if(!q||u.includes(q))out.push({t:u,s:dist+' জেলা • উপজেলা/থানা'});}
- $('expGrid').innerHTML=out.slice(0,120).map(o=>`<div class="card"><h3><span class="emo">📍</span> ${o.t}</h3><p>${o.s}</p></div>`).join('')||'<p>—</p>';
+ if(!GEO){if(q||expTouched)ensureGeo().catch(()=>{});return}
+ const D=GEO.districts,U=GEO.upazilas,V=GEO.divisions;
+ for(const u of GEO.unions){const up=U[u[2]],d=D[up[2]];
+  if(!q||u[0].includes(q)||u[1].toLowerCase().includes(q)||up[0].includes(q)||d[0].includes(q)){out.push({t:u[0]+' ইউনিয়ন',s:`${V[d[2]][0]} বিভাগ › ${d[0]} জেলা › ${up[0]} উপজেলা › ${u[0]} (${u[1]})`});if(out.length>=expLimit+1)break}}
+ if(q){const pre=[];for(const u of U){const d=D[u[2]];if(u[0].includes(q)||u[1].toLowerCase().includes(q))pre.push({t:u[0]+' উপজেলা',s:`${V[d[2]][0]} বিভাগ › ${d[0]} জেলা › ${u[0]} (${u[1]})`})}out=pre.concat(out)}
+ const page=out.slice(0,expLimit);
+ $('expGrid').innerHTML=(page.map(o=>`<div class="card"><h3><span class="emo">📍</span> ${o.t}</h3><p>${o.s}</p></div>`).join('')||'<div class="emptybox">কিছু পাওয়া যায়নি — অন্য নামে খুঁজুন।</div>')
+  +(out.length>expLimit?'<button class="morebtn" onclick="expLimit+=50;renderExplorer()">আরো দেখুন ↓</button>':'');
 }
-// ===== Universal search across all datasets =====
-let UNI=[],uniCat='all';
+let expTouched=false;
+// ===== Universal search across all datasets (lazy, per-category) =====
+let UNI=[],uniCat='all',uniLimit=50;
 const CATS=[['all','🌐 সব'],['geo','📍 এলাকা'],['hosp','🏥 হাসপাতাল'],['edu','🎓 শিক্ষা'],['bank','🏦 ব্যাংক'],['post','✉️ পোস্টকোড'],['vote','🗳️ নির্বাচন'],['trans','🚆 পরিবহন'],['emg','🚨 জরুরি'],['misc','🌿 প্রকৃতি ও অন্যান্য']];
+const CAT_COUNTS={geo:5099,hosp:3590,edu:12595,bank:8756,post:1349,vote:363,trans:94,emg:157,misc:157};
+const CAT_FILES={geo:'data/geo.json',hosp:'data/hospitals.json',edu:'data/education.json',bank:'data/banks.json',post:'data/postcodes.json',vote:'data/elections.json',trans:'data/transport.json',emg:'data/emergency.json',misc:'data/misc.json'};
+const loadedCats=new Set(),loadingCats=new Map();
 function uniAdd(cat,icon,t,s){UNI.push({cat,icon,t,s,k:(t+' '+s).toLowerCase()})}
-function renderChips(){$('uniChips').innerHTML=CATS.map(c=>`<button class="chipbtn" style="${uniCat==c[0]?'outline:2px solid #34d399':''}" onclick="uniCat='${c[0]}';renderChips();renderUni()">${c[1]}</button>`).join('')}
-function renderUni(){const q=($('uniQ').value||'').trim().toLowerCase();
- if(!UNI.length){$('uniGrid').innerHTML='<p>ডেটা লোড হচ্ছে…</p>';return}
- const out=UNI.filter(u=>(uniCat=='all'||u.cat==uniCat)&&(!q||u.k.includes(q))).slice(0,80);
- $('uniGrid').innerHTML=out.map(u=>`<div class="card"><h3><span class="emo">${u.icon}</span> ${u.t}</h3><p>${u.s}</p></div>`).join('')||'<p>কিছু পাওয়া যায়নি — অন্য নামে খুঁজুন।</p>'}
-function loadJSON(u){return fetch(u).then(r=>r.json()).catch(()=>null)}
-Promise.all([loadJSON('data/geo.json'),loadJSON('data/hospitals.json'),loadJSON('data/education.json'),loadJSON('data/banks.json'),loadJSON('data/postcodes.json'),loadJSON('data/elections.json'),loadJSON('data/transport.json'),loadJSON('data/emergency.json'),loadJSON('data/misc.json')]).then(([g,h,ed,bk,pc,el,tr,em,mi])=>{
- if(g){const D=g.districts,V=g.divisions,U=g.upazilas;
-  g.unions.forEach(u=>{const up=U[u[2]],d=D[up[2]];uniAdd('geo','📍',u[0]+' ইউনিয়ন',`${V[d[2]][0]} › ${d[0]} › ${up[0]} (${u[1]})`)});
-  U.forEach(u=>{const d=D[u[2]];uniAdd('geo','🧭',u[0]+' উপজেলা',`${V[d[2]][0]} › ${d[0]} (${u[1]})`)});
-  D.forEach(d=>uniAdd('geo','🏙️',d[0]+' জেলা',`${V[d[2]][0]} বিভাগ (${d[1]})`));}
- if(h)h.hospitals.forEach(x=>uniAdd('hosp','🏥',x[0],`${x[1]} • ${x[2]} • ${x[3]}${x[4]?' • '+x[4]+' শয্যা':''}${x[5]?' • 📞 '+x[5]:''}`));
- if(ed){const tn={college:'কলেজ',dakhil_madrasa:'দাখিল মাদ্রাসা',school_and_college:'স্কুল ও কলেজ',school:'স্কুল'};
-  ed.institutions.forEach(x=>uniAdd('edu','🎓',x[0],`${tn[x[4]]||x[4]} • ${x[3]}, ${x[2]} • EIIN ${x[5]} (${x[1]})`));
-  ed.universities.forEach(x=>uniAdd('edu','🏛️',x[0],`বিশ্ববিদ্যালয় (${x[1]=='public'?'সরকারি':'বেসরকারি'})${x[2]?' • প্রতিষ্ঠা '+x[2]:''} ${x[3]}`));}
- if(bk){bk.branches.forEach(x=>uniAdd('bank','🏦',x[0]+' — '+x[1],`${x[2]} জেলা • রাউটিং ${x[3]}`));
-  bk.mfs.forEach(x=>uniAdd('bank','📱',x[0],`মোবাইল ব্যাংকিং • ${x[1]} • হটলাইন ${x[2]}`));}
- if(pc)pc.postcodes.forEach(x=>uniAdd('post','✉️',x[0]+' — '+x[3],`${x[1]} • ${x[2]} জেলা • পোস্টকোড ${x[3]}`));
- if(el){el.constituencies.forEach(x=>uniAdd('vote','🗳️',x[0],`জাতীয় সংসদ আসন (${x[1]}) • ভোটার ${Number(x[2]).toLocaleString('bn-BD')}`));
-  el.parties.forEach(x=>uniAdd('vote','🏳️',x[0],`নিবন্ধিত রাজনৈতিক দল • প্রতীক: ${x[1]}`));}
- if(tr){tr.stations.forEach(x=>uniAdd('trans','🚉',x[0]+' রেলস্টেশন',`${x[2]} জেলা • ${x[3]} (${x[1]})`));
-  tr.trains.forEach(x=>uniAdd('trans','🚆',x[0],`আন্তঃনগর ট্রেন • ${x[2]} → ${x[3]} • ছাড়ে ${x[4]}${x[5]?' • বন্ধ: '+x[5]:''}`));
-  tr.airports.forEach(x=>uniAdd('trans','✈️',x[0],`${x[2]} • ${x[3]} (${x[1]})`));
-  tr.bus.forEach(x=>uniAdd('trans','🚌',x[0],`বাস রুট • ${x[1]} কিমি • প্রায় ${x[2]} ঘণ্টা`));
-  tr.launch.forEach(x=>uniAdd('trans','⛴️',x[0],`লঞ্চ রুট • প্রায় ${x[1]} ঘণ্টা`));}
- if(em){em.police.forEach(x=>uniAdd('emg','👮',x[0],`থানা • ${x[2]} (${x[1]})`));
-  em.fire.forEach(x=>uniAdd('emg','🚒',x[0],`ফায়ার স্টেশন • ${x[2]}${x[3]?' • 📞 '+x[3]:''}`));
-  em.hotlines.forEach(x=>uniAdd('emg','☎️',x[0]+' — '+x[1],x[2]));}
- if(mi){mi.fish.forEach(x=>uniAdd('misc','🐟',x[0],`মাছ (${x[1]}) • ${x[2]} • IUCN: ${x[3]}`));
-  mi.parks.forEach(x=>uniAdd('misc','🌳',x[0],`${x[2]} • ${x[1]}${x[3]?' • প্রতিষ্ঠা '+x[3]:''}`));
-  mi.rivers.forEach(x=>uniAdd('misc','🌊',x[0]+' নদী',`${x[1]} • বাংলাদেশে ${x[2]} কিমি`));
-  mi.cyclones.forEach(x=>uniAdd('misc','🌀','ঘূর্ণিঝড় '+x[0],`${x[1]} • বাতাস ${x[2]} কিমি/ঘণ্টা`));
-  mi.power.forEach(x=>uniAdd('misc','⚡',x[0],`বিদ্যুৎকেন্দ্র • ${x[1]} • ${x[2]} MW • ${x[3]}`));
-  mi.ports.forEach(x=>uniAdd('misc','⚓',x[0],`${x[1]} • ${x[2]}`));
-  mi.highways.forEach(x=>uniAdd('misc','🛣️',x[0]+' '+x[1],`মহাসড়ক • ${x[2]} কিমি`));
-  mi.bridges.forEach(x=>uniAdd('misc','🌉',x[0],`${x[1]} • চালু ${x[2]} • ${x[3]} মিটার`));
-  mi.heritage.forEach(x=>uniAdd('misc','🏛️',x[0],`${x[3]} • ${x[2]} (${x[1]})`));
-  mi.ministries.forEach(x=>uniAdd('misc','🏢',x[0],`মন্ত্রণালয় (${x[1]})${x[2]?' • হটলাইন '+x[2]:''}`));
-  mi.services.forEach(x=>uniAdd('misc','🖥️',x[0],`${x[1]}${x[2]?' • হেল্পলাইন '+x[2]:''}`));
-  mi.acts.forEach(x=>uniAdd('misc','⚖️',x[0],`আইন • ${x[1]} • ${x[2]}`));}
- renderChips();renderUni();renderDbCats();
-});
-function renderDbCats(){const n=c=>UNI.filter(u=>u.cat==c).length.toLocaleString('bn-BD');
+function buildCat(cat,d){
+ if(cat=='geo'&&d){GEO=GEO||d;const D=d.districts,V=d.divisions,U=d.upazilas;
+  d.unions.forEach(u=>{const up=U[u[2]],dd=D[up[2]];uniAdd('geo','📍',u[0]+' ইউনিয়ন',`${V[dd[2]][0]} › ${dd[0]} › ${up[0]} (${u[1]})`)});
+  U.forEach(u=>{const dd=D[u[2]];uniAdd('geo','🧭',u[0]+' উপজেলা',`${V[dd[2]][0]} › ${dd[0]} (${u[1]})`)});
+  D.forEach(dd=>uniAdd('geo','🏙️',dd[0]+' জেলা',`${V[dd[2]][0]} বিভাগ (${dd[1]})`));}
+ if(cat=='hosp'&&d)d.hospitals.forEach(x=>uniAdd('hosp','🏥',x[0],`${x[1]} • ${x[2]} • ${x[3]}${x[4]?' • '+x[4]+' শয্যা':''}${x[5]?' • 📞 '+x[5]:''}`));
+ if(cat=='edu'&&d){const tn={college:'কলেজ',dakhil_madrasa:'দাখিল মাদ্রাসা',school_and_college:'স্কুল ও কলেজ',school:'স্কুল'};
+  d.institutions.forEach(x=>uniAdd('edu','🎓',x[0],`${tn[x[4]]||x[4]} • ${x[3]}, ${x[2]} • EIIN ${x[5]} (${x[1]})`));
+  d.universities.forEach(x=>uniAdd('edu','🏛️',x[0],`বিশ্ববিদ্যালয় (${x[1]=='public'?'সরকারি':'বেসরকারি'})${x[2]?' • প্রতিষ্ঠা '+x[2]:''} ${x[3]}`));}
+ if(cat=='bank'&&d){d.branches.forEach(x=>uniAdd('bank','🏦',x[0]+' — '+x[1],`${x[2]} জেলা • রাউটিং ${x[3]}`));
+  d.mfs.forEach(x=>uniAdd('bank','📱',x[0],`মোবাইল ব্যাংকিং • ${x[1]} • হটলাইন ${x[2]}`));}
+ if(cat=='post'&&d)d.postcodes.forEach(x=>uniAdd('post','✉️',x[0]+' — '+x[3],`${x[1]} • ${x[2]} জেলা • পোস্টকোড ${x[3]}`));
+ if(cat=='vote'&&d){d.constituencies.forEach(x=>uniAdd('vote','🗳️',x[0],`জাতীয় সংসদ আসন (${x[1]}) • ভোটার ${Number(x[2]).toLocaleString('bn-BD')}`));
+  d.parties.forEach(x=>uniAdd('vote','🏳️',x[0],`নিবন্ধিত রাজনৈতিক দল • প্রতীক: ${x[1]}`));}
+ if(cat=='trans'&&d){d.stations.forEach(x=>uniAdd('trans','🚉',x[0]+' রেলস্টেশন',`${x[2]} জেলা • ${x[3]} (${x[1]})`));
+  d.trains.forEach(x=>uniAdd('trans','🚆',x[0],`আন্তঃনগর ট্রেন • ${x[2]} → ${x[3]} • ছাড়ে ${x[4]}${x[5]?' • বন্ধ: '+x[5]:''}`));
+  d.airports.forEach(x=>uniAdd('trans','✈️',x[0],`${x[2]} • ${x[3]} (${x[1]})`));
+  d.bus.forEach(x=>uniAdd('trans','🚌',x[0],`বাস রুট • ${x[1]} কিমি • প্রায় ${x[2]} ঘণ্টা`));
+  d.launch.forEach(x=>uniAdd('trans','⛴️',x[0],`লঞ্চ রুট • প্রায় ${x[1]} ঘণ্টা`));}
+ if(cat=='emg'&&d){d.police.forEach(x=>uniAdd('emg','👮',x[0],`থানা • ${x[2]} (${x[1]})`));
+  d.fire.forEach(x=>uniAdd('emg','🚒',x[0],`ফায়ার স্টেশন • ${x[2]}${x[3]?' • 📞 '+x[3]:''}`));
+  d.hotlines.forEach(x=>uniAdd('emg','☎️',x[0]+' — '+x[1],x[2]));}
+ if(cat=='misc'&&d){d.fish.forEach(x=>uniAdd('misc','🐟',x[0],`মাছ (${x[1]}) • ${x[2]} • IUCN: ${x[3]}`));
+  d.parks.forEach(x=>uniAdd('misc','🌳',x[0],`${x[2]} • ${x[1]}${x[3]?' • প্রতিষ্ঠা '+x[3]:''}`));
+  d.rivers.forEach(x=>uniAdd('misc','🌊',x[0]+' নদী',`${x[1]} • বাংলাদেশে ${x[2]} কিমি`));
+  d.cyclones.forEach(x=>uniAdd('misc','🌀','ঘূর্ণিঝড় '+x[0],`${x[1]} • বাতাস ${x[2]} কিমি/ঘণ্টা`));
+  d.power.forEach(x=>uniAdd('misc','⚡',x[0],`বিদ্যুৎকেন্দ্র • ${x[1]} • ${x[2]} MW • ${x[3]}`));
+  d.ports.forEach(x=>uniAdd('misc','⚓',x[0],`${x[1]} • ${x[2]}`));
+  d.highways.forEach(x=>uniAdd('misc','🛣️',x[0]+' '+x[1],`মহাসড়ক • ${x[2]} কিমি`));
+  d.bridges.forEach(x=>uniAdd('misc','🌉',x[0],`${x[1]} • চালু ${x[2]} • ${x[3]} মিটার`));
+  d.heritage.forEach(x=>uniAdd('misc','🏛️',x[0],`${x[3]} • ${x[2]} (${x[1]})`));
+  d.ministries.forEach(x=>uniAdd('misc','🏢',x[0],`মন্ত্রণালয় (${x[1]})${x[2]?' • হটলাইন '+x[2]:''}`));
+  d.services.forEach(x=>uniAdd('misc','🖥️',x[0],`${x[1]}${x[2]?' • হেল্পলাইন '+x[2]:''}`));
+  d.acts.forEach(x=>uniAdd('misc','⚖️',x[0],`আইন • ${x[1]} • ${x[2]}`));}
+}
+function ensureCat(cat){
+ if(loadedCats.has(cat))return Promise.resolve();
+ if(loadingCats.has(cat))return loadingCats.get(cat);
+ const pr=loadJSON(CAT_FILES[cat]).then(d=>{buildCat(cat,d);loadedCats.add(cat);loadingCats.delete(cat)})
+  .catch(e=>{loadingCats.delete(cat);throw e});
+ loadingCats.set(cat,pr);return pr}
+let uniTouched=false;
+function ensureUni(){
+ const need=uniCat=='all'?Object.keys(CAT_FILES):[uniCat];
+ const missing=need.filter(c=>!loadedCats.has(c));
+ if(!missing.length)return Promise.resolve();
+ skeleton($('uniGrid'),'ডেটা লোড হচ্ছে…');
+ // smallest first so results appear progressively; education (2.1MB) last in "all"
+ const order=['trans','vote','emg','misc','post','geo','hosp','bank','edu'];
+ missing.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+ let chain=Promise.resolve();
+ missing.forEach(c=>{chain=chain.then(()=>ensureCat(c)).then(()=>{if(uniTouched)renderUni(true)})});
+ return chain}
+function renderChips(){$('uniChips').innerHTML=CATS.map(c=>`<button class="chipbtn" style="${uniCat==c[0]?'outline:2px solid #34d399':''}" onclick="pickCat('${c[0]}')">${c[1]}</button>`).join('')}
+function pickCat(c){uniCat=c;uniLimit=50;uniTouched=true;renderChips();
+ ensureUni().then(()=>renderUni()).catch(()=>loadError($('uniGrid'),()=>pickCat(c)))}
+const QALIAS={'সোনালী':'sonali','জনতা':'janata','অগ্রণী':'agrani','রূপালী':'rupali','ঢাকা':'dhaka','ব্র্যাক':'brac','ইসলামী':'islami','পূবালী':'pubali','উত্তরা':'uttara','যমুনা':'jamuna','মেঘনা':'meghna','পদ্মা':'padma','বিকাশ':'bkash','নগদ':'nagad','কলেজ':'college','বিশ্ববিদ্যালয়':'university','হাসপাতাল':'hospital','মাদ্রাসা':'madrasa'};
+function renderUni(partial){let q=($('uniQ').value||'').trim().toLowerCase();for(const k in QALIAS)if(q.includes(k))q=q.replace(k,QALIAS[k]);
+ if(!uniTouched&&!q)return;
+ if(!UNI.length){if(!partial)skeleton($('uniGrid'));return}
+ const out=[];
+ for(const u of UNI){if((uniCat=='all'||u.cat==uniCat)&&(!q||u.k.includes(q))){out.push(u);if(out.length>uniLimit)break}}
+ const page=out.slice(0,uniLimit);
+ $('uniGrid').innerHTML=(page.map(u=>`<div class="card"><h3><span class="emo">${u.icon}</span> ${u.t}</h3><p>${u.s}</p></div>`).join('')
+  ||(partial?'<div class="loadnote">⏳ আরো ডেটা লোড হচ্ছে…</div>':'<div class="emptybox">কিছু পাওয়া যায়নি — অন্য নামে খুঁজুন।</div>'))
+  +(out.length>uniLimit?'<button class="morebtn" onclick="uniLimit+=50;renderUni()">আরো দেখুন ↓</button>':'')
+  +(partial?'<div class="loadnote">⏳ বাকি ডেটা লোড হচ্ছে…</div>':'')}
+function renderDbCats(){
  const cats=[['📍 এলাকা','geo','geography'],['🎓 শিক্ষা','edu','education'],['🏥 হাসপাতাল','hosp','healthcare'],['🏦 ব্যাংক শাখা','bank','banking'],['✉️ পোস্টকোড','post','geography'],['🗳️ নির্বাচন','vote','elections'],['🚆 পরিবহন','trans','transport'],['🚨 জরুরি','emg','emergency'],['🌿 প্রকৃতি ও অন্যান্য','misc','fisheries']];
- $('dbCats').innerHTML=cats.map(c=>`<div class="card"><h3>${c[0]}</h3><p>সাইটে ${n(c[1])}টি রেকর্ড সার্চযোগ্য</p><p><button class="chipbtn" onclick="uniCat='${c[1]}';renderChips();renderUni();document.getElementById('uniQ').scrollIntoView({behavior:'smooth'})">সার্চ করুন</button> <a class="ext" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database/tree/main/${c[2]}">মূল ডেটা ↗</a></p></div>`).join('')}
+ $('dbCats').innerHTML=cats.map(c=>`<div class="card"><h3>${c[0]}</h3><p>সাইটে ${CAT_COUNTS[c[1]].toLocaleString('bn-BD')}টি রেকর্ড সার্চযোগ্য</p><p><button class="chipbtn" onclick="pickCat('${c[1]}');document.getElementById('uniQ').scrollIntoView({behavior:'smooth'})">সার্চ করুন</button> <a class="ext" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database/tree/main/${c[2]}">মূল ডেটা ↗</a></p></div>`).join('')}
+renderChips();renderDbCats();
 // ===== Quran & Hadith =====
 const SURAHS=[["ফাতিহা","Al-Fatiha"],["বাকারা","Al-Baqarah"],["আলে ইমরান","Aal-e-Imran"],["নিসা","An-Nisa"],["মায়িদা","Al-Ma'idah"],["আনআম","Al-An'am"],["আরাফ","Al-A'raf"],["আনফাল","Al-Anfal"],["তাওবা","At-Tawbah"],["ইউনুস","Yunus"],["হুদ","Hud"],["ইউসুফ","Yusuf"],["রাদ","Ar-Ra'd"],["ইবরাহিম","Ibrahim"],["হিজর","Al-Hijr"],["নাহল","An-Nahl"],["ইসরা","Al-Isra"],["কাহফ","Al-Kahf"],["মারইয়াম","Maryam"],["ত্বা-হা","Ta-Ha"],["আম্বিয়া","Al-Anbiya"],["হজ","Al-Hajj"],["মুমিনুন","Al-Mu'minun"],["নূর","An-Nur"],["ফুরকান","Al-Furqan"],["শুআরা","Ash-Shu'ara"],["নামল","An-Naml"],["কাসাস","Al-Qasas"],["আনকাবুত","Al-Ankabut"],["রূম","Ar-Rum"],["লুকমান","Luqman"],["সাজদা","As-Sajdah"],["আহযাব","Al-Ahzab"],["সাবা","Saba"],["ফাতির","Fatir"],["ইয়াসিন","Ya-Sin"],["সাফফাত","As-Saffat"],["সাদ","Sad"],["যুমার","Az-Zumar"],["গাফির","Ghafir"],["ফুসসিলাত","Fussilat"],["শূরা","Ash-Shura"],["যুখরুফ","Az-Zukhruf"],["দুখান","Ad-Dukhan"],["জাসিয়া","Al-Jasiyah"],["আহকাফ","Al-Ahqaf"],["মুহাম্মাদ","Muhammad"],["ফাতহ","Al-Fath"],["হুজুরাত","Al-Hujurat"],["কাফ","Qaf"],["যারিয়াত","Az-Zariyat"],["তূর","At-Tur"],["নাজম","An-Najm"],["কামার","Al-Qamar"],["রাহমান","Ar-Rahman"],["ওয়াকিয়া","Al-Waqi'ah"],["হাদিদ","Al-Hadid"],["মুজাদালা","Al-Mujadila"],["হাশর","Al-Hashr"],["মুমতাহানা","Al-Mumtahanah"],["সাফ","As-Saff"],["জুমুআ","Al-Jumu'ah"],["মুনাফিকুন","Al-Munafiqun"],["তাগাবুন","At-Taghabun"],["তালাক","At-Talaq"],["তাহরিম","At-Tahrim"],["মুলক","Al-Mulk"],["কালাম","Al-Qalam"],["হাক্কা","Al-Haqqah"],["মাআরিজ","Al-Ma'arij"],["নূহ","Nuh"],["জিন","Al-Jinn"],["মুযযাম্মিল","Al-Muzzammil"],["মুদ্দাসসির","Al-Muddassir"],["কিয়ামা","Al-Qiyamah"],["ইনসান","Al-Insan"],["মুরসালাত","Al-Mursalat"],["নাবা","An-Naba"],["নাযিয়াত","An-Nazi'at"],["আবাসা","Abasa"],["তাকভির","At-Takwir"],["ইনফিতার","Al-Infitar"],["মুতাফফিফিন","Al-Mutaffifin"],["ইনশিকাক","Al-Inshiqaq"],["বুরূজ","Al-Buruj"],["তারিক","At-Tariq"],["আলা","Al-A'la"],["গাশিয়া","Al-Ghashiyah"],["ফাজর","Al-Fajr"],["বালাদ","Al-Balad"],["শামস","Ash-Shams"],["লাইল","Al-Layl"],["দুহা","Ad-Duha"],["শারহ","Ash-Sharh"],["তিন","At-Tin"],["আলাক","Al-Alaq"],["কাদর","Al-Qadr"],["বাইয়্যিনা","Al-Bayyinah"],["যালযালা","Az-Zalzalah"],["আদিয়াত","Al-Adiyat"],["কারিয়া","Al-Qari'ah"],["তাকাসুর","At-Takasur"],["আসর","Al-Asr"],["হুমাযা","Al-Humazah"],["ফিল","Al-Fil"],["কুরাইশ","Quraysh"],["মাউন","Al-Ma'un"],["কাওসার","Al-Kawthar"],["কাফিরুন","Al-Kafirun"],["নাসর","An-Nasr"],["মাসাদ","Al-Masad"],["ইখলাস","Al-Ikhlas"],["ফালাক","Al-Falaq"],["নাস","An-Nas"]];
 let QURAN=null;
 function renderSurahs(){const q=($('surahQ').value||'').trim().toLowerCase();
  $('surahGrid').innerHTML=SURAHS.map((s,i)=>({s,i})).filter(o=>!q||o.s[0].includes(q)||o.s[1].toLowerCase().includes(q)||String(o.i+1)==q)
  .map(o=>`<div class="card" style="cursor:pointer" onclick="openSurah(${o.i})"><h3>🕌 ${o.i+1}. সূরা ${o.s[0]}</h3><p>${o.s[1]}${QURAN?' • '+QURAN.surahs[o.i].length+' আয়াত':''}</p></div>`).join('')}
-function openSurah(i){const box=$('ayahBox');box.innerHTML='<p>লোড হচ্ছে…</p>';
+function openSurah(i){const box=$('ayahBox');skeleton(box,'কুরআনের ডেটা লোড হচ্ছে…');
  const show=()=>{box.innerHTML=`<div class="card"><h3>সূরা ${SURAHS[i][0]} (${SURAHS[i][1]}) — ${QURAN.surahs[i].length} আয়াত</h3>`+
   QURAN.surahs[i].map((a,j)=>`<p style="margin:14px 0"><span dir="rtl" style="display:block;font-size:22px;line-height:1.9;text-align:right">${a[0]}</span><b>${j+1}.</b> ${a[1]}</p>`).join('')+'</div>';
   box.scrollIntoView({behavior:'smooth'})};
- if(QURAN)show();else loadJSON('data/quran.json').then(d=>{QURAN=d;renderSurahs();show()})}
+ if(QURAN)show();else loadJSON('data/quran.json').then(d=>{QURAN=d;renderSurahs();show()}).catch(()=>loadError(box,()=>openSurah(i)))}
 const HADITH_BOOKS={bukhari:{bn:'সহীহ বুখারী',chapters:97},muslim:{bn:'সহীহ মুসলিম',chapters:56}};
 let hadithMeta={};
 function hadithBook(book){const box=$('hadithChapters');box.innerHTML='<p>অধ্যায় লোড হচ্ছে…</p>';
@@ -2323,8 +2413,7 @@ function openChapter(book,ch){const d=hadithMeta[book];if(!d)return;
 ['🎉 সরকারি ছুটি','https://bangladesh.gov.bd/site/view/holidays','ছুটির তালিকা'],
 ['🧳 পর্যটন বোর্ড','https://visitbangladesh.gov.bd','Visit Bangladesh']];
  $('resGrid').innerHTML=R.map(r=>`<div class="card"><h3><a class="ext" target="_blank" rel="noopener" href="${r[1]}">${r[0]} ↗</a></h3><p>${r[2]}</p></div>`).join('')})();
-renderSurahs();
-
+let surahDone=false;
 function renderMapDots(){const svg=document.querySelector('.bd-map');if(!svg||svg.dataset.dots)return;svg.dataset.dots=1;
  const NS='http://www.w3.org/2000/svg';
  DISTRICT_COORDS.forEach(c=>{const i=DISTRICTS.findIndex(d=>d.en==c.en);
@@ -2333,10 +2422,40 @@ function renderMapDots(){const svg=document.querySelector('.bd-map');if(!svg||sv
   const tx=document.createElementNS(NS,'text');tx.setAttribute('x',c.x+7);tx.setAttribute('y',c.y+3);tx.setAttribute('class','district-label');tx.textContent=c.bn;svg.appendChild(tx);});
  svg.querySelectorAll('.division').forEach(p=>p.addEventListener('click',()=>{const m={dhaka:'Dhaka',chattogram:'Chattogram',khulna:'Khulna',rajshahi:'Rajshahi',barishal:'Barishal',sylhet:'Sylhet',rangpur:'Rangpur',mymensingh:'Mymensingh'};selectDiv(m[p.dataset.div])}));
 }
-document.addEventListener('input',e=>{if(e.target.id=='expQ')renderExplorer();if(e.target.id=='uniQ')renderUni();if(e.target.id=='surahQ')renderSurahs()});
-addEventListener('scroll',()=>{const h=document.documentElement;$('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-addEventListener('pointermove',e=>{const g=$('cursorGlow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
+let _inT={};
+document.addEventListener('input',e=>{const id=e.target.id;if(!['expQ','uniQ','surahQ'].includes(id))return;
+ clearTimeout(_inT[id]);_inT[id]=setTimeout(()=>{
+  if(id=='expQ'){expTouched=true;expLimit=50;if(GEO)renderExplorer();else ensureGeo().catch(()=>{})}
+  if(id=='uniQ'){uniTouched=true;uniLimit=50;ensureUni().then(()=>renderUni()).catch(()=>loadError($('uniGrid'),()=>{ensureUni().then(()=>renderUni())}))}
+  if(id=='surahQ'){surahDone=true;renderSurahs()}
+ },200)});
+document.addEventListener('focusin',e=>{
+ if(e.target.id=='expQ'){expTouched=true;ensureGeo().catch(()=>{})}
+ if(e.target.id=='uniQ'){uniTouched=true;ensureUni().then(()=>renderUni()).catch(()=>{})}
+ if(e.target.id=='surahQ'&&!surahDone){surahDone=true;renderSurahs()}
+});
+/* load heavy sections only when near viewport */
+const lazyIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;lazyIO.unobserve(e.target);
+ const id=e.target.id;
+ if(id=='explorer'){expTouched=true;ensureGeo().catch(()=>{})}
+ if(id=='war'&&!warDone){warDone=true;try{$('warMount').innerHTML=renderWarSection()}catch(err){}}
+ if(id=='india'&&!indiaDone){indiaDone=true;try{$('indiaMount').innerHTML=renderIndiaSection()}catch(err){}}
+ if(id=='quran'&&!surahDone){surahDone=true;renderSurahs()}
+}),{rootMargin:'600px 0px'});
+['explorer','war','india','quran'].forEach(id=>{const el=$(id);if(el)lazyIO.observe(el)});
+/* scroll: progress + back-to-top + active bottom nav, rAF-throttled */
+let _scrollTick=false;
+addEventListener('scroll',()=>{if(_scrollTick)return;_scrollTick=true;requestAnimationFrame(()=>{_scrollTick=false;
+ const h=document.documentElement;$('progress').style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';
+ $('backTop').classList.toggle('show',h.scrollTop>700);
+ let cur='top';['map','districts','database','quran'].forEach(id=>{const el=$(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id});
+ document.querySelectorAll('#bottomNav a').forEach(a=>a.classList.toggle('active',a.dataset.sec==cur));
+})},{passive:true});
+$('backTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+let _glowTick=false;
+addEventListener('pointermove',e=>{if(_glowTick||matchMedia('(pointer:coarse)').matches)return;_glowTick=true;
+ requestAnimationFrame(()=>{_glowTick=false;const g=$('cursorGlow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'})},{passive:true});
 // hook into render
 const _render=render;render=function(){_render();renderV3()};
-renderV3();setTimeout(()=>{const i=document.getElementById('intro');if(i)i.remove()},1500);
+renderV3();setTimeout(()=>{const i=document.getElementById('intro');if(i)i.remove()},700);
 </script></body></html>
