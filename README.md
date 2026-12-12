@@ -41,3 +41,10 @@
 ## ডেটা কৃতিত্ব / Data Attribution
 
 ভূগোল, হাসপাতাল ও অন্যান্য ডেটাসেট: [salman-anik/bangladesh-biggest-public-database](https://github.com/salman-anik/bangladesh-biggest-public-database) (MIT License; মূল সরকারি উৎসের কৃতিত্ব সংরক্ষিত)। `data/geo.json` (৮ বিভাগ, ৬৪ জেলা, ৪৯৪ উপজেলা, ৪,৫৪০ ইউনিয়ন), `data/hospitals.json` (৩,৫৯০ হাসপাতাল), `data/places.json`।
+
+## v5 — আরও ডেটা (2026-12-13)
+- Universal search: এলাকা, হাসপাতাল, শিক্ষা (১২,৪১০ প্রতিষ্ঠান + ১৮৫ বিশ্ববিদ্যালয়), ব্যাংক শাখা ৮,৭৫১, পোস্টকোড ১,৩৪৯, নির্বাচনী আসন ৩০০, পরিবহন, জরুরি, প্রকৃতি ও অন্যান্য।
+- Geo data cross-checked with nuhil/bangladesh-geocode: ৪৯৫ উপজেলা (আগে ৪৯৪), ৪,৫৪০ ইউনিয়ন, জেলার lat/lon।
+- 📖 কুরআন (১১৪ সূরা, ৬,২৩৬ আয়াত, বাংলা অনুবাদ মুহিউদ্দিন খান + আরবি) ও হাদিস (সহীহ বুখারী/মুসলিম বাংলা, অধ্যায়ভিত্তিক)।
+- 🇧🇩 বাংলাদেশ রিসোর্স: সরকারি সেবা ও দরকারি লিংক।
+- Data files: data/education.json, banks.json, postcodes.json, elections.json, transport.json, emergency.json, misc.json, quran.json (lazy-loaded)।

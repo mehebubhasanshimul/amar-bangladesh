@@ -136,7 +136,7 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
     .ab-tag-dispute{background:#3d1620;color:#ffb3bc}
   }
 </style></head><body><div id="progress"></div><div id="cursorGlow"></div><div id="intro"><div><div class="flag"></div><p style="text-align:center;margin-top:16px;font-weight:900">আমার বাংলাদেশ • Future 2030</p></div></div>
-<nav><div class="logo">🇧🇩 আমার <b>বাংলাদেশ</b></div><a href="#map" data-i="map"></a><a href="#districts" data-i="districts"></a><a href="#history" data-i="history"></a><a href="#culture" data-i="culture"></a><a href="#tour" data-i="tour"></a><a href="#numbers" data-i="numbers"></a><a href="#admin" data-i="admin"></a><a href="#education" data-i="education"></a><a href="#health" data-i="health"></a><a href="#transport" data-i="transport"></a><a href="#records" data-i="records"></a><a href="#explorer">🧭 থানা-গ্রাম</a><a href="#war">⚔️ মুক্তিযুদ্ধ</a><a href="#india">🤝 ভারত সম্পর্ক</a><a href="#database">🗄️ ডেটাবেস</a><a href="#guide" data-i="guide"></a><div class="sp"></div><button id="bnBtn" class="on">বাংলা</button><button id="enBtn">English</button></nav>
+<nav><div class="logo">🇧🇩 আমার <b>বাংলাদেশ</b></div><a href="#map" data-i="map"></a><a href="#districts" data-i="districts"></a><a href="#history" data-i="history"></a><a href="#culture" data-i="culture"></a><a href="#tour" data-i="tour"></a><a href="#numbers" data-i="numbers"></a><a href="#admin" data-i="admin"></a><a href="#education" data-i="education"></a><a href="#health" data-i="health"></a><a href="#transport" data-i="transport"></a><a href="#records" data-i="records"></a><a href="#explorer">🧭 থানা-গ্রাম</a><a href="#war">⚔️ মুক্তিযুদ্ধ</a><a href="#india">🤝 ভারত সম্পর্ক</a><a href="#database">🗄️ ডেটাবেস</a><a href="#quran">📖 কুরআন-হাদিস</a><a href="#resources">🇧🇩 রিসোর্স</a><a href="#guide" data-i="guide"></a><div class="sp"></div><button id="bnBtn" class="on">বাংলা</button><button id="enBtn">English</button></nav>
 
 <header class="hero"><canvas id="scene"></canvas><div class="in">
 <div class="flag"></div>
@@ -237,11 +237,25 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
 <p class="lead">সহযোগিতা ও বিরোধ — দুটোই তথ্যভিত্তিকভাবে। Cooperation and disputes, factually.</p>
 <div id="indiaMount"></div></section>
 <section id="database" class="reveal"><h2>🗄️ <span class="grad-anim">বাংলাদেশ ডেটাবেস</span></h2>
-<p class="lead">উন্মুক্ত ডেটা থেকে আসল তথ্য — ৮ বিভাগ, ৬৪ জেলা, ৪৯৪ উপজেলা, ৪,৫৪০ ইউনিয়ন, ৩,৫৯০ হাসপাতাল। Real open data, searchable below and in the explorer above.</p>
-<input type="search" id="hospQ" placeholder="🏥 হাসপাতাল খুঁজুন / Search hospitals…">
-<div class="grid explorer-results" id="hospGrid" style="margin-top:14px"></div>
+<p class="lead">এক সার্চে সব — ইউনিয়ন, হাসপাতাল, কলেজ-মাদ্রাসা, বিশ্ববিদ্যালয়, ব্যাংক শাখা, পোস্টকোড, নির্বাচনী আসন, ট্রেন, থানা, মাছ, ঐতিহ্য আরও অনেক। One search across all datasets.</p>
+<input type="search" id="uniQ" placeholder="🔎 সব খুঁজুন — যেমন: ঢাকা কলেজ, সোনালী ব্যাংক, ১০০০, পঞ্চগড়-১, ইলিশ…">
+<div id="uniChips" style="margin:12px 0;display:flex;gap:8px;flex-wrap:wrap"></div>
+<div class="grid explorer-results" id="uniGrid" style="margin-top:14px"></div>
 <div class="grid" id="dbCats" style="margin-top:16px"></div>
 <p style="font-size:10px;opacity:.45;margin-top:6px">Data: <a style="color:inherit" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database">open dataset (MIT)</a></p></section>
+<section id="quran" class="reveal"><h2>📖 <span class="grad-anim">কুরআন ও হাদিস</span></h2>
+<p class="lead">পবিত্র কুরআনের বাংলা অনুবাদ (মুহিউদ্দিন খান) আরবিসহ — ১১৪ সূরা, ৬,২৩৬ আয়াত। সহীহ বুখারী ও মুসলিমের বাংলা হাদিস অধ্যায় অনুযায়ী পড়ুন।</p>
+<input type="search" id="surahQ" placeholder="সূরা খুঁজুন — যেমন: ফাতিহা, বাকারা, 36…">
+<div class="grid explorer-results" id="surahGrid" style="margin-top:14px"></div>
+<div id="ayahBox" style="margin-top:16px"></div>
+<h3 style="margin-top:26px">📚 হাদিস — সহীহ বুখারী ও সহীহ মুসলিম (বাংলা)</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="chipbtn" onclick="hadithBook('bukhari')">সহীহ বুখারী</button><button class="chipbtn" onclick="hadithBook('muslim')">সহীহ মুসলিম</button></div>
+<div class="grid explorer-results" id="hadithChapters"></div>
+<div id="hadithBox" style="margin-top:16px"></div>
+<p style="font-size:10px;opacity:.45;margin-top:6px">Data: <a style="color:inherit" target="_blank" rel="noopener" href="https://github.com/fawazahmed0/quran-api">quran-api</a> • <a style="color:inherit" target="_blank" rel="noopener" href="https://github.com/fawazahmed0/hadith-api">hadith-api</a> (open)</p></section>
+<section id="resources" class="reveal"><h2>🇧🇩 <span class="grad-anim">বাংলাদেশ রিসোর্স</span></h2>
+<p class="lead">সরকারি সেবা, জরুরি নম্বর, নামাজের সময়, আবহাওয়া, ছুটি ও দরকারি লিংক — এক জায়গায়।</p>
+<div class="grid" id="resGrid"></div></section>
 <section id="guide" class="reveal"><h2 id="guideH"></h2><p class="lead" id="guideLead"></p>
 <div class="grid" id="ggrid"></div>
 <div class="card" style="margin-top:16px"><h3 id="phraseH"></h3><table id="phrases"></table></div>
@@ -249,7 +263,7 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
 </section>
 
 <footer><div style="font-size:22px;font-weight:900">আমার বাংলাদেশ • Amar Bangladesh</div>
-<p style="margin:8px 0">POWERED BY CYBER TEAM HELP</p><p>Developed by <b>MEHEBUB HASAN SHIMUL</b></p><p style="font-size:10px;opacity:.45">Data: <a style="color:inherit" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database">open dataset (MIT)</a></p></footer>
+<p style="margin:8px 0">POWERED BY CYBER TEAM HELP</p><p>Developed by <b>MEHEBUB HASAN SHIMUL</b></p><p style="font-size:10px;opacity:.45">Data: <a style="color:inherit" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database">open dataset (MIT)</a> • <a style="color:inherit" target="_blank" rel="noopener" href="https://github.com/nuhil/bangladesh-geocode">geocode</a></p></footer>
 
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 
@@ -2212,12 +2226,105 @@ function renderExplorer(){const q=($('expQ').value||'').trim().toLowerCase();let
  }else{for(const [dist,list] of Object.entries(UPAZILAS))for(const u of list)if(!q||u.includes(q))out.push({t:u,s:dist+' জেলা • উপজেলা/থানা'});}
  $('expGrid').innerHTML=out.slice(0,120).map(o=>`<div class="card"><h3><span class="emo">📍</span> ${o.t}</h3><p>${o.s}</p></div>`).join('')||'<p>—</p>';
 }
-function renderHosp(){const q=($('hospQ').value||'').trim().toLowerCase();if(!HOSP){$('hospGrid').innerHTML='<p>লোড হচ্ছে…</p>';return;}
- const out=HOSP.filter(h=>!q||h[0].includes(q)||h[1].toLowerCase().includes(q)||h[2].toLowerCase().includes(q)).slice(0,60);
- $('hospGrid').innerHTML=out.map(h=>`<div class="card"><h3><span class="emo">🏥</span> ${h[0]}</h3><p>${h[1]}<br>${h[2]} • ${h[3]}${h[4]?' • '+h[4]+' শয্যা':''}${h[5]?'<br>📞 '+h[5]:''}</p></div>`).join('')||'<p>—</p>';}
-fetch('data/hospitals.json').then(r=>r.json()).then(d=>{HOSP=d.hospitals;renderHosp();}).catch(()=>{});
-(function(){const cats=[['🗺️ ভূগোল','geography','বিভাগ, জেলা, উপজেলা, ইউনিয়ন, পোস্টাল কোড, GeoJSON'],['🎓 শিক্ষা','education','স্কুল, কলেজ, মাদ্রাসা পরিসংখ্যান'],['🏥 স্বাস্থ্য','healthcare','৩,৫৯০ হাসপাতাল, ডাক্তার, ব্লাড ব্যাংক'],['✈️ পরিবহন','transport','বিমানবন্দর, ট্রেন, লঞ্চ, বাস রুট'],['🏛️ ঐতিহ্য','heritage','দর্শনীয় স্থান ও ল্যান্ডমার্ক'],['🌾 কৃষি','agriculture','ফসল ও কৃষি তথ্য'],['💰 অর্থনীতি','economy','অর্থনৈতিক সূচক'],['🏦 ব্যাংকিং','banking','ব্যাংক ও শাখা'],['⚖️ আইন','law','আইন ও বিধান'],['🌦️ জলবায়ু','climate','আবহাওয়া ও জলবায়ু'],['🐟 মৎস্য','fisheries','মাছ ও জলাশয়'],['🗳️ নির্বাচন','elections','নির্বাচনী তথ্য']];
- const g=document.getElementById('dbCats');if(g)g.innerHTML=cats.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[2]}</p><p><a class="ext" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database/tree/main/${c[1]}">ডেটাসেট দেখুন ↗</a></p></div>`).join('');})();
+// ===== Universal search across all datasets =====
+let UNI=[],uniCat='all';
+const CATS=[['all','🌐 সব'],['geo','📍 এলাকা'],['hosp','🏥 হাসপাতাল'],['edu','🎓 শিক্ষা'],['bank','🏦 ব্যাংক'],['post','✉️ পোস্টকোড'],['vote','🗳️ নির্বাচন'],['trans','🚆 পরিবহন'],['emg','🚨 জরুরি'],['misc','🌿 প্রকৃতি ও অন্যান্য']];
+function uniAdd(cat,icon,t,s){UNI.push({cat,icon,t,s,k:(t+' '+s).toLowerCase()})}
+function renderChips(){$('uniChips').innerHTML=CATS.map(c=>`<button class="chipbtn" style="${uniCat==c[0]?'outline:2px solid #34d399':''}" onclick="uniCat='${c[0]}';renderChips();renderUni()">${c[1]}</button>`).join('')}
+function renderUni(){const q=($('uniQ').value||'').trim().toLowerCase();
+ if(!UNI.length){$('uniGrid').innerHTML='<p>ডেটা লোড হচ্ছে…</p>';return}
+ const out=UNI.filter(u=>(uniCat=='all'||u.cat==uniCat)&&(!q||u.k.includes(q))).slice(0,80);
+ $('uniGrid').innerHTML=out.map(u=>`<div class="card"><h3><span class="emo">${u.icon}</span> ${u.t}</h3><p>${u.s}</p></div>`).join('')||'<p>কিছু পাওয়া যায়নি — অন্য নামে খুঁজুন।</p>'}
+function loadJSON(u){return fetch(u).then(r=>r.json()).catch(()=>null)}
+Promise.all([loadJSON('data/geo.json'),loadJSON('data/hospitals.json'),loadJSON('data/education.json'),loadJSON('data/banks.json'),loadJSON('data/postcodes.json'),loadJSON('data/elections.json'),loadJSON('data/transport.json'),loadJSON('data/emergency.json'),loadJSON('data/misc.json')]).then(([g,h,ed,bk,pc,el,tr,em,mi])=>{
+ if(g){const D=g.districts,V=g.divisions,U=g.upazilas;
+  g.unions.forEach(u=>{const up=U[u[2]],d=D[up[2]];uniAdd('geo','📍',u[0]+' ইউনিয়ন',`${V[d[2]][0]} › ${d[0]} › ${up[0]} (${u[1]})`)});
+  U.forEach(u=>{const d=D[u[2]];uniAdd('geo','🧭',u[0]+' উপজেলা',`${V[d[2]][0]} › ${d[0]} (${u[1]})`)});
+  D.forEach(d=>uniAdd('geo','🏙️',d[0]+' জেলা',`${V[d[2]][0]} বিভাগ (${d[1]})`));}
+ if(h)h.hospitals.forEach(x=>uniAdd('hosp','🏥',x[0],`${x[1]} • ${x[2]} • ${x[3]}${x[4]?' • '+x[4]+' শয্যা':''}${x[5]?' • 📞 '+x[5]:''}`));
+ if(ed){const tn={college:'কলেজ',dakhil_madrasa:'দাখিল মাদ্রাসা',school_and_college:'স্কুল ও কলেজ',school:'স্কুল'};
+  ed.institutions.forEach(x=>uniAdd('edu','🎓',x[0],`${tn[x[4]]||x[4]} • ${x[3]}, ${x[2]} • EIIN ${x[5]} (${x[1]})`));
+  ed.universities.forEach(x=>uniAdd('edu','🏛️',x[0],`বিশ্ববিদ্যালয় (${x[1]=='public'?'সরকারি':'বেসরকারি'})${x[2]?' • প্রতিষ্ঠা '+x[2]:''} ${x[3]}`));}
+ if(bk){bk.branches.forEach(x=>uniAdd('bank','🏦',x[0]+' — '+x[1],`${x[2]} জেলা • রাউটিং ${x[3]}`));
+  bk.mfs.forEach(x=>uniAdd('bank','📱',x[0],`মোবাইল ব্যাংকিং • ${x[1]} • হটলাইন ${x[2]}`));}
+ if(pc)pc.postcodes.forEach(x=>uniAdd('post','✉️',x[0]+' — '+x[3],`${x[1]} • ${x[2]} জেলা • পোস্টকোড ${x[3]}`));
+ if(el){el.constituencies.forEach(x=>uniAdd('vote','🗳️',x[0],`জাতীয় সংসদ আসন (${x[1]}) • ভোটার ${Number(x[2]).toLocaleString('bn-BD')}`));
+  el.parties.forEach(x=>uniAdd('vote','🏳️',x[0],`নিবন্ধিত রাজনৈতিক দল • প্রতীক: ${x[1]}`));}
+ if(tr){tr.stations.forEach(x=>uniAdd('trans','🚉',x[0]+' রেলস্টেশন',`${x[2]} জেলা • ${x[3]} (${x[1]})`));
+  tr.trains.forEach(x=>uniAdd('trans','🚆',x[0],`আন্তঃনগর ট্রেন • ${x[2]} → ${x[3]} • ছাড়ে ${x[4]}${x[5]?' • বন্ধ: '+x[5]:''}`));
+  tr.airports.forEach(x=>uniAdd('trans','✈️',x[0],`${x[2]} • ${x[3]} (${x[1]})`));
+  tr.bus.forEach(x=>uniAdd('trans','🚌',x[0],`বাস রুট • ${x[1]} কিমি • প্রায় ${x[2]} ঘণ্টা`));
+  tr.launch.forEach(x=>uniAdd('trans','⛴️',x[0],`লঞ্চ রুট • প্রায় ${x[1]} ঘণ্টা`));}
+ if(em){em.police.forEach(x=>uniAdd('emg','👮',x[0],`থানা • ${x[2]} (${x[1]})`));
+  em.fire.forEach(x=>uniAdd('emg','🚒',x[0],`ফায়ার স্টেশন • ${x[2]}${x[3]?' • 📞 '+x[3]:''}`));
+  em.hotlines.forEach(x=>uniAdd('emg','☎️',x[0]+' — '+x[1],x[2]));}
+ if(mi){mi.fish.forEach(x=>uniAdd('misc','🐟',x[0],`মাছ (${x[1]}) • ${x[2]} • IUCN: ${x[3]}`));
+  mi.parks.forEach(x=>uniAdd('misc','🌳',x[0],`${x[2]} • ${x[1]}${x[3]?' • প্রতিষ্ঠা '+x[3]:''}`));
+  mi.rivers.forEach(x=>uniAdd('misc','🌊',x[0]+' নদী',`${x[1]} • বাংলাদেশে ${x[2]} কিমি`));
+  mi.cyclones.forEach(x=>uniAdd('misc','🌀','ঘূর্ণিঝড় '+x[0],`${x[1]} • বাতাস ${x[2]} কিমি/ঘণ্টা`));
+  mi.power.forEach(x=>uniAdd('misc','⚡',x[0],`বিদ্যুৎকেন্দ্র • ${x[1]} • ${x[2]} MW • ${x[3]}`));
+  mi.ports.forEach(x=>uniAdd('misc','⚓',x[0],`${x[1]} • ${x[2]}`));
+  mi.highways.forEach(x=>uniAdd('misc','🛣️',x[0]+' '+x[1],`মহাসড়ক • ${x[2]} কিমি`));
+  mi.bridges.forEach(x=>uniAdd('misc','🌉',x[0],`${x[1]} • চালু ${x[2]} • ${x[3]} মিটার`));
+  mi.heritage.forEach(x=>uniAdd('misc','🏛️',x[0],`${x[3]} • ${x[2]} (${x[1]})`));
+  mi.ministries.forEach(x=>uniAdd('misc','🏢',x[0],`মন্ত্রণালয় (${x[1]})${x[2]?' • হটলাইন '+x[2]:''}`));
+  mi.services.forEach(x=>uniAdd('misc','🖥️',x[0],`${x[1]}${x[2]?' • হেল্পলাইন '+x[2]:''}`));
+  mi.acts.forEach(x=>uniAdd('misc','⚖️',x[0],`আইন • ${x[1]} • ${x[2]}`));}
+ renderChips();renderUni();renderDbCats();
+});
+function renderDbCats(){const n=c=>UNI.filter(u=>u.cat==c).length.toLocaleString('bn-BD');
+ const cats=[['📍 এলাকা','geo','geography'],['🎓 শিক্ষা','edu','education'],['🏥 হাসপাতাল','hosp','healthcare'],['🏦 ব্যাংক শাখা','bank','banking'],['✉️ পোস্টকোড','post','geography'],['🗳️ নির্বাচন','vote','elections'],['🚆 পরিবহন','trans','transport'],['🚨 জরুরি','emg','emergency'],['🌿 প্রকৃতি ও অন্যান্য','misc','fisheries']];
+ $('dbCats').innerHTML=cats.map(c=>`<div class="card"><h3>${c[0]}</h3><p>সাইটে ${n(c[1])}টি রেকর্ড সার্চযোগ্য</p><p><button class="chipbtn" onclick="uniCat='${c[1]}';renderChips();renderUni();document.getElementById('uniQ').scrollIntoView({behavior:'smooth'})">সার্চ করুন</button> <a class="ext" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database/tree/main/${c[2]}">মূল ডেটা ↗</a></p></div>`).join('')}
+// ===== Quran & Hadith =====
+const SURAHS=[["ফাতিহা","Al-Fatiha"],["বাকারা","Al-Baqarah"],["আলে ইমরান","Aal-e-Imran"],["নিসা","An-Nisa"],["মায়িদা","Al-Ma'idah"],["আনআম","Al-An'am"],["আরাফ","Al-A'raf"],["আনফাল","Al-Anfal"],["তাওবা","At-Tawbah"],["ইউনুস","Yunus"],["হুদ","Hud"],["ইউসুফ","Yusuf"],["রাদ","Ar-Ra'd"],["ইবরাহিম","Ibrahim"],["হিজর","Al-Hijr"],["নাহল","An-Nahl"],["ইসরা","Al-Isra"],["কাহফ","Al-Kahf"],["মারইয়াম","Maryam"],["ত্বা-হা","Ta-Ha"],["আম্বিয়া","Al-Anbiya"],["হজ","Al-Hajj"],["মুমিনুন","Al-Mu'minun"],["নূর","An-Nur"],["ফুরকান","Al-Furqan"],["শুআরা","Ash-Shu'ara"],["নামল","An-Naml"],["কাসাস","Al-Qasas"],["আনকাবুত","Al-Ankabut"],["রূম","Ar-Rum"],["লুকমান","Luqman"],["সাজদা","As-Sajdah"],["আহযাব","Al-Ahzab"],["সাবা","Saba"],["ফাতির","Fatir"],["ইয়াসিন","Ya-Sin"],["সাফফাত","As-Saffat"],["সাদ","Sad"],["যুমার","Az-Zumar"],["গাফির","Ghafir"],["ফুসসিলাত","Fussilat"],["শূরা","Ash-Shura"],["যুখরুফ","Az-Zukhruf"],["দুখান","Ad-Dukhan"],["জাসিয়া","Al-Jasiyah"],["আহকাফ","Al-Ahqaf"],["মুহাম্মাদ","Muhammad"],["ফাতহ","Al-Fath"],["হুজুরাত","Al-Hujurat"],["কাফ","Qaf"],["যারিয়াত","Az-Zariyat"],["তূর","At-Tur"],["নাজম","An-Najm"],["কামার","Al-Qamar"],["রাহমান","Ar-Rahman"],["ওয়াকিয়া","Al-Waqi'ah"],["হাদিদ","Al-Hadid"],["মুজাদালা","Al-Mujadila"],["হাশর","Al-Hashr"],["মুমতাহানা","Al-Mumtahanah"],["সাফ","As-Saff"],["জুমুআ","Al-Jumu'ah"],["মুনাফিকুন","Al-Munafiqun"],["তাগাবুন","At-Taghabun"],["তালাক","At-Talaq"],["তাহরিম","At-Tahrim"],["মুলক","Al-Mulk"],["কালাম","Al-Qalam"],["হাক্কা","Al-Haqqah"],["মাআরিজ","Al-Ma'arij"],["নূহ","Nuh"],["জিন","Al-Jinn"],["মুযযাম্মিল","Al-Muzzammil"],["মুদ্দাসসির","Al-Muddassir"],["কিয়ামা","Al-Qiyamah"],["ইনসান","Al-Insan"],["মুরসালাত","Al-Mursalat"],["নাবা","An-Naba"],["নাযিয়াত","An-Nazi'at"],["আবাসা","Abasa"],["তাকভির","At-Takwir"],["ইনফিতার","Al-Infitar"],["মুতাফফিফিন","Al-Mutaffifin"],["ইনশিকাক","Al-Inshiqaq"],["বুরূজ","Al-Buruj"],["তারিক","At-Tariq"],["আলা","Al-A'la"],["গাশিয়া","Al-Ghashiyah"],["ফাজর","Al-Fajr"],["বালাদ","Al-Balad"],["শামস","Ash-Shams"],["লাইল","Al-Layl"],["দুহা","Ad-Duha"],["শারহ","Ash-Sharh"],["তিন","At-Tin"],["আলাক","Al-Alaq"],["কাদর","Al-Qadr"],["বাইয়্যিনা","Al-Bayyinah"],["যালযালা","Az-Zalzalah"],["আদিয়াত","Al-Adiyat"],["কারিয়া","Al-Qari'ah"],["তাকাসুর","At-Takasur"],["আসর","Al-Asr"],["হুমাযা","Al-Humazah"],["ফিল","Al-Fil"],["কুরাইশ","Quraysh"],["মাউন","Al-Ma'un"],["কাওসার","Al-Kawthar"],["কাফিরুন","Al-Kafirun"],["নাসর","An-Nasr"],["মাসাদ","Al-Masad"],["ইখলাস","Al-Ikhlas"],["ফালাক","Al-Falaq"],["নাস","An-Nas"]];
+let QURAN=null;
+function renderSurahs(){const q=($('surahQ').value||'').trim().toLowerCase();
+ $('surahGrid').innerHTML=SURAHS.map((s,i)=>({s,i})).filter(o=>!q||o.s[0].includes(q)||o.s[1].toLowerCase().includes(q)||String(o.i+1)==q)
+ .map(o=>`<div class="card" style="cursor:pointer" onclick="openSurah(${o.i})"><h3>🕌 ${o.i+1}. সূরা ${o.s[0]}</h3><p>${o.s[1]}${QURAN?' • '+QURAN.surahs[o.i].length+' আয়াত':''}</p></div>`).join('')}
+function openSurah(i){const box=$('ayahBox');box.innerHTML='<p>লোড হচ্ছে…</p>';
+ const show=()=>{box.innerHTML=`<div class="card"><h3>সূরা ${SURAHS[i][0]} (${SURAHS[i][1]}) — ${QURAN.surahs[i].length} আয়াত</h3>`+
+  QURAN.surahs[i].map((a,j)=>`<p style="margin:14px 0"><span dir="rtl" style="display:block;font-size:22px;line-height:1.9;text-align:right">${a[0]}</span><b>${j+1}.</b> ${a[1]}</p>`).join('')+'</div>';
+  box.scrollIntoView({behavior:'smooth'})};
+ if(QURAN)show();else loadJSON('data/quran.json').then(d=>{QURAN=d;renderSurahs();show()})}
+const HADITH_BOOKS={bukhari:{bn:'সহীহ বুখারী',chapters:97},muslim:{bn:'সহীহ মুসলিম',chapters:56}};
+let hadithMeta={};
+function hadithBook(book){const box=$('hadithChapters');box.innerHTML='<p>অধ্যায় লোড হচ্ছে…</p>';
+ fetch(`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ben-${book}.min.json`).then(r=>r.json()).then(d=>{
+  hadithMeta[book]=d;const secs=d.metadata.sections;
+  box.innerHTML=Object.keys(secs).filter(k=>k!='0').map(k=>`<div class="card" style="cursor:pointer" onclick="openChapter('${book}',${k})"><h3>📖 অধ্যায় ${k}</h3><p>${secs[k]}</p></div>`).join('');
+ }).catch(()=>{box.innerHTML='<p>ইন্টারনেট সংযোগ লাগবে হাদিস লোড করতে।</p>'})}
+function openChapter(book,ch){const d=hadithMeta[book];if(!d)return;
+ const list=d.hadiths.filter(h=>h.reference&&h.reference.book==ch);
+ const box=$('hadithBox');
+ box.innerHTML=`<div class="card"><h3>${HADITH_BOOKS[book].bn} — অধ্যায় ${ch}: ${d.metadata.sections[ch]||''} (${list.length} হাদিস)</h3>`+
+ list.slice(0,50).map(h=>`<p style="margin:14px 0"><b>হাদিস ${h.hadithnumber}:</b> ${h.text}</p>`).join('')+
+ (list.length>50?`<p class="note">প্রথম ৫০টি দেখানো হলো, মোট ${list.length}টি।</p>`:'')+'</div>';
+ box.scrollIntoView({behavior:'smooth'})}
+// ===== Resources =====
+(function(){const R=[
+['🕌 নামাজের সময়','https://www.islamicfinder.org/world/bangladesh/','ঢাকাসহ সারাদেশের নামাজের সময়'],
+['🌦️ আবহাওয়া','https://www.bmd.gov.bd','বাংলাদেশ আবহাওয়া অধিদপ্তর'],
+['🏛️ জাতীয় পোর্টাল','https://bangladesh.gov.bd','সরকারি সব সেবা এক জায়গায়'],
+['🪪 জাতীয় পরিচয়পত্র','https://services.nidw.gov.bd','NID সেবা'],
+['👶 জন্ম নিবন্ধন','https://bdris.gov.bd','জন্ম ও মৃত্যু নিবন্ধন'],
+['🛂 পাসপোর্ট','https://epassport.gov.bd','ই-পাসপোর্ট আবেদন'],
+['🏥 স্বাস্থ্য বাতায়ন','https://dghs.gov.bd','স্বাস্থ্য অধিদপ্তর • ১৬২৬৩'],
+['🚨 জরুরি সেবা ৯৯৯','tel:999','পুলিশ, ফায়ার, অ্যাম্বুলেন্স'],
+['☎️ জাতীয় হেল্পলাইন ৩৩৩','tel:333','সরকারি তথ্য ও সেবা'],
+['🎓 শিক্ষা বোর্ড ফলাফল','https://educationboardresults.gov.bd','SSC/HSC ফলাফল'],
+['🚆 ট্রেনের টিকিট','https://eticket.railway.gov.bd','বাংলাদেশ রেলওয়ে ই-টিকিট'],
+['✈️ বিমান বাংলাদেশ','https://www.biman-airlines.com','জাতীয় বিমান সংস্থা'],
+['💱 বাংলাদেশ ব্যাংক','https://www.bb.org.bd','মুদ্রা ও অর্থনীতি'],
+['📊 পরিসংখ্যান ব্যুরো','https://bbs.gov.bd','জাতীয় পরিসংখ্যান'],
+['🗳️ নির্বাচন কমিশন','https://ecs.gov.bd','ভোটার ও নির্বাচন তথ্য'],
+['🌊 বন্যা পূর্বাভাস','https://www.ffwc.gov.bd','পানি উন্নয়ন বোর্ড'],
+['📚 জাতীয় গ্রন্থাগার','https://nanl.gov.bd','বই ও আর্কাইভ'],
+['🏏 ক্রিকেট বোর্ড','https://www.tigercricket.com.bd','বাংলাদেশ ক্রিকেট'],
+['🎉 সরকারি ছুটি','https://bangladesh.gov.bd/site/view/holidays','ছুটির তালিকা'],
+['🧳 পর্যটন বোর্ড','https://visitbangladesh.gov.bd','Visit Bangladesh']];
+ $('resGrid').innerHTML=R.map(r=>`<div class="card"><h3><a class="ext" target="_blank" rel="noopener" href="${r[1]}">${r[0]} ↗</a></h3><p>${r[2]}</p></div>`).join('')})();
+renderSurahs();
+
 function renderMapDots(){const svg=document.querySelector('.bd-map');if(!svg||svg.dataset.dots)return;svg.dataset.dots=1;
  const NS='http://www.w3.org/2000/svg';
  DISTRICT_COORDS.forEach(c=>{const i=DISTRICTS.findIndex(d=>d.en==c.en);
@@ -2226,7 +2333,7 @@ function renderMapDots(){const svg=document.querySelector('.bd-map');if(!svg||sv
   const tx=document.createElementNS(NS,'text');tx.setAttribute('x',c.x+7);tx.setAttribute('y',c.y+3);tx.setAttribute('class','district-label');tx.textContent=c.bn;svg.appendChild(tx);});
  svg.querySelectorAll('.division').forEach(p=>p.addEventListener('click',()=>{const m={dhaka:'Dhaka',chattogram:'Chattogram',khulna:'Khulna',rajshahi:'Rajshahi',barishal:'Barishal',sylhet:'Sylhet',rangpur:'Rangpur',mymensingh:'Mymensingh'};selectDiv(m[p.dataset.div])}));
 }
-document.addEventListener('input',e=>{if(e.target.id=='expQ')renderExplorer();if(e.target.id=='hospQ')renderHosp()});
+document.addEventListener('input',e=>{if(e.target.id=='expQ')renderExplorer();if(e.target.id=='uniQ')renderUni();if(e.target.id=='surahQ')renderSurahs()});
 addEventListener('scroll',()=>{const h=document.documentElement;$('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 addEventListener('pointermove',e=>{const g=$('cursorGlow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
 // hook into render
