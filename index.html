@@ -130,10 +130,13 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
   .ab-tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px;margin-bottom:6px}
   .ab-tag-cooperation{background:#e2f2ea;color:#00573f}
   .ab-tag-dispute{background:#fde7ea;color:#9c1224}
+  .ab-tag-war{background:#e6f4ea;color:#006a4e}
+  @media(min-width:760px){.ab-card.ab-feat{grid-column:span 2}}
   @media (prefers-color-scheme:dark){
     .ab-history{--ab-ink:#eef4f0;--ab-muted:#a9bab0;--ab-card:#16201a;--ab-line:#2b3a31}
     .ab-tag-cooperation{background:#123528;color:#8fe3bd}
     .ab-tag-dispute{background:#3d1620;color:#ffb3bc}
+    .ab-tag-war{background:#0d3524;color:#8fe3bd}
   }
 </style>
 <style id="perf-ui-v6">
@@ -176,7 +179,7 @@ input[type=search]{position:sticky;top:66px;z-index:20;background:#0a2a1ef2;box-
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.skel{animation:none}}
 </style><noscript><style>#intro{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head><body><div id="progress"></div><div id="cursorGlow"></div><div id="intro"><div><div class="flag"></div><p style="text-align:center;margin-top:16px;font-weight:900">আমার বাংলাদেশ • Future 2030</p></div></div>
-<nav><div class="logo">🇧🇩 আমার <b>বাংলাদেশ</b></div><a href="#map" data-i="map"></a><a href="#districts" data-i="districts"></a><a href="#history" data-i="history"></a><a href="#culture" data-i="culture"></a><a href="#tour" data-i="tour"></a><a href="#numbers" data-i="numbers"></a><a href="#admin" data-i="admin"></a><a href="#education" data-i="education"></a><a href="#health" data-i="health"></a><a href="#transport" data-i="transport"></a><a href="#records" data-i="records"></a><a href="#explorer">🧭 থানা-গ্রাম</a><a href="#war">⚔️ মুক্তিযুদ্ধ</a><a href="#india">🤝 ভারত সম্পর্ক</a><a href="#database">🗄️ ডেটাবেস</a><a href="#quran">📖 কুরআন-হাদিস</a><a href="#resources">🇧🇩 রিসোর্স</a><a href="#guide" data-i="guide"></a><div class="sp"></div><button id="bnBtn" class="on">বাংলা</button><button id="enBtn">English</button></nav>
+<nav><div class="logo">🇧🇩 আমার <b>বাংলাদেশ</b></div><a href="#map" data-i="map"></a><a href="#districts" data-i="districts"></a><a href="#history" data-i="history"></a><a href="#culture" data-i="culture"></a><a href="#tour" data-i="tour"></a><a href="#numbers" data-i="numbers"></a><a href="#admin" data-i="admin"></a><a href="#education" data-i="education"></a><a href="#health" data-i="health"></a><a href="#transport" data-i="transport"></a><a href="#records" data-i="records"></a><a href="#explorer">🧭 থানা-গ্রাম</a><a href="#war">⚔️ মুক্তিযুদ্ধ</a><a href="#battles">⚔️ আমাদের যুদ্ধ</a><a href="#database">🗄️ ডেটাবেস</a><a href="#quran">📖 কুরআন-হাদিস</a><a href="#resources">🇧🇩 রিসোর্স</a><a href="#guide" data-i="guide"></a><div class="sp"></div><button id="bnBtn" class="on">বাংলা</button><button id="enBtn">English</button></nav>
 
 <header class="hero" id="top"><canvas id="scene"></canvas><div class="in">
 <div class="flag"></div>
@@ -273,9 +276,9 @@ input[type=search]{position:sticky;top:66px;z-index:20;background:#0a2a1ef2;box-
 <p class="lead">ভাষা আন্দোলন থেকে বিজয় — শহীদদের প্রতি গভীর শ্রদ্ধা। From the Language Movement to Victory.</p>
 <div id="warMount"></div></section>
 
-<section id="india" class="reveal"><h2>🤝 <span class="grad-anim">বাংলাদেশ–ভারত সম্পর্ক</span> ও বিরোধের ইতিহাস</h2>
-<p class="lead">সহযোগিতা ও বিরোধ — দুটোই তথ্যভিত্তিকভাবে। Cooperation and disputes, factually.</p>
-<div id="indiaMount"></div></section>
+<section id="battles" class="reveal"><h2>⚔️ <span class="grad-anim">আমাদের যুদ্ধের ইতিহাস</span></h2>
+<p class="lead">নাফ যুদ্ধ, বরাইবাড়ি যুদ্ধসহ বাঙালির প্রতিরোধ, আত্মত্যাগ ও শান্তিরক্ষার গল্প। Bangladesh's own battles, resistance and peacekeeping.</p>
+<div id="battlesMount"></div></section>
 <section id="database" class="reveal"><h2>🗄️ <span class="grad-anim">বাংলাদেশ ডেটাবেস</span></h2>
 <p class="lead">এক সার্চে সব — ইউনিয়ন, হাসপাতাল, কলেজ-মাদ্রাসা, বিশ্ববিদ্যালয়, ব্যাংক শাখা, পোস্টকোড, নির্বাচনী আসন, ট্রেন, থানা, মাছ, ঐতিহ্য আরও অনেক। One search across all datasets.</p>
 <input type="search" id="uniQ" placeholder="🔎 সব খুঁজুন — যেমন: ঢাকা কলেজ, সোনালী ব্যাংক, ১০০০, পঞ্চগড়-১, ইলিশ…">
@@ -2144,49 +2147,45 @@ const BIRSHRESHTHO = [
 ];
 
 /* ============================================================
-   2) BANGLADESH–INDIA RELATIONS — factual, balanced
-   type: 'cooperation' | 'dispute'
+   2) OUR WARS — Bangladesh's own battles & resistance history
    ============================================================ */
-const INDIA_REL = [
-  {topic:'১৯৭১: মুক্তিযুদ্ধে সহায়তা ও শরণার্থী', type:'cooperation',
-   bn:'মুক্তিযুদ্ধে ভারত প্রায় ১ কোটি বাঙালি শরণার্থীকে আশ্রয় দেয়, মুক্তিযোদ্ধাদের প্রশিক্ষণ ও অস্ত্রে সহায়তা করে এবং ৩ ডিসেম্বর ১৯৭১ আনুষ্ঠানিকভাবে যুদ্ধে যোগ দেয়। ৬ ডিসেম্বর ভারত বাংলাদেশকে স্বীকৃতি দেয়।',
-   en:'In 1971 India sheltered about 10 million refugees, helped train and arm freedom fighters, joined the war on 3 December and recognised Bangladesh on 6 December.'},
-  {topic:'১৯৭২: মৈত্রী চুক্তি', type:'cooperation',
-   bn:'১৯ মার্চ ১৯৭২ ঢাকায় বাংলাদেশ–ভারত ২৫ বছর মেয়াদি শান্তি, বন্ধুত্ব ও সহযোগিতা চুক্তি (মৈত্রী চুক্তি) স্বাক্ষরিত হয়। যুদ্ধের পর ভারতীয় সেনা ১৯৭২ সালের মার্চেই বাংলাদেশ ছেড়ে যায়।',
-   en:'The 25-year Treaty of Peace, Friendship and Cooperation was signed in Dhaka on 19 March 1972; Indian troops withdrew that same month.'},
-  {topic:'ফারাক্কা বাঁধ (১৯৭৫) ও এর প্রভাব', type:'dispute',
-   bn:'১৯৭৫ সালে গঙ্গায় ফারাক্কা বাঁধ চালু করে ভারত শুষ্ক মৌসুমে পানি প্রত্যাহার শুরু করে। বাংলাদেশের অভিযোগ, এতে গঙ্গার ভাটিতে পানিপ্রবাহ কমে লবণাক্ততা বেড়েছে এবং কৃষি, নৌচলাচল ও সুন্দরবনের পরিবেশ ক্ষতিগ্রস্ত হয়েছে।',
-   en:'India commissioned the Farakka Barrage on the Ganges in 1975 and began dry-season diversion; Bangladesh says reduced downstream flow raised salinity and harmed farming, navigation and the Sundarbans.'},
-  {topic:'১৯৯৬: গঙ্গা পানিবণ্টন চুক্তি', type:'cooperation',
-   bn:'১২ ডিসেম্বর ১৯৯৬ দুই দেশ ৩০ বছর মেয়াদি গঙ্গা পানিবণ্টন চুক্তি স্বাক্ষর করে, যাতে শুষ্ক মৌসুমে (১ জানুয়ারি–৩১ মে) ফারাক্কা পয়েন্টে পানিবণ্টনের ফর্মুলা ঠিক হয়। চুক্তির মেয়াদ শেষ হবে ২০২৬ সালে; নবায়ন নিয়ে আলোচনা চলমান বিষয়।',
-   en:'On 12 December 1996 the two countries signed a 30-year Ganges water-sharing treaty for the dry season; it runs to 2026, with renewal under discussion.'},
-  {topic:'তিস্তা পানিবণ্টন: অমীমাংসিত', type:'dispute',
-   bn:'তিস্তা নদীর পানিবণ্টন চুক্তি বহু বছর ধরে ঝুলে আছে। ২০১১ সালে চুক্তি স্বাক্ষরের কাছাকাছি গিয়েও পশ্চিমবঙ্গ সরকারের আপত্তিতে তা হয়নি। শুষ্ক মৌসুমে উত্তরবঙ্গের কৃষি ও সেচে পানির ঘাটতি বাংলাদেশের বড় উদ্বেগ।',
-   en:'A Teesta water-sharing deal has been pending for years; a near-agreement in 2011 stalled over objections from West Bengal. Dry-season shortages hurt irrigation in northern Bangladesh.'},
-  {topic:'সীমান্ত হত্যা (বিএসএফ)', type:'dispute',
-   bn:'বাংলাদেশ–ভারত সীমান্তে ভারতীয় সীমান্তরক্ষী বাহিনী (বিএসএফ)-এর গুলিতে বাংলাদেশি নাগরিক নিহতের ঘটনা দীর্ঘদিনের উদ্বেগ। মানবাধিকার সংস্থা অধিকারের প্রতিবেদন অনুযায়ী গত দুই দশকে শত শত বাংলাদেশি সীমান্তে নিহত হয়েছেন (সালভেদে সংখ্যা ভিন্ন)। দুই দেশের সরকার সীমান্ত হত্যা শূন্যে নামানোর অঙ্গীকার করেছে, তবে ঘটনা পুরোপুরি বন্ধ হয়নি।',
-   en:'Killings of Bangladeshi citizens by the Indian border force (BSF) are a long-standing concern; Odhikar reports document hundreds of deaths over two decades (figures vary by year). Both governments pledge zero border killings, but incidents have not fully stopped.'},
-  {topic:'ফেলানী হত্যা (২০১১)', type:'dispute',
-   bn:'৭ জানুয়ারি ২০১১ কুড়িগ্রাম সীমান্তে ১৫ বছর বয়সী ফেলানী খাতুন বিএসএফের গুলিতে নিহত হন; কাঁটাতারের বেড়ায় ঝুলন্ত তাঁর মরদেহের ছবি দেশে-বিদেশে আলোড়ন তোলে। অভিযুক্ত বিএসএফ সদস্য ভারতীয় আদালতে খালাস পান, যা বাংলাদেশে ব্যাপক অসন্তোষ সৃষ্টি করে।',
-   en:'On 7 January 2011, 15-year-old Felani Khatun was shot by the BSF at the Kurigram border; the image of her body on the barbed-wire fence drew wide attention, and the acquittal of the accused in India caused deep discontent in Bangladesh.'},
-  {topic:'টিপাইমুখ বাঁধ উদ্বেগ', type:'dispute',
-   bn:'ভারতের মণিপুরে বরাক নদীতে প্রস্তাবিত টিপাইমুখ বাঁধ নিয়ে বাংলাদেশে উদ্বেগ রয়েছে, কারণ বরাকের পানি সুরমা–কুশিয়ারা হয়ে হাওর অঞ্চলে আসে। প্রকল্পটি বহু বছর ধরে স্থগিত/অনির্মিত অবস্থায় আছে এবং দুই দেশ যৌথ সমীক্ষা নিয়ে আলোচনা করেছে।',
-   en:'The proposed Tipaimukh dam on the Barak river in Manipur worries Bangladesh, as the Barak feeds the Surma–Kushiyara and the haor wetlands; the project remains stalled and unbuilt.'},
-  {topic:'ছিটমহল সমাধান: স্থলসীমান্ত চুক্তি (২০১৫)', type:'cooperation',
-   bn:'১৯৭৪ সালের স্থলসীমান্ত চুক্তির প্রটোকল অনুমোদনের পর ৩১ জুলাই ২০১৫ মধ্যরাতে দুই দেশের ছিটমহল বিনিময় কার্যকর হয় — ভারতের ভেতরে থাকা ৫১টি বাংলাদেশি ছিটমহল ও বাংলাদেশের ভেতরে থাকা ১১১টি ভারতীয় ছিটমহল। হাজারো মানুষ নাগরিকত্ব ও রাষ্ট্রীয় সেবা পান।',
-   en:'On 31 July 2015 the enclave exchange under the Land Boundary Agreement took effect — 51 Bangladeshi enclaves in India and 111 Indian enclaves in Bangladesh — giving thousands of people citizenship and state services.'},
-  {topic:'৫৪টি যৌথ নদী', type:'cooperation',
-   bn:'বাংলাদেশ ও ভারতের মধ্যে ৫৪টি আন্তঃসীমান্ত নদী রয়েছে। যৌথ নদী কমিশন (১৯৭২ সাল থেকে) পানিবণ্টন, বন্যা সতর্কতা ও নদী ব্যবস্থাপনা নিয়ে কাজ করে; গঙ্গা ছাড়া বাকি নদীগুলোর বেশিরভাগেরই পানিবণ্টন চুক্তি এখনো হয়নি।',
-   en:'The two countries share 54 transboundary rivers; the Joint Rivers Commission (since 1972) handles water sharing and flood warnings, though most rivers besides the Ganges still lack sharing agreements.'},
-  {topic:'বাণিজ্য ঘাটতি', type:'dispute',
-   bn:'দুই দেশের বাণিজ্যে বাংলাদেশের বড় ঘাটতি রয়েছে — ভারত থেকে আমদানি বাংলাদেশের রপ্তানির তুলনায় কয়েক গুণ বেশি (সালভেদে পরিমাণ ওঠানামা করে)। শুল্ক ও অশুল্ক বাধা দূর করে বাংলাদেশি পণ্যের ভারতীয় বাজারে প্রবেশ সহজ করা ঢাকার দীর্ঘদিনের দাবি।',
-   en:'Bangladesh runs a large trade deficit with India, importing several times what it exports (amounts vary by year); easier market access for Bangladeshi goods is a long-standing demand.'},
-  {topic:'ট্রানজিট ও সংযোগ', type:'cooperation',
-   bn:'ভারতের উত্তর-পূর্বাঞ্চলে পণ্য পরিবহনে বাংলাদেশ ট্রানজিট/ট্রান্সশিপমেন্ট সুবিধা দিয়েছে — চট্টগ্রাম ও মোংলা বন্দর ব্যবহার, রেল ও সড়ক সংযোগ এবং নৌ-প্রটোকল রুট চালু রয়েছে। বিনিময়ে বাংলাদেশ নেপাল–ভুটানের সঙ্গে সংযোগসহ আঞ্চলিক সংযোগ বাড়ানোর চেষ্টা করছে।',
-   en:'Bangladesh provides transit and transshipment for the north-east of India — via Chattogram and Mongla ports, rail, road and river protocol routes — while seeking better regional links to Nepal and Bhutan.'},
-  {topic:'সাংস্কৃতিক ও ভাষাগত বন্ধন', type:'cooperation',
-   bn:'দুই দেশের মানুষের মধ্যে ভাষা, সাহিত্য ও সংস্কৃতির গভীর মিল রয়েছে — রবীন্দ্রনাথ ঠাকুর ও কাজী নজরুল ইসলাম দুই দেশেই সমানভাবে প্রিয়, দুই দেশের জাতীয় সংগীতই রবীন্দ্রনাথের রচনা। শিক্ষা, চিকিৎসা, পর্যটন ও চলচ্চিত্র-সংগীতে মানুষের যাতায়াত ও আদান-প্রদান ব্যাপক।',
-   en:'Deep cultural ties bind the two peoples: Tagore and Nazrul are cherished in both countries and both national anthems are by Tagore; travel for education, treatment and tourism is extensive.'}
+const BATTLES = [
+  {date:'১৯৭১', icon:'🇧🇩', feat:1, title:'মুক্তিযুদ্ধ — আমাদের সর্বশ্রেষ্ঠ যুদ্ধ',
+   bn:'নয় মাসের সশস্ত্র সংগ্রামে ৩০ লাখ শহীদের আত্মত্যাগে জন্ম নেয় স্বাধীন বাংলাদেশ। বিস্তারিত টাইমলাইন, ১১ সেক্টর ও সাত বীরশ্রেষ্ঠের কথা উপরের মুক্তিযুদ্ধ অংশে রয়েছে।',
+   en:'Nine months of armed struggle and the sacrifice of 3 million martyrs gave birth to independent Bangladesh. See the Liberation War section above for the full timeline, 11 sectors and the seven Bir Shreshtho.'},
+  {date:'৮ জানুয়ারি ২০০১', icon:'🌊', feat:1, title:'নাফ যুদ্ধ — নাফ নদীতে বিডিআরের প্রতিরোধ',
+   bn:'নাফ নদীর মাঝখান দিয়ে বাংলাদেশ–মিয়ানমার সীমানা নির্ধারণের ১৯৬৬ সালের চুক্তি থাকলেও মিয়ানমারের নাসাকা বাহিনী নদীর ১২টি উপনদীর ১১টিতেই বাঁধ দিয়ে স্রোত নিজেদের দিকে ঘুরিয়ে দিচ্ছিল; এতে বাংলাদেশের প্রায় ২,৫০০ একর জমি হারানোর আশঙ্কা দেখা দেয়। হুমকিমূলক চিঠির পর ৮ জানুয়ারি ২০০১ বিডিআর মহাপরিচালক মেজর জেনারেল এ এল এম ফজলুর রহমানের নেতৃত্বে হোয়াইক্যং–টেকনাফ সীমান্তে বিডিআর সতর্কতামূলক গুলি ছোড়ে এবং বাঁধ নির্মাণ থামাতে দৃঢ় অবস্থান নেয়। ৯–১০ জানুয়ারি মংডুতে আলোচনার পর মিয়ানমার বাঁধ নির্মাণ বন্ধে রাজি হয়। এই অভিযানের স্বীকৃতিতে অংশগ্রহণকারীদের "অপারেশন নাফ" পদক দেওয়া হয়। হতাহতের নানা দাবি প্রচলিত থাকলেও তা যাচাইযোগ্য নয়।',
+   en:'Despite the 1966 agreement fixing the Bangladesh–Myanmar boundary along the mid-channel of the Naf River, Myanmar\'s NaSaKa dammed 11 of its 12 tributaries, threatening some 2,500 acres of Bangladeshi land. After a threatening letter, on 8 January 2001 the BDR under Director General Maj Gen A L M Fazlur Rahman fired warning shots at Hoikyang–Teknaf and took a firm stand. Talks at Maungdaw on 9–10 January ended with Myanmar agreeing to stop construction. Participants received the Operation Naf Medal. Casualty claims circulating about the clash remain unverified.'},
+  {date:'এপ্রিল ২০০১', icon:'🛡️', feat:1, title:'বরাইবাড়ি যুদ্ধ — সীমান্তে সাহসী প্রতিরোধ',
+   bn:'১৬ এপ্রিল ২০০১ সিলেট সীমান্তের পাদুয়া (পিরদিওয়াহ) গ্রামে উত্তেজনার পর ১৮ এপ্রিল কুড়িগ্রামের বরাইবাড়িতে ভারতীয় সীমান্তরক্ষী বাহিনী বিএসএফের প্রায় ৩০০ সদস্য বাংলাদেশের ভেতরে ঢুকে পড়ে। বিডিআর অতর্কিত প্রতিরোধে তাদের পিছু হটতে বাধ্য করে; সংঘর্ষে ১৬ জন বিএসএফ সদস্য নিহত হন এবং ৩ জন বিডিআর সদস্য শহীদ হন। ২১ এপ্রিল যুদ্ধবিরতি কার্যকর হয়। ১৯৭১ সালের পর এটাই ছিল দুই দেশের সীমান্ত বাহিনীর মধ্যে সবচেয়ে বড় সংঘর্ষ, যা দেশে জাতীয়তাবাদী চেতনা জাগিয়ে তোলে।',
+   en:'After tension at Padua (Pyrdiwah) on the Sylhet border on 16 April 2001, some 300 Indian BSF personnel entered Bangladesh at Boraibari, Kurigram, on 18 April. A BDR ambush forced them back; 16 BSF personnel were killed and 3 BDR members were martyred. A ceasefire took effect on 21 April. It was the largest clash between the two border forces since 1971 and stirred strong nationalist sentiment.'},
+  {date:'১৭৬০–১৮০০', icon:'🏹', title:'ফকির-সন্ন্যাসী বিদ্রোহ',
+   bn:'ব্রিটিশ শাসনের শুরুতেই মজনু শাহের নেতৃত্বে ফকির ও সন্ন্যাসীরা উত্তরবঙ্গজুড়ে ইংরেজদের বিরুদ্ধে সশস্ত্র প্রতিরোধ গড়ে তোলেন — বাংলার প্রথম দিকের স্বাধীনতা সংগ্রামগুলোর একটি।',
+   en:'In the early years of British rule, fakirs and sannyasis under Majnu Shah waged armed resistance across North Bengal — one of Bengal\'s earliest freedom struggles.'},
+  {date:'১৮৩১', icon:'🎋', title:'তিতুমীরের বাঁশের কেল্লা',
+   bn:'নারিকেলবাড়িয়ায় বাঁশের কেল্লা গড়ে তিতুমীর ব্রিটিশ ও জমিদারি শোষণের বিরুদ্ধে লড়াই করেন। ১৯ নভেম্বর ১৮৩১ কামানের গোলায় কেল্লা ধ্বংস হলে তিনি শহীদ হন, কিন্তু তাঁর নাম প্রতিরোধের প্রতীক হয়ে থাকে।',
+   en:'Titumir built a bamboo fort at Narkelbaria and fought British and landlord oppression. He was martyred when cannon fire destroyed the fort on 19 November 1831, becoming a symbol of resistance.'},
+  {date:'১৮৫৭', icon:'🔥', title:'সিপাহী বিদ্রোহে ঢাকা ও চট্টগ্রাম',
+   bn:'১৮৫৭ সালের মহাবিদ্রোহে ঢাকা ও চট্টগ্রামের সিপাহিরা বিদ্রোহ করেন। চট্টগ্রামে সিপাহিরা অস্ত্রাগার দখল করে ত্রিপুরার দিকে যান; ঢাকায় বিদ্রোহ দমনে বহু সিপাহিকে হত্যা করা হয়।',
+   en:'During the 1857 uprising, sepoys in Dhaka and Chattogram revolted. In Chattogram they seized the armoury; in Dhaka many were killed as the revolt was suppressed.'},
+  {date:'১৮৫৯–৬০', icon:'🌿', title:'নীল বিদ্রোহ',
+   bn:'নীলকর সাহেবদের অত্যাচারের বিরুদ্ধে যশোর-নদীয়াসহ বাংলার কৃষকরা ঐক্যবদ্ধ বিদ্রোহ করেন। কৃষকদের এই জয় নীল চাষের অবসান ঘটায় — কৃষক আন্দোলনের ইতিহাসে মাইলফলক।',
+   en:'Peasants across Bengal united against the oppression of indigo planters. Their victory ended forced indigo cultivation — a landmark in peasant movement history.'},
+  {date:'১৮ এপ্রিল ১৯৩০', icon:'💣', title:'চট্টগ্রাম অস্ত্রাগার লুণ্ঠন',
+   bn:'মাস্টারদা সূর্য সেনের নেতৃত্বে বিপ্লবীরা চট্টগ্রামের অস্ত্রাগার দখল করে স্বাধীনতা ঘোষণা করেন। জালালাবাদ পাহাড়ে সম্মুখযুদ্ধে বহু বিপ্লবী শহীদ হন; প্রীতিলতা ওয়াদ্দেদারও এই ধারারই বীরাঙ্গনা।',
+   en:'Led by Masterda Surya Sen, revolutionaries seized the Chattogram armoury and declared independence. Many were martyred at Jalalabad Hill; Pritilata Waddedar was a heroine of this movement.'},
+  {date:'২ ডিসেম্বর ১৯৯৭', icon:'🕊️', title:'পার্বত্য চট্টগ্রাম শান্তিচুক্তি',
+   bn:'দীর্ঘ সংঘাতের অবসানে সরকার ও জনসংহতি সমিতির মধ্যে শান্তিচুক্তি স্বাক্ষরিত হয় — যুদ্ধ নয়, আলোচনায় সমাধানের দৃষ্টান্ত।',
+   en:'The peace accord between the government and the Parbatya Chattagram Jana Samhati Samiti ended decades of conflict — a model of resolution through dialogue.'},
+  {date:'২৫–২৬ ফেব্রুয়ারি ২০০৯', icon:'🕯️', title:'বিডিআর বিদ্রোহ — জাতীয় ট্র্যাজেডি',
+   bn:'ঢাকার পিলখানায় বিডিআর বিদ্রোহে ৫৭ জন সেনা কর্মকর্তাসহ ৭৪ জন নিহত হন। জাতি গভীর শ্রদ্ধায় শহীদদের স্মরণ করে; পরে বাহিনী পুনর্গঠিত হয়ে বিজিবি নাম ধারণ করে।',
+   en:'The BDR mutiny at Pilkhana, Dhaka, killed 74 people including 57 army officers. The nation remembers the martyrs with deep respect; the force was later reorganised as the BGB.'},
+  {date:'২০১৬', icon:'🎖️', title:'অপারেশন থান্ডারবোল্ট',
+   bn:'ঢাকার গুলশানে হোলি আর্টিজান বেকারিতে জঙ্গি হামলার পর সেনাবাহিনীর কমান্ডো অভিযান "অপারেশন থান্ডারবোল্ট"-এ জিম্মিদের উদ্ধার ও জঙ্গিদের নির্মূল করা হয়।',
+   en:'After the militant attack on Holey Artisan Bakery in Gulshan, Dhaka, army commandos rescued hostages and neutralised the attackers in Operation Thunderbolt.'},
+  {date:'১৯৮৮–বর্তমান', icon:'🌍', title:'জাতিসংঘ শান্তিরক্ষায় বাংলাদেশ',
+   bn:'বাংলাদেশ জাতিসংঘ শান্তিরক্ষী পাঠানোয় বিশ্বের শীর্ষ দেশগুলোর একটি। আফ্রিকাসহ নানা দেশে আমাদের সেনা, পুলিশ ও নারী শান্তিরক্ষীরা শান্তি ও মানবতার সেবায় দেশের সুনাম বয়ে এনেছেন; বহু শান্তিরক্ষী কর্তব্যরত অবস্থায় প্রাণ দিয়েছেন।',
+   en:'Bangladesh is among the world\'s top contributors to UN peacekeeping. Our soldiers, police and women peacekeepers serve peace and humanity across Africa and beyond; many have given their lives on duty.'}
 ];
 
 /* ---------- Render helpers (return HTML strings) ---------- */
@@ -2221,11 +2220,10 @@ function renderBirShreshthoHTML(){
   }).join('') + '</div>';
 }
 
-function renderIndiaHTML(){
-  return '<div class="ab-grid">' + INDIA_REL.map(function(r){
-    var label = r.type === 'cooperation' ? 'সহযোগিতা · Cooperation' : 'বিরোধ / উদ্বেগ · Dispute';
-    return '<div class="ab-card"><span class="ab-tag ab-tag-' + abEsc(r.type) + '">' + label + '</span>' +
-      '<h4>' + abEsc(r.topic) + '</h4>' +
+function renderBattlesHTML(){
+  return '<div class="ab-grid">' + BATTLES.map(function(r){
+    return '<div class="ab-card' + (r.feat ? ' ab-feat' : '') + '"><span class="ab-tag ab-tag-war">' + abEsc(r.icon + ' ' + r.date) + '</span>' +
+      '<h4>' + abEsc(r.title) + '</h4>' +
       '<p class="ab-bn">' + abEsc(r.bn) + '</p>' +
       '<p class="ab-en">' + abEsc(r.en) + '</p></div>';
   }).join('') + '</div>';
@@ -2241,27 +2239,27 @@ function renderWarSection(){
     '</section>';
 }
 
-function renderIndiaSection(){
+function renderBattlesSection(){
   return '<section class="ab-history">' +
-    '<h2>বাংলাদেশ–ভারত সম্পর্ক</h2>' +
-    '<p class="ab-sub">সহযোগিতা ও বিরোধ — তথ্যভিত্তিক ও ভারসাম্যপূর্ণ বিবরণ · Bangladesh–India relations: cooperation and disputes, factually stated</p>' +
-    renderIndiaHTML() +
+    '<h2>আমাদের যুদ্ধের ইতিহাস</h2>' +
+    '<p class="ab-sub">নাফ যুদ্ধ ও বরাইবাড়ি যুদ্ধসহ বাঙালির প্রতিরোধের গল্প · Our battles: Naf, Boraibari and centuries of resistance</p>' +
+    renderBattlesHTML() +
     '</section>';
 }
 
 /* Node export for validation/tests (ignored in the browser). */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = {WAR: WAR, SECTORS: SECTORS, BIRSHRESHTHO: BIRSHRESHTHO, INDIA_REL: INDIA_REL,
-    renderWarSection: renderWarSection, renderIndiaSection: renderIndiaSection};
+  module.exports = {WAR: WAR, SECTORS: SECTORS, BIRSHRESHTHO: BIRSHRESHTHO, BATTLES: BATTLES,
+    renderWarSection: renderWarSection, renderBattlesSection: renderBattlesSection};
 }
 
 // ===== v3 renderers =====
-let warDone=false,indiaDone=false;
+let warDone=false,battlesDone=false;
 function renderV3(){const bn=lang=='bn';
  if(!GEO)$('expLead').textContent=bn?'থানা, উপজেলা ও ইউনিয়নের নাম খুঁজুন। এই অংশে এলে বা সার্চে চাপ দিলেই ডেটা লোড হবে।':'Search thana, upazila and union names. Data loads only when you reach this section or tap search.';
  renderMapDots();
  if(warDone)try{$('warMount').innerHTML=renderWarSection();}catch(e){}
- if(indiaDone)try{$('indiaMount').innerHTML=renderIndiaSection();}catch(e){}
+ if(battlesDone)try{$('battlesMount').innerHTML=renderBattlesSection();}catch(e){}
 }
 let GEO=null,HOSP=null;
 const _cache={};
@@ -2439,10 +2437,10 @@ const lazyIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)re
  const id=e.target.id;
  if(id=='explorer'){expTouched=true;ensureGeo().catch(()=>{})}
  if(id=='war'&&!warDone){warDone=true;try{$('warMount').innerHTML=renderWarSection()}catch(err){}}
- if(id=='india'&&!indiaDone){indiaDone=true;try{$('indiaMount').innerHTML=renderIndiaSection()}catch(err){}}
+ if(id=='battles'&&!battlesDone){battlesDone=true;try{$('battlesMount').innerHTML=renderBattlesSection()}catch(err){}}
  if(id=='quran'&&!surahDone){surahDone=true;renderSurahs()}
 }),{rootMargin:'600px 0px'});
-['explorer','war','india','quran'].forEach(id=>{const el=$(id);if(el)lazyIO.observe(el)});
+['explorer','war','battles','quran'].forEach(id=>{const el=$(id);if(el)lazyIO.observe(el)});
 /* scroll: progress + back-to-top + active bottom nav, rAF-throttled */
 let _scrollTick=false;
 addEventListener('scroll',()=>{if(_scrollTick)return;_scrollTick=true;requestAnimationFrame(()=>{_scrollTick=false;
