@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আমার বাংলাদেশ | Amar Bangladesh — ইতিহাস, ঐতিহ্য, ভ্রমণ গাইড</title>
+<meta name="description" content="আমার বাংলাদেশ: ৬৪ জেলা, ৮ বিভাগ, ইতিহাস, ঐতিহ্য ও পর্যটন গাইড। Amar Bangladesh: 64 districts, 8 divisions, history, culture and tourist guide to Bangladesh.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23006a4e'/%3E%3Ccircle cx='45' cy='50' r='26' fill='%23f42a41'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#04120d;color:#eafff3;overflow-x:hidden}
+:root{--g:#00c853;--dg:#006a4e;--r:#f42a41;--gold:#ffcf4d;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;gap:14px;align-items:center;padding:12px 18px;background:rgba(4,18,13,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:20px}.logo b{color:var(--r)}nav a{color:#dff;text-decoration:none;font-size:14px;opacity:.9}
+nav .sp{flex:1}button{cursor:pointer;border:1px solid var(--line);background:var(--glass);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700}
+button.on{background:linear-gradient(135deg,var(--dg),var(--g));border-color:transparent}
+@media(max-width:760px){nav a{display:none}}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:110px 18px 60px}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;z-index:2;max-width:900px}
+.flag{width:120px;height:72px;margin:auto;border-radius:8px;background:var(--dg);position:relative;box-shadow:0 20px 50px #0009;animation:wave 2.4s ease-in-out infinite;transform-origin:left center}
+.flag:after{content:'';position:absolute;left:32px;top:14px;width:44px;height:44px;border-radius:50%;background:var(--r)}
+@keyframes wave{0%,100%{transform:perspective(500px) rotateY(-7deg) skewY(-1deg)}50%{transform:perspective(500px) rotateY(9deg) skewY(1.5deg)}}
+h1{font-size:clamp(44px,9vw,96px);line-height:1.05;margin:22px 0 8px;text-shadow:0 8px 40px #000}
+h1 .grad{background:linear-gradient(90deg,#7dffb0,var(--gold),#ff8296);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(16px,2.6vw,22px);opacity:.92}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.stat{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:18px;padding:16px 22px;min-width:128px}
+.stat b{font-size:34px;color:var(--gold);display:block}
+section{padding:70px 18px;max-width:1200px;margin:auto}
+h2{font-size:clamp(30px,5vw,48px);margin-bottom:8px}h2 span{color:var(--g)}.lead{opacity:.85;margin-bottom:26px;max-width:760px}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s}.reveal.vis{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:20px;padding:20px;transition:.35s;transform-style:preserve-3d}
+.card:hover{transform:translateY(-6px) rotateX(3deg) rotateY(-3deg);border-color:#00c85388;box-shadow:0 24px 50px #000a}
+.card h3{margin-bottom:6px}.card p{opacity:.86;font-size:14.5px;line-height:1.55}
+.tag{display:inline-block;font-size:12px;background:#006a4e66;border:1px solid #00c85355;padding:3px 10px;border-radius:999px;margin-bottom:10px;color:#9dffc4}
+.mapwrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}@media(max-width:820px){.mapwrap{grid-template-columns:1fr}}
+.mapbox{perspective:900px}.map3d{transition:transform .3s;filter:drop-shadow(0 30px 40px #000c)}
+.region{cursor:pointer;stroke:#04120d;stroke-width:2;transition:.25s}.region:hover,.region.sel{filter:brightness(1.45) drop-shadow(0 0 14px #00ff88)}
+.pin{fill:var(--gold);stroke:#7a5200;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.45}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+input[type=search]{width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:#ffffff10;color:#fff;font-size:16px;margin-bottom:14px}
+.tl{position:relative;margin-left:14px;border-left:3px solid #00c85355;padding-left:26px}
+.tl .ev{position:relative;margin-bottom:26px}.tl .ev:before{content:'';position:absolute;left:-36px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--r);box-shadow:0 0 16px var(--r)}
+.tl .yr{color:var(--gold);font-weight:900}
+.dest{position:relative;overflow:hidden;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end}
+.dest:before{content:'';position:absolute;inset:0;background:var(--bg);opacity:.85;transition:.5s}.dest:hover:before{transform:scale(1.12)}
+.dest>*{position:relative;text-shadow:0 2px 12px #000}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+.modal{position:fixed;inset:0;background:#000b;backdrop-filter:blur(6px);display:none;place-items:center;z-index:80;padding:16px}
+.modal.open{display:grid}.mbox{background:#0a241a;border:1px solid #00c85366;border-radius:24px;max-width:640px;width:100%;max-height:88svh;overflow:auto;padding:28px}
+footer{text-align:center;padding:44px 18px;border-top:1px solid var(--line);opacity:.95}
+.langs a{color:var(--gold);margin:0 6px}
+
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.num{background:linear-gradient(160deg,rgba(0,200,83,.16),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;transition:.35s}
+.num:hover{transform:translateY(-5px) scale(1.03);border-color:#ffcf4d88;box-shadow:0 18px 40px #000a}
+.num b{font-size:clamp(22px,3.4vw,34px);white-space:nowrap;color:var(--gold);display:block}
+.num span{font-size:13.5px;opacity:.9}.num .ic{font-size:30px}
+.note{opacity:.75;font-size:13px;margin-top:14px;line-height:1.6}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:20px 0}
+.flow .step{background:linear-gradient(135deg,var(--dg),#0a8a5f);border:1px solid #00c85366;border-radius:16px;padding:14px 18px;text-align:center;font-weight:800;animation:bob 3s ease-in-out infinite}
+.flow .arr{font-size:22px;color:var(--gold)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.list{list-style:none;padding:0}.list li{padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:14.5px;line-height:1.55}
+.list li:last-child{border-bottom:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#006a4e55;border:1px solid #00c85355;border-radius:999px;padding:6px 12px;font-size:13px}
+a.ext{color:var(--gold);font-weight:700}
+.stations{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.stations .st{background:#ffffff12;border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-size:12.5px}
+.stations .dot{color:var(--g);font-weight:900}
+</style></head><body>
+<nav><div class="logo">🇧🇩 আমার <b>বাংলাদেশ</b></div><a href="#map" data-i="map"></a><a href="#districts" data-i="districts"></a><a href="#history" data-i="history"></a><a href="#culture" data-i="culture"></a><a href="#tour" data-i="tour"></a><a href="#numbers" data-i="numbers"></a><a href="#admin" data-i="admin"></a><a href="#education" data-i="education"></a><a href="#health" data-i="health"></a><a href="#transport" data-i="transport"></a><a href="#records" data-i="records"></a><a href="#guide" data-i="guide"></a><div class="sp"></div><button id="bnBtn" class="on">বাংলা</button><button id="enBtn">English</button></nav>
+
+<header class="hero"><canvas id="scene"></canvas><div class="in">
+<div class="flag"></div>
+<h1 id="hTitle"></h1><p class="sub" id="hSub"></p>
+<div class="stats">
+<div class="stat"><b data-count="8">0</b><span data-i="divisions"></span></div>
+<div class="stat"><b data-count="64">0</b><span data-i="districts"></span></div>
+<div class="stat"><b data-count="495">0</b><span data-i="upazilas"></span></div>
+<div class="stat"><b data-count="700">0</b><span data-i="rivers"></span></div>
+</div></div></header>
+
+<section id="map" class="reveal"><h2 id="mapH"></h2><p class="lead" id="mapLead"></p>
+<div class="mapwrap"><div class="mapbox"><svg class="map3d" id="bdmap" viewBox="0 0 400 460" width="100%">
+<!-- stylized division regions -->
+<path class="region" data-div="Rangpur" fill="#2e9e5b" d="M70 30 L190 18 L205 95 L150 120 L95 105 L58 70 Z"/>
+<path class="region" data-div="Rajshahi" fill="#57b368" d="M58 70 L95 105 L150 120 L165 185 L120 235 L55 215 L38 140 Z"/>
+<path class="region" data-div="Mymensingh" fill="#7cc47f" d="M205 95 L300 80 L330 140 L270 175 L205 160 L190 120 Z"/>
+<path class="region" data-div="Sylhet" fill="#3aa655" d="M300 80 L368 95 L372 165 L320 200 L270 175 L330 140 Z"/>
+<path class="region" data-div="Dhaka" fill="#1f8a4c" d="M150 120 L205 160 L270 175 L285 250 L225 300 L160 280 L120 235 L165 185 Z"/>
+<path class="region" data-div="Khulna" fill="#4caf7d" d="M55 215 L120 235 L160 280 L150 365 L80 385 L40 300 Z"/>
+<path class="region" data-div="Barishal" fill="#66bb8a" d="M160 280 L225 300 L240 375 L185 405 L150 365 Z"/>
+<path class="region" data-div="Chattogram" fill="#2f9e63" d="M270 175 L320 200 L372 165 L385 260 L340 420 L290 430 L240 375 L225 300 L285 250 Z"/>
+<g font-size="14" fill="#fff" font-weight="700" text-anchor="middle" pointer-events="none">
+<text x="130" y="72">Rangpur</text><text x="105" y="170">Rajshahi</text><text x="258" y="128">Mymensingh</text>
+<text x="330" y="140">Sylhet</text><text x="205" y="222">Dhaka</text><text x="100" y="305">Khulna</text>
+<text x="195" y="345">Barishal</text><text x="315" y="300">Chattogram</text></g>
+<circle class="pin" cx="205" cy="205" r="6"/><circle class="pin" cx="330" cy="390" r="6"/><circle class="pin" cx="95" cy="360" r="6"/><circle class="pin" cx="335" cy="130" r="6"/>
+</svg></div>
+<div><div class="card"><h3 id="divName"></h3><p id="divInfo"></p><p style="margin-top:10px;opacity:.7" id="mapNote"></p></div></div>
+</div></section>
+
+<section id="districts" class="reveal"><h2 id="distH"></h2><p class="lead" id="distLead"></p>
+<input type="search" id="q"><div class="filters" id="filters"></div><div class="grid" id="dgrid"></div></section>
+
+<section id="history" class="reveal"><h2 id="histH"></h2><p class="lead" id="histLead"></p><div class="tl" id="timeline"></div></section>
+<section id="culture" class="reveal"><h2 id="cultH"></h2><p class="lead" id="cultLead"></p><div class="grid" id="cgrid"></div></section>
+<section id="tour" class="reveal"><h2 id="tourH"></h2><p class="lead" id="tourLead"></p><div class="grid" id="tgrid"></div></section>
+
+
+<section id="numbers" class="reveal"><h2 id="numH"></h2><p class="lead" id="numLead"></p><div class="numgrid" id="numgrid"></div><p class="note" id="numNote"></p></section>
+
+<section id="admin" class="reveal"><h2 id="admH"></h2><p class="lead" id="admLead"></p><div class="flow" id="admFlow"></div><div class="grid" id="admgrid"></div></section>
+
+<section id="education" class="reveal"><h2 id="eduH"></h2><p class="lead" id="eduLead"></p><div class="grid" id="edugrid"></div></section>
+
+<section id="health" class="reveal"><h2 id="heaH"></h2><p class="lead" id="heaLead"></p><div class="grid" id="heagrid"></div></section>
+
+<section id="transport" class="reveal"><h2 id="traH"></h2><p class="lead" id="traLead"></p><div class="grid" id="tragrid"></div>
+<div class="card" style="margin-top:16px"><h3 id="metroH"></h3><p id="metroP" style="margin-bottom:12px"></p><div class="stations" id="stations"></div><p class="note" id="metroNote"></p></div></section>
+
+<section id="records" class="reveal"><h2 id="recH"></h2><p class="lead" id="recLead"></p><div class="grid" id="recgrid"></div></section>
+
+<section id="guide" class="reveal"><h2 id="guideH"></h2><p class="lead" id="guideLead"></p>
+<div class="grid" id="ggrid"></div>
+<div class="card" style="margin-top:16px"><h3 id="phraseH"></h3><table id="phrases"></table></div>
+<div class="card langs" style="margin-top:16px"><h3 id="langH"></h3><p id="langP"></p><p style="margin-top:8px" id="langLinks"></p></div>
+</section>
+
+<footer><div style="font-size:22px;font-weight:900">আমার বাংলাদেশ • Amar Bangladesh</div>
+<p style="margin:8px 0">POWERED BY CYBER TEAM HELP</p><p>Developed by <b>MEHEBUB HASAN SHIMUL</b></p></footer>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+
+<script>
+const DISTRICTS=[
+  {
+    "en": "Dhaka",
+    "bn": "ঢাকা",
+    "div": "Dhaka",
+    "famous_en": "Capital city, rickshaws and old Dhaka food",
+    "famous_bn": "রাজধানী, রিকশা ও পুরান ঢাকার খাবার",
+    "spots": [
+      "Lalbagh Fort",
+      "Ahsan Manzil",
+      "National Parliament House",
+      "Sadarghat"
+    ],
+    "history_en": "Dhaka became the Mughal capital of Bengal in the early 1600s under Islam Khan and grew as a major trade city on the Buriganga. It is now the capital of Bangladesh.",
+    "history_bn": "১৬০০-এর দশকের শুরুতে ইসলাম খানের সময় ঢাকা বাংলার মুঘল রাজধানী হয় এবং বুড়িগঙ্গার তীরে বড় বাণিজ্য নগরী গড়ে ওঠে। এখন এটি বাংলাদেশের রাজধানী।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Savar",
+      "Keraniganj",
+      "Dhamrai",
+      "Dohar",
+      "Nawabganj"
+    ]
+  },
+  {
+    "en": "Faridpur",
+    "bn": "ফরিদপুর",
+    "div": "Dhaka",
+    "famous_en": "Padma river, jute and date molasses",
+    "famous_bn": "পদ্মা নদী, পাট ও খেজুরের গুড়",
+    "spots": [
+      "Padma River bank",
+      "Jagatbandhu Ashram",
+      "Faridpur Stadium area"
+    ],
+    "history_en": "Faridpur lies by the Padma and was named after Sufi saint Shah Fariduddin. It was an important river and jute trade centre in British Bengal.",
+    "history_bn": "পদ্মার পাশে অবস্থিত ফরিদপুরের নাম সুফি সাধক শাহ ফরিদউদ্দিনের নামে। ব্রিটিশ বাংলায় এটি নদী ও পাট বাণিজ্যের গুরুত্বপূর্ণ কেন্দ্র ছিল।",
+    "upazila_count": 9,
+    "notable_upazilas": [
+      "Faridpur Sadar",
+      "Boalmari",
+      "Madhukhali",
+      "Nagarkanda",
+      "Bhanga"
+    ]
+  },
+  {
+    "en": "Gazipur",
+    "bn": "গাজীপুর",
+    "div": "Dhaka",
+    "famous_en": "Garment industry and Bhawal forest",
+    "famous_bn": "পোশাক শিল্প ও ভাওয়াল বন",
+    "spots": [
+      "Bhawal National Park",
+      "Bangabandhu Safari Park",
+      "Nuhash Palli"
+    ],
+    "history_en": "Gazipur was once part of Dhaka district and grew rapidly with industry near the capital. Its Bhawal forest and sal trees are a notable green belt.",
+    "history_bn": "গাজীপুর আগে ঢাকা জেলার অংশ ছিল, রাজধানীর কাছে শিল্প গড়ে ওঠায় দ্রুত বেড়েছে। ভাওয়াল বন ও শালগাছ এর উল্লেখযোগ্য সবুজ বলয়।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Gazipur Sadar",
+      "Kaliakair",
+      "Kapasia",
+      "Sreepur",
+      "Kaliganj"
+    ]
+  },
+  {
+    "en": "Gopalganj",
+    "bn": "গোপালগঞ্জ",
+    "div": "Dhaka",
+    "famous_en": "Birthplace district of Bangabandhu, Tungipara",
+    "famous_bn": "বঙ্গবন্ধুর জন্মজেলা, টুঙ্গিপাড়া",
+    "spots": [
+      "Bangabandhu Mausoleum, Tungipara",
+      "Madhumati River"
+    ],
+    "history_en": "Gopalganj is known as the home district of Bangabandhu Sheikh Mujibur Rahman, born at Tungipara in 1920. Rivers and wetlands shape its landscape.",
+    "history_bn": "গোপালগঞ্জ বঙ্গবন্ধু শেখ মুজিবুর রহমানের জন্মজেলা, তিনি ১৯২০ সালে টুঙ্গিপাড়ায় জন্ম নেন। নদী ও জলাভূমি এ জেলার ভূপ্রকৃতির বৈশিষ্ট্য।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Gopalganj Sadar",
+      "Tungipara",
+      "Kotalipara",
+      "Kashiani",
+      "Muksudpur"
+    ]
+  },
+  {
+    "en": "Kishoreganj",
+    "bn": "কিশোরগঞ্জ",
+    "div": "Dhaka",
+    "famous_en": "Haor wetlands and Eidgah",
+    "famous_bn": "হাওর ও ঈদগাহ মাঠ",
+    "spots": [
+      "Sholakia Eidgah",
+      "Nikli Haor",
+      "Egarosindur Fort area"
+    ],
+    "history_en": "Kishoreganj is a haor-rich district in the old Mymensingh region. Sholakia Eidgah is famous for one of the country's largest Eid congregations.",
+    "history_bn": "কিশোরগঞ্জ পুরনো ময়মনসিংহ অঞ্চলের হাওরসমৃদ্ধ জেলা। শোলাকিয়া ঈদগাহ দেশের অন্যতম বড় ঈদের জামাতের জন্য বিখ্যাত।",
+    "upazila_count": 13,
+    "notable_upazilas": [
+      "Kishoreganj Sadar",
+      "Bhairab",
+      "Nikli",
+      "Itna",
+      "Mithamain"
+    ]
+  },
+  {
+    "en": "Madaripur",
+    "bn": "মাদারীপুর",
+    "div": "Dhaka",
+    "famous_en": "Padma bridge approach and river chars",
+    "famous_bn": "পদ্মা সেতুর সংযোগ ও চরাঞ্চল",
+    "spots": [
+      "Arialkhan River",
+      "Shakuni Lake",
+      "Padma Bridge approach, Shibchar"
+    ],
+    "history_en": "Madaripur grew along the Padma and Arial Khan rivers and was long part of Faridpur. Shibchar is a gateway to the Padma Bridge.",
+    "history_bn": "মাদারীপুর পদ্মা ও আড়িয়াল খাঁ নদীর পাশে গড়ে উঠেছে, দীর্ঘদিন ফরিদপুরের অংশ ছিল। শিবচর পদ্মা সেতুর প্রবেশদ্বার।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Madaripur Sadar",
+      "Shibchar",
+      "Kalkini",
+      "Rajoir",
+      "Dasar"
+    ]
+  },
+  {
+    "en": "Manikganj",
+    "bn": "মানিকগঞ্জ",
+    "div": "Dhaka",
+    "famous_en": "Aricha ferry ghat and Padma-Jamuna confluence",
+    "famous_bn": "আরিচা ঘাট ও পদ্মা-যমুনা সঙ্গম",
+    "spots": [
+      "Aricha Ghat",
+      "Baliati Palace",
+      "Tora Bridge area"
+    ],
+    "history_en": "Manikganj lies west of Dhaka near the Padma-Jamuna confluence. Aricha was for decades a key ferry crossing to the north and west.",
+    "history_bn": "মানিকগঞ্জ ঢাকার পশ্চিমে পদ্মা-যমুনা সঙ্গমের কাছে। আরিচা বহু দশক ধরে উত্তর ও পশ্চিমের গুরুত্বপূর্ণ ফেরি পারাপার ছিল।",
+    "upazila_count": 7,
+    "notable_upazilas": [
+      "Manikganj Sadar",
+      "Shibalaya",
+      "Saturia",
+      "Singair",
+      "Ghior"
+    ]
+  },
+  {
+    "en": "Munshiganj",
+    "bn": "মুন্সীগঞ্জ",
+    "div": "Dhaka",
+    "famous_en": "Bikrampur, ancient capital region",
+    "famous_bn": "বিক্রমপুর, প্রাচীন রাজধানী অঞ্চল",
+    "spots": [
+      "Idrakpur Fort",
+      "Bikrampur Museum",
+      "Padma River bank"
+    ],
+    "history_en": "Munshiganj covers much of historic Bikrampur, an early medieval centre of Bengal. Idrakpur Fort was built in the Mughal period.",
+    "history_bn": "মুন্সীগঞ্জে ঐতিহাসিক বিক্রমপুরের বড় অংশ রয়েছে, যা প্রাচীন বাংলার কেন্দ্র ছিল। ইদ্রাকপুর কেল্লা মুঘল আমলে নির্মিত।",
+    "upazila_count": 6,
+    "notable_upazilas": [
+      "Munshiganj Sadar",
+      "Sreenagar",
+      "Lohajang",
+      "Sirajdikhan",
+      "Gazaria"
+    ]
+  },
+  {
+    "en": "Narayanganj",
+    "bn": "নারায়ণগঞ্জ",
+    "div": "Dhaka",
+    "famous_en": "River port and garment industry",
+    "famous_bn": "নদীবন্দর ও পোশাক শিল্প",
+    "spots": [
+      "Sonargaon",
+      "Panam City",
+      "Hajiganj Fort"
+    ],
+    "history_en": "Narayanganj is an old river port on the Shitalakshya near historic Sonargaon, once a capital of Bengal. It is now a major industrial city.",
+    "history_bn": "নারায়ণগঞ্জ শীতলক্ষ্যার তীরে পুরনো নদীবন্দর, কাছে ঐতিহাসিক সোনারগাঁ, একসময় বাংলার রাজধানী। এখন এটি বড় শিল্পনগরী।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Narayanganj Sadar",
+      "Sonargaon",
+      "Rupganj",
+      "Bandar",
+      "Araihazar"
+    ]
+  },
+  {
+    "en": "Narsingdi",
+    "bn": "নরসিংদী",
+    "div": "Dhaka",
+    "famous_en": "Wari-Bateshwar ancient site and weaving",
+    "famous_bn": "উয়ারী-বটেশ্বর প্রাচীন নগর ও তাঁত",
+    "spots": [
+      "Wari-Bateshwar ruins",
+      "Dream Holiday Park"
+    ],
+    "history_en": "Narsingdi is known for Wari-Bateshwar, an ancient fortified settlement by the old Brahmaputra. Weaving and industry are important today.",
+    "history_bn": "নরসিংদী পুরনো ব্রহ্মপুত্রের পাশে প্রাচীন দুর্গনগর উয়ারী-বটেশ্বরের জন্য পরিচিত। আজ তাঁত ও শিল্প এখানে গুরুত্বপূর্ণ।",
+    "upazila_count": 6,
+    "notable_upazilas": [
+      "Narsingdi Sadar",
+      "Palash",
+      "Raipura",
+      "Shibpur",
+      "Monohardi"
+    ]
+  },
+  {
+    "en": "Rajbari",
+    "bn": "রাজবাড়ী",
+    "div": "Dhaka",
+    "famous_en": "Goalundo Ghat and Padma river",
+    "famous_bn": "গোয়ালন্দ ঘাট ও পদ্মা নদী",
+    "spots": [
+      "Goalundo Ghat",
+      "Padma River bank"
+    ],
+    "history_en": "Rajbari was part of Faridpur and grew around rail and steamer links at Goalundo. The Padma shapes its trade and farming.",
+    "history_bn": "রাজবাড়ী ফরিদপুরের অংশ ছিল, গোয়ালন্দে রেল ও স্টিমার যোগাযোগ ঘিরে গড়ে ওঠে। পদ্মা এর বাণিজ্য ও কৃষিকে রূপ দিয়েছে।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Rajbari Sadar",
+      "Goalundo",
+      "Pangsha",
+      "Kalukhali",
+      "Baliakandi"
+    ]
+  },
+  {
+    "en": "Shariatpur",
+    "bn": "শরীয়তপুর",
+    "div": "Dhaka",
+    "famous_en": "Padma chars and river life",
+    "famous_bn": "পদ্মার চর ও নদীজীবন",
+    "spots": [
+      "Padma River chars",
+      "Mahisar Dighi"
+    ],
+    "history_en": "Shariatpur is a riverine district south of Dhaka, long affected by Padma erosion and char formation. It was once part of Faridpur.",
+    "history_bn": "শরীয়তপুর ঢাকার দক্ষিণে নদীবিধৌত জেলা, পদ্মার ভাঙন ও চর গঠনে দীর্ঘদিন প্রভাবিত। এটি একসময় ফরিদপুরের অংশ ছিল।",
+    "upazila_count": 6,
+    "notable_upazilas": [
+      "Shariatpur Sadar",
+      "Naria",
+      "Jajira",
+      "Bhedarganj",
+      "Gosairhat"
+    ]
+  },
+  {
+    "en": "Tangail",
+    "bn": "টাঙ্গাইল",
+    "div": "Dhaka",
+    "famous_en": "Tangail saree and Jamuna river",
+    "famous_bn": "টাঙ্গাইল শাড়ি ও যমুনা নদী",
+    "spots": [
+      "Jamuna Bridge area",
+      "Atia Mosque",
+      "Madhupur forest"
+    ],
+    "history_en": "Tangail is famous for handloom Tangail sarees and lies by the Jamuna. Madhupur's sal forest is a notable natural area.",
+    "history_bn": "টাঙ্গাইল হাতে বোনা টাঙ্গাইল শাড়ির জন্য বিখ্যাত, যমুনার পাশে অবস্থিত। মধুপুরের শালবন উল্লেখযোগ্য প্রাকৃতিক এলাকা।",
+    "upazila_count": 12,
+    "notable_upazilas": [
+      "Tangail Sadar",
+      "Mirzapur",
+      "Madhupur",
+      "Sakhipur",
+      "Ghatail"
+    ]
+  },
+  {
+    "en": "Bandarban",
+    "bn": "বান্দরবান",
+    "div": "Chattogram",
+    "famous_en": "Hill district, Nilgiri and Sangu river",
+    "famous_bn": "পার্বত্য জেলা, নীলগিরি ও সাঙ্গু নদী",
+    "spots": [
+      "Nilgiri",
+      "Nilachal",
+      "Buddha Dhatu Jadi (Golden Temple)",
+      "Sangu River"
+    ],
+    "history_en": "Bandarban is a hill district in the Chittagong Hill Tracts, home to many Indigenous communities. Its hills include some of Bangladesh's highest peaks.",
+    "history_bn": "বান্দরবান চট্টগ্রাম পার্বত্য অঞ্চলের জেলা, অনেক আদিবাসী জনগোষ্ঠীর আবাস। এর পাহাড়ে বাংলাদেশের সর্বোচ্চ শৃঙ্গগুলোর কয়েকটি রয়েছে।",
+    "upazila_count": 7,
+    "notable_upazilas": [
+      "Bandarban Sadar",
+      "Thanchi",
+      "Ruma",
+      "Rowangchhari",
+      "Lama"
+    ]
+  },
+  {
+    "en": "Brahmanbaria",
+    "bn": "ব্রাহ্মণবাড়িয়া",
+    "div": "Chattogram",
+    "famous_en": "Titas river and cultural heritage",
+    "famous_bn": "তিতাস নদী ও সাংস্কৃতিক ঐতিহ্য",
+    "spots": [
+      "Titas River",
+      "Haripur Zamindar Bari",
+      "Akhaura land port"
+    ],
+    "history_en": "Brahmanbaria lies by the Titas river and was part of old Tippera/Cumilla region. Akhaura is an important border trade point with India.",
+    "history_bn": "ব্রাহ্মণবাড়িয়া তিতাস নদীর পাশে, পুরনো ত্রিপুরা/কুমিল্লা অঞ্চলের অংশ ছিল। আখাউড়া ভারতের সঙ্গে গুরুত্বপূর্ণ সীমান্ত বাণিজ্য কেন্দ্র।",
+    "upazila_count": 9,
+    "notable_upazilas": [
+      "Brahmanbaria Sadar",
+      "Akhaura",
+      "Kasba",
+      "Ashuganj",
+      "Sarail"
+    ]
+  },
+  {
+    "en": "Chandpur",
+    "bn": "চাঁদপুর",
+    "div": "Chattogram",
+    "famous_en": "Hilsa fish and Meghna river",
+    "famous_bn": "ইলিশ মাছ ও মেঘনা নদী",
+    "spots": [
+      "Meghna River bank",
+      "Chandpur launch ghat"
+    ],
+    "history_en": "Chandpur is a river port at the Meghna-Dakatia confluence, famous for hilsa. It was once part of Cumilla district.",
+    "history_bn": "চাঁদপুর মেঘনা-ডাকাতিয়া সঙ্গমে নদীবন্দর, ইলিশের জন্য বিখ্যাত। এটি একসময় কুমিল্লা জেলার অংশ ছিল।",
+    "upazila_count": 8,
+    "notable_upazilas": [
+      "Chandpur Sadar",
+      "Haimchar",
+      "Matlab Uttar",
+      "Shahrasti",
+      "Hajiganj"
+    ]
+  },
+  {
+    "en": "Chattogram",
+    "bn": "চট্টগ্রাম",
+    "div": "Chattogram",
+    "famous_en": "Sea port, Patenga and hills",
+    "famous_bn": "সমুদ্রবন্দর, পতেঙ্গা ও পাহাড়",
+    "spots": [
+      "Patenga Sea Beach",
+      "Foy's Lake",
+      "Chattogram Port",
+      "War Cemetery"
+    ],
+    "history_en": "Chattogram has been a major port on the Bay of Bengal for centuries, visited by Arab, Portuguese and British traders. It is Bangladesh's main seaport city.",
+    "history_bn": "চট্টগ্রাম শতাব্দী ধরে বঙ্গোপসাগরের বড় বন্দর, আরব, পর্তুগিজ ও ব্রিটিশ বণিকরা এখানে এসেছেন। এটি বাংলাদেশের প্রধান সমুদ্রবন্দর নগরী।",
+    "upazila_count": 15,
+    "notable_upazilas": [
+      "Patiya",
+      "Sitakunda",
+      "Mirsharai",
+      "Anwara",
+      "Rangunia"
+    ]
+  },
+  {
+    "en": "Cox's Bazar",
+    "bn": "কক্সবাজার",
+    "div": "Chattogram",
+    "famous_en": "World's longest natural sea beach",
+    "famous_bn": "বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকত",
+    "spots": [
+      "Cox's Bazar Sea Beach",
+      "Saint Martin's Island",
+      "Himchari",
+      "Inani Beach"
+    ],
+    "history_en": "Cox's Bazar is named after British officer Hiram Cox in the late 1700s. Its long sandy beach along the Bay of Bengal is Bangladesh's top tourist destination.",
+    "history_bn": "কক্সবাজারের নাম ১৭০০-এর দশকের শেষে ব্রিটিশ কর্মকর্তা হিরাম কক্সের নামে। বঙ্গোপসাগর তীরের দীর্ঘ বালুকাবেলা বাংলাদেশের শীর্ষ পর্যটন কেন্দ্র।",
+    "upazila_count": 9,
+    "notable_upazilas": [
+      "Cox's Bazar Sadar",
+      "Teknaf",
+      "Ukhiya",
+      "Maheshkhali",
+      "Chakaria"
+    ]
+  },
+  {
+    "en": "Cumilla",
+    "bn": "কুমিল্লা",
+    "div": "Chattogram",
+    "famous_en": "Mainamati ruins and rasmalai",
+    "famous_bn": "ময়নামতি ধ্বংসাবশেষ ও রসমালাই",
+    "spots": [
+      "Mainamati Shalban Vihara",
+      "Cumilla War Cemetery",
+      "Dharmasagar"
+    ],
+    "history_en": "Cumilla, old Tippera, holds the Mainamati Buddhist ruins from early medieval Bengal. It is also famous for rasmalai sweets.",
+    "history_bn": "কুমিল্লা, পুরনো ত্রিপুরা, প্রাচীন বাংলার ময়নামতি বৌদ্ধ ধ্বংসাবশেষের জন্য পরিচিত। রসমালাই মিষ্টির জন্যও এটি বিখ্যাত।",
+    "upazila_count": 17,
+    "notable_upazilas": [
+      "Cumilla Sadar",
+      "Daudkandi",
+      "Chandina",
+      "Laksam",
+      "Muradnagar"
+    ]
+  },
+  {
+    "en": "Feni",
+    "bn": "ফেনী",
+    "div": "Chattogram",
+    "famous_en": "Gateway to Chattogram, Muhuri river",
+    "famous_bn": "চট্টগ্রামের প্রবেশদ্বার, মুহুরী নদী",
+    "spots": [
+      "Muhuri River",
+      "Feni River bank"
+    ],
+    "history_en": "Feni lies between Cumilla and Chattogram and was part of Noakhali. Its rivers and border location shape trade and farming.",
+    "history_bn": "ফেনী কুমিল্লা ও চট্টগ্রামের মাঝে, নোয়াখালীর অংশ ছিল। নদী ও সীমান্ত অবস্থান এর বাণিজ্য ও কৃষিকে প্রভাবিত করে।",
+    "upazila_count": 6,
+    "notable_upazilas": [
+      "Feni Sadar",
+      "Chhagalnaiya",
+      "Daganbhuiyan",
+      "Parshuram",
+      "Sonagazi"
+    ]
+  },
+  {
+    "en": "Khagrachhari",
+    "bn": "খাগড়াছড়ি",
+    "div": "Chattogram",
+    "famous_en": "Hills, Alutila cave and waterfalls",
+    "famous_bn": "পাহাড়, আলুটিলা গুহা ও ঝরনা",
+    "spots": [
+      "Alutila Cave",
+      "Risang Waterfall",
+      "Sajek Valley access"
+    ],
+    "history_en": "Khagrachhari is a hill district in the Chittagong Hill Tracts with Chakma, Marma, Tripura and other communities. Hills and rivers define its landscape.",
+    "history_bn": "খাগড়াছড়ি চট্টগ্রাম পার্বত্য অঞ্চলের জেলা, চাকমা, মারমা, ত্রিপুরাসহ নানা জনগোষ্ঠীর আবাস। পাহাড় ও নদী এর ভূদৃশ্য।",
+    "upazila_count": 8,
+    "notable_upazilas": [
+      "Khagrachhari Sadar",
+      "Dighinala",
+      "Matiranga",
+      "Ramgarh",
+      "Panchhari"
+    ]
+  },
+  {
+    "en": "Lakshmipur",
+    "bn": "লক্ষ্মীপুর",
+    "div": "Chattogram",
+    "famous_en": "Meghna river and betel nut",
+    "famous_bn": "মেঘনা নদী ও সুপারি",
+    "spots": [
+      "Meghna River bank",
+      "Dalal Bazar Zamindar Bari"
+    ],
+    "history_en": "Lakshmipur is a coastal-plain district by the Meghna, once part of Noakhali. Betel nut and coconut are common crops.",
+    "history_bn": "লক্ষ্মীপুর মেঘনার পাশে উপকূলীয় সমভূমির জেলা, একসময় নোয়াখালীর অংশ ছিল। সুপারি ও নারকেল এখানকার সাধারণ ফসল।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Lakshmipur Sadar",
+      "Raipur",
+      "Ramganj",
+      "Ramgati",
+      "Kamalnagar"
+    ]
+  },
+  {
+    "en": "Noakhali",
+    "bn": "নোয়াখালী",
+    "div": "Chattogram",
+    "famous_en": "Coastal district, Nijhum Dwip",
+    "famous_bn": "উপকূলীয় জেলা, নিঝুম দ্বীপ",
+    "spots": [
+      "Nijhum Dwip",
+      "Noakhali Science and Technology University area"
+    ],
+    "history_en": "Noakhali is a coastal district formed by Meghna delta land and chars. Its old town was lost to river erosion in the 1950s.",
+    "history_bn": "নোয়াখালী মেঘনা বদ্বীপের ভূমি ও চর দিয়ে গড়া উপকূলীয় জেলা। এর পুরনো শহর ১৯৫০-এর দশকে নদীভাঙনে হারিয়ে যায়।",
+    "upazila_count": 9,
+    "notable_upazilas": [
+      "Noakhali Sadar",
+      "Begumganj",
+      "Hatiya",
+      "Companiganj",
+      "Senbagh"
+    ]
+  },
+  {
+    "en": "Rangamati",
+    "bn": "রাঙামাটি",
+    "div": "Chattogram",
+    "famous_en": "Kaptai Lake and hill district",
+    "famous_bn": "কাপ্তাই হ্রদ ও পার্বত্য জেলা",
+    "spots": [
+      "Kaptai Lake",
+      "Shuvolong Waterfall",
+      "Hanging Bridge"
+    ],
+    "history_en": "Rangamati is the largest district by area, in the Chittagong Hill Tracts. Kaptai Lake was created by a dam on the Karnaphuli in the 1960s.",
+    "history_bn": "রাঙামাটি আয়তনে সবচেয়ে বড় জেলা, চট্টগ্রাম পার্বত্য অঞ্চলে। ১৯৬০-এর দশকে কর্ণফুলীতে বাঁধ দিয়ে কাপ্তাই হ্রদ তৈরি হয়।",
+    "upazila_count": 10,
+    "notable_upazilas": [
+      "Rangamati Sadar",
+      "Kaptai",
+      "Baghaichhari",
+      "Langadu",
+      "Rajasthali"
+    ]
+  },
+  {
+    "en": "Bagerhat",
+    "bn": "বাগেরহাট",
+    "div": "Khulna",
+    "famous_en": "Sixty Dome Mosque and Sundarbans gateway",
+    "famous_bn": "ষাট গম্বুজ মসজিদ ও সুন্দরবনের প্রবেশদ্বার",
+    "spots": [
+      "Sixty Dome Mosque",
+      "Khan Jahan Ali Tomb",
+      "Sundarbans (Mongla side)"
+    ],
+    "history_en": "Bagerhat was founded as Khalifatabad in the 1400s by Khan Jahan Ali. Its Sixty Dome Mosque is a UNESCO World Heritage Site.",
+    "history_bn": "বাগেরহাট ১৪০০-এর দশকে খান জাহান আলী খলিফাতাবাদ নামে প্রতিষ্ঠা করেন। ষাট গম্বুজ মসজিদ ইউনেস্কো বিশ্ব ঐতিহ্য।",
+    "upazila_count": 9,
+    "notable_upazilas": [
+      "Bagerhat Sadar",
+      "Mongla",
+      "Morrelganj",
+      "Rampal",
+      "Fakirhat"
+    ]
+  },
+  {
+    "en": "Chuadanga",
+    "bn": "চুয়াডাঙ্গা",
+    "div": "Khulna",
+    "famous_en": "First capital of independent Bangladesh government area",
+    "famous_bn": "স্বাধীন বাংলাদেশ সরকারের প্রথম রাজধানী এলাকা",
+    "spots": [
+      "Alamdanga",
+      "Darshana border area"
+    ],
+    "history_en": "Chuadanga is a western border district; Mujibnagar nearby in Meherpur is linked to 1971, while Chuadanga saw early liberation war activity. Darshana is a rail border point.",
+    "history_bn": "চুয়াডাঙ্গা পশ্চিম সীমান্তের জেলা; পাশের মেহেরপুরের মুজিবনগর ১৯৭১-এর সঙ্গে যুক্ত, চুয়াডাঙ্গায় মুক্তিযুদ্ধের শুরুর তৎপরতা ছিল। দর্শনা রেল সীমান্ত কেন্দ্র।",
+    "upazila_count": 4,
+    "notable_upazilas": [
+      "Chuadanga Sadar",
+      "Alamdanga",
+      "Damurhuda",
+      "Jibannagar"
+    ]
+  },
+  {
+    "en": "Jashore",
+    "bn": "যশোর",
+    "div": "Khulna",
+    "famous_en": "Date molasses, flower market and Benapole port",
+    "famous_bn": "খেজুরের গুড়, ফুলের বাজার ও বেনাপোল বন্দর",
+    "spots": [
+      "Benapole Land Port",
+      "Gadkhali flower market",
+      "Michael Madhusudan Dutt's home, Sagardari"
+    ],
+    "history_en": "Jashore is an old district in southwestern Bengal, home of poet Michael Madhusudan Dutt. Benapole is Bangladesh's largest land port with India.",
+    "history_bn": "যশোর দক্ষিণ-পশ্চিম বাংলার পুরনো জেলা, কবি মাইকেল মধুসূদন দত্তের জন্মভূমি। বেনাপোল ভারতের সঙ্গে বাংলাদেশের সবচেয়ে বড় স্থলবন্দর।",
+    "upazila_count": 8,
+    "notable_upazilas": [
+      "Jashore Sadar",
+      "Benapole (Sharsha)",
+      "Jhikargachha",
+      "Keshabpur",
+      "Manirampur"
+    ]
+  },
+  {
+    "en": "Jhenaidah",
+    "bn": "ঝিনাইদহ",
+    "div": "Khulna",
+    "famous_en": "Agriculture and Nabaganga river",
+    "famous_bn": "কৃষি ও নবগঙ্গা নদী",
+    "spots": [
+      "Nabaganga River",
+      "Mia Bari Mosque area"
+    ],
+    "history_en": "Jhenaidah was part of Jashore and is an agricultural district in the southwest. Rivers like the Nabaganga cross its plains.",
+    "history_bn": "ঝিনাইদহ যশোরের অংশ ছিল, দক্ষিণ-পশ্চিমের কৃষিপ্রধান জেলা। নবগঙ্গার মতো নদী এর সমভূমি দিয়ে বয়ে গেছে।",
+    "upazila_count": 6,
+    "notable_upazilas": [
+      "Jhenaidah Sadar",
+      "Kaliganj",
+      "Kotchandpur",
+      "Maheshpur",
+      "Harinakundu"
+    ]
+  },
+  {
+    "en": "Khulna",
+    "bn": "খুলনা",
+    "div": "Khulna",
+    "famous_en": "Sundarbans gateway and shrimp",
+    "famous_bn": "সুন্দরবনের প্রবেশদ্বার ও চিংড়ি",
+    "spots": [
+      "Sundarbans",
+      "Rupsha Bridge",
+      "Khulna Shipyard area"
+    ],
+    "history_en": "Khulna grew as a port and industrial city on the Rupsha river near the Sundarbans. Shrimp and jute have long been important exports.",
+    "history_bn": "খুলনা রূপসা নদীর তীরে সুন্দরবনের কাছে বন্দর ও শিল্পনগরী হিসেবে গড়ে ওঠে। চিংড়ি ও পাট দীর্ঘদিন গুরুত্বপূর্ণ রপ্তানি।",
+    "upazila_count": 9,
+    "notable_upazilas": [
+      "Khulna Sadar",
+      "Dumuria",
+      "Paikgachha",
+      "Dacope",
+      "Batiaghata"
+    ]
+  },
+  {
+    "en": "Kushtia",
+    "bn": "কুষ্টিয়া",
+    "div": "Khulna",
+    "famous_en": "Lalon Shah and Rabindranath's Shilaidaha",
+    "famous_bn": "লালন শাহ ও রবীন্দ্রনাথের শিলাইদহ",
+    "spots": [
+      "Lalon Shah Shrine",
+      "Shilaidaha Kuthibari",
+      "Hardinge Bridge area"
+    ],
+    "history_en": "Kushtia is linked to Baul saint Lalon Shah and Rabindranath Tagore's Shilaidaha estate by the Padma. It was part of Nadia in British Bengal.",
+    "history_bn": "কুষ্টিয়া বাউল সাধক লালন শাহ ও পদ্মাপাড়ে রবীন্দ্রনাথের শিলাইদহের সঙ্গে যুক্ত। ব্রিটিশ বাংলায় এটি নদীয়ার অংশ ছিল।",
+    "upazila_count": 6,
+    "notable_upazilas": [
+      "Kushtia Sadar",
+      "Kumarkhali",
+      "Khoksa",
+      "Mirpur",
+      "Bheramara"
+    ]
+  },
+  {
+    "en": "Magura",
+    "bn": "মাগুরা",
+    "div": "Khulna",
+    "famous_en": "Agriculture and Nabaganga river",
+    "famous_bn": "কৃষি ও নবগঙ্গা নদী",
+    "spots": [
+      "Nabaganga River",
+      "Magura town park area"
+    ],
+    "history_en": "Magura was part of Jashore and is a farming district in the southwest. It became a separate district in the 1980s.",
+    "history_bn": "মাগুরা যশোরের অংশ ছিল, দক্ষিণ-পশ্চিমের কৃষিপ্রধান জেলা। ১৯৮০-এর দশকে এটি আলাদা জেলা হয়।",
+    "upazila_count": 4,
+    "notable_upazilas": [
+      "Magura Sadar",
+      "Mohammadpur",
+      "Shalikha",
+      "Sreepur"
+    ]
+  },
+  {
+    "en": "Meherpur",
+    "bn": "মেহেরপুর",
+    "div": "Khulna",
+    "famous_en": "Mujibnagar, first government of Bangladesh",
+    "famous_bn": "মুজিবনগর, বাংলাদেশের প্রথম সরকার",
+    "spots": [
+      "Mujibnagar Memorial",
+      "Amjhupi Nilkuthi"
+    ],
+    "history_en": "Meherpur's Mujibnagar is where the first government of independent Bangladesh took oath on 17 April 1971. It is a small western border district.",
+    "history_bn": "মেহেরপুরের মুজিবনগরে ১৯৭১ সালের ১৭ এপ্রিল স্বাধীন বাংলাদেশের প্রথম সরকার শপথ নেয়। এটি ছোট পশ্চিম সীমান্তের জেলা।",
+    "upazila_count": 3,
+    "notable_upazilas": [
+      "Meherpur Sadar",
+      "Mujibnagar",
+      "Gangni"
+    ]
+  },
+  {
+    "en": "Narail",
+    "bn": "নড়াইল",
+    "div": "Khulna",
+    "famous_en": "Chitra river and artist S.M. Sultan",
+    "famous_bn": "চিত্রা নদী ও শিল্পী এস এম সুলতান",
+    "spots": [
+      "S.M. Sultan Complex",
+      "Chitra River"
+    ],
+    "history_en": "Narail is home district of painter S.M. Sultan and lies by the Chitra river. It was once part of Jashore.",
+    "history_bn": "নড়াইল চিত্রশিল্পী এস এম সুলতানের জন্মজেলা, চিত্রা নদীর পাশে। এটি একসময় যশোরের অংশ ছিল।",
+    "upazila_count": 3,
+    "notable_upazilas": [
+      "Narail Sadar",
+      "Kalia",
+      "Lohagara"
+    ]
+  },
+  {
+    "en": "Satkhira",
+    "bn": "সাতক্ষীরা",
+    "div": "Khulna",
+    "famous_en": "Sundarbans and shrimp farming",
+    "famous_bn": "সুন্দরবন ও চিংড়ি চাষ",
+    "spots": [
+      "Sundarbans (Satkhira range)",
+      "Debhata Zamindar Bari"
+    ],
+    "history_en": "Satkhira is a southwestern coastal district bordering the Sundarbans and India. Shrimp farming and mangrove forests are central to life here.",
+    "history_bn": "সাতক্ষীরা দক্ষিণ-পশ্চিম উপকূলের জেলা, সুন্দরবন ও ভারতের সীমানায়। চিংড়ি চাষ ও ম্যানগ্রোভ বন এখানকার জীবনের কেন্দ্র।",
+    "upazila_count": 7,
+    "notable_upazilas": [
+      "Satkhira Sadar",
+      "Shyamnagar",
+      "Kaliganj",
+      "Tala",
+      "Debhata"
+    ]
+  },
+  {
+    "en": "Bogura",
+    "bn": "বগুড়া",
+    "div": "Rajshahi",
+    "famous_en": "Mahasthangarh ancient city and curd",
+    "famous_bn": "মহাস্থানগড় প্রাচীন নগর ও দই",
+    "spots": [
+      "Mahasthangarh",
+      "Bogura curd shops",
+      "Karatoya River"
+    ],
+    "history_en": "Bogura holds Mahasthangarh, one of Bengal's oldest urban sites, by the Karatoya. It is also famous for sweet curd.",
+    "history_bn": "বগুড়ায় করতোয়ার পাশে বাংলার প্রাচীনতম নগরগুলোর একটি মহাস্থানগড় রয়েছে। মিষ্টি দইয়ের জন্যও এটি বিখ্যাত।",
+    "upazila_count": 12,
+    "notable_upazilas": [
+      "Bogura Sadar",
+      "Sherpur",
+      "Shibganj",
+      "Sariakandi",
+      "Gabtali"
+    ]
+  },
+  {
+    "en": "Joypurhat",
+    "bn": "জয়পুরহাট",
+    "div": "Rajshahi",
+    "famous_en": "Agriculture and limestone",
+    "famous_bn": "কৃষি ও চুনাপাথর",
+    "spots": [
+      "Joypurhat town",
+      "Hillli land port area"
+    ],
+    "history_en": "Joypurhat was part of Bogura and is a northern farming district near India. Hilli is a nearby border trade point.",
+    "history_bn": "জয়পুরহাট বগুড়ার অংশ ছিল, ভারতের কাছে উত্তরাঞ্চলের কৃষিজেলা। হিলি কাছের সীমান্ত বাণিজ্য কেন্দ্র।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Joypurhat Sadar",
+      "Panchbibi",
+      "Akkelpur",
+      "Kalai",
+      "Khetlal"
+    ]
+  },
+  {
+    "en": "Naogaon",
+    "bn": "নওগাঁ",
+    "div": "Rajshahi",
+    "famous_en": "Paharpur Buddhist monastery and rice",
+    "famous_bn": "পাহাড়পুর বৌদ্ধ বিহার ও ধান",
+    "spots": [
+      "Paharpur Somapura Mahavihara",
+      "Kusumba Mosque"
+    ],
+    "history_en": "Naogaon holds Paharpur's Somapura Mahavihara, an 8th-century Buddhist monastery and UNESCO site. It is a major rice-growing district.",
+    "history_bn": "নওগাঁয় অষ্টম শতকের বৌদ্ধ বিহার পাহাড়পুরের সোমপুর মহাবিহার রয়েছে, যা ইউনেস্কো ঐতিহ্য। এটি বড় ধান উৎপাদনকারী জেলা।",
+    "upazila_count": 11,
+    "notable_upazilas": [
+      "Naogaon Sadar",
+      "Badalgachhi",
+      "Patnitala",
+      "Manda",
+      "Dhamoirhat"
+    ]
+  },
+  {
+    "en": "Natore",
+    "bn": "নাটোর",
+    "div": "Rajshahi",
+    "famous_en": "Rani Bhabani and Uttara Ganabhaban",
+    "famous_bn": "রানি ভবানী ও উত্তরা গণভবন",
+    "spots": [
+      "Uttara Ganabhaban (Dighapatia Palace)",
+      "Natore Rajbari"
+    ],
+    "history_en": "Natore is linked to Rani Bhabani, an 18th-century zamindar of Rajshahi. Its palaces reflect that zamindari era.",
+    "history_bn": "নাটোর রাজশাহীর অষ্টাদশ শতকের জমিদার রানি ভবানীর সঙ্গে যুক্ত। এর প্রাসাদগুলো সেই জমিদারি যুগের স্মৃতি।",
+    "upazila_count": 7,
+    "notable_upazilas": [
+      "Natore Sadar",
+      "Singra",
+      "Bagatipara",
+      "Lalpur",
+      "Gurudaspur"
+    ]
+  },
+  {
+    "en": "Chapai Nawabganj",
+    "bn": "চাঁপাইনবাবগঞ্জ",
+    "div": "Rajshahi",
+    "famous_en": "Mango capital and Sona Mosque",
+    "famous_bn": "আমের রাজধানী ও সোনা মসজিদ",
+    "spots": [
+      "Sona Mosque",
+      "Mango orchards",
+      "Mahananda River"
+    ],
+    "history_en": "Chapai Nawabganj, old Nawabganj, is Bangladesh's mango heartland by the Mahananda. Sona Mosque is a Sultanate-era landmark.",
+    "history_bn": "চাঁপাইনবাবগঞ্জ, পুরনো নবাবগঞ্জ, মহানন্দার পাশে বাংলাদেশের আমের কেন্দ্র। সোনা মসজিদ সুলতানি আমলের নিদর্শন।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Chapai Nawabganj Sadar",
+      "Shibganj",
+      "Gomastapur",
+      "Nachole",
+      "Bholahat"
+    ]
+  },
+  {
+    "en": "Pabna",
+    "bn": "পাবনা",
+    "div": "Rajshahi",
+    "famous_en": "Padma river, Ishwardi and Hardinge Bridge",
+    "famous_bn": "পদ্মা নদী, ঈশ্বরদী ও হার্ডিঞ্জ ব্রিজ",
+    "spots": [
+      "Hardinge Bridge",
+      "Ishwardi",
+      "Padma River bank"
+    ],
+    "history_en": "Pabna lies by the Padma and was part of old Rajshahi region. Ishwardi is a rail junction and site of the Rooppur nuclear plant.",
+    "history_bn": "পাবনা পদ্মার পাশে, পুরনো রাজশাহী অঞ্চলের অংশ ছিল। ঈশ্বরদী রেল জংশন ও রূপপুর পারমাণবিক কেন্দ্রের স্থান।",
+    "upazila_count": 9,
+    "notable_upazilas": [
+      "Pabna Sadar",
+      "Ishwardi",
+      "Sujanagar",
+      "Bera",
+      "Atgharia"
+    ]
+  },
+  {
+    "en": "Rajshahi",
+    "bn": "রাজশাহী",
+    "div": "Rajshahi",
+    "famous_en": "Silk city and Padma river",
+    "famous_bn": "রেশম নগরী ও পদ্মা নদী",
+    "spots": [
+      "Padma River bank (T-Bandh)",
+      "Varendra Research Museum",
+      "Rajshahi silk shops"
+    ],
+    "history_en": "Rajshahi grew on the Padma as a silk and education centre in British Bengal. Varendra Museum preserves the region's ancient history.",
+    "history_bn": "রাজশাহী পদ্মার তীরে ব্রিটিশ বাংলায় রেশম ও শিক্ষার কেন্দ্র হিসেবে গড়ে ওঠে। বরেন্দ্র জাদুঘর অঞ্চলের প্রাচীন ইতিহাস ধরে রেখেছে।",
+    "upazila_count": 9,
+    "notable_upazilas": [
+      "Rajshahi Sadar (Boalia)",
+      "Paba",
+      "Godagari",
+      "Tanore",
+      "Bagha"
+    ]
+  },
+  {
+    "en": "Sirajganj",
+    "bn": "সিরাজগঞ্জ",
+    "div": "Rajshahi",
+    "famous_en": "Jamuna river and weaving",
+    "famous_bn": "যমুনা নদী ও তাঁত",
+    "spots": [
+      "Jamuna Bridge area",
+      "Jamuna River bank"
+    ],
+    "history_en": "Sirajganj is a Jamuna river port and weaving district, once part of Pabna. The Jamuna Bridge links it to Tangail and Dhaka.",
+    "history_bn": "সিরাজগঞ্জ যমুনার নদীবন্দর ও তাঁতের জেলা, একসময় পাবনার অংশ ছিল। যমুনা সেতু একে টাঙ্গাইল ও ঢাকার সঙ্গে যুক্ত করেছে।",
+    "upazila_count": 9,
+    "notable_upazilas": [
+      "Sirajganj Sadar",
+      "Shahjadpur",
+      "Ullapara",
+      "Belkuchi",
+      "Kazipur"
+    ]
+  },
+  {
+    "en": "Barguna",
+    "bn": "বরগুনা",
+    "div": "Barishal",
+    "famous_en": "Coastal district and Bishkhali river",
+    "famous_bn": "উপকূলীয় জেলা ও বিষখালী নদী",
+    "spots": [
+      "Bishkhali River",
+      "Sonakata beach area"
+    ],
+    "history_en": "Barguna is a southern coastal district facing the Bay of Bengal, once part of Patuakhali. Cyclones and tidal rivers shape life here.",
+    "history_bn": "বরগুনা বঙ্গোপসাগরমুখী দক্ষিণ উপকূলের জেলা, একসময় পটুয়াখালীর অংশ ছিল। ঘূর্ণিঝড় ও জোয়ার-ভাটার নদী এখানকার জীবনকে রূপ দেয়।",
+    "upazila_count": 6,
+    "notable_upazilas": [
+      "Barguna Sadar",
+      "Patharghata",
+      "Amtali",
+      "Betagi",
+      "Bamna"
+    ]
+  },
+  {
+    "en": "Barishal",
+    "bn": "বরিশাল",
+    "div": "Barishal",
+    "famous_en": "River city, floating guava market",
+    "famous_bn": "নদীর শহর, ভাসমান পেয়ারা বাজার",
+    "spots": [
+      "Floating Guava Market, Jhalokati border",
+      "Durga Sagar",
+      "Kirtonkhola River"
+    ],
+    "history_en": "Barishal, once Bakerganj, is a river city in the delta famous for canals and paddy. Poet Jibanananda Das was born here.",
+    "history_bn": "বরিশাল, একসময় বাকেরগঞ্জ, বদ্বীপের নদীশহর, খাল ও ধানের জন্য বিখ্যাত। কবি জীবনানন্দ দাশ এখানে জন্ম নেন।",
+    "upazila_count": 10,
+    "notable_upazilas": [
+      "Barishal Sadar",
+      "Bakerganj",
+      "Banaripara",
+      "Wazirpur",
+      "Gournadi"
+    ]
+  },
+  {
+    "en": "Bhola",
+    "bn": "ভোলা",
+    "div": "Barishal",
+    "famous_en": "Largest island district, Meghna estuary",
+    "famous_bn": "সবচেয়ে বড় দ্বীপজেলা, মেঘনা মোহনা",
+    "spots": [
+      "Meghna River",
+      "Char Kukri-Mukri"
+    ],
+    "history_en": "Bhola is Bangladesh's largest island district in the Meghna estuary. River erosion and chars are part of its history.",
+    "history_bn": "ভোলা মেঘনা মোহনায় বাংলাদেশের সবচেয়ে বড় দ্বীপজেলা। নদীভাঙন ও চর এর ইতিহাসের অংশ।",
+    "upazila_count": 7,
+    "notable_upazilas": [
+      "Bhola Sadar",
+      "Char Fasson",
+      "Lalmohan",
+      "Tazumuddin",
+      "Manpura"
+    ]
+  },
+  {
+    "en": "Jhalokati",
+    "bn": "ঝালকাঠি",
+    "div": "Barishal",
+    "famous_en": "Floating guava market and rivers",
+    "famous_bn": "ভাসমান পেয়ারা বাজার ও নদী",
+    "spots": [
+      "Floating Guava Market, Bhimruli",
+      "Sugandha River"
+    ],
+    "history_en": "Jhalokati was part of Barishal and is known for canals and the floating guava market at Bhimruli. Rivers are its main routes.",
+    "history_bn": "ঝালকাঠি বরিশালের অংশ ছিল, খাল ও ভীমরুলির ভাসমান পেয়ারা বাজারের জন্য পরিচিত। নদীই এর প্রধান পথ।",
+    "upazila_count": 4,
+    "notable_upazilas": [
+      "Jhalokati Sadar",
+      "Nalchity",
+      "Rajapur",
+      "Kathalia"
+    ]
+  },
+  {
+    "en": "Patuakhali",
+    "bn": "পটুয়াখালী",
+    "div": "Barishal",
+    "famous_en": "Kuakata sea beach",
+    "famous_bn": "কুয়াকাটা সমুদ্রসৈকত",
+    "spots": [
+      "Kuakata Sea Beach",
+      "Payra Port area"
+    ],
+    "history_en": "Patuakhali is a coastal district; Kuakata is known for seeing both sunrise and sunset over the sea. Payra is a newer seaport.",
+    "history_bn": "পটুয়াখালী উপকূলীয় জেলা; কুয়াকাটা সমুদ্রে সূর্যোদয় ও সূর্যাস্ত দুটোই দেখার জন্য পরিচিত। পায়রা নতুন সমুদ্রবন্দর।",
+    "upazila_count": 8,
+    "notable_upazilas": [
+      "Patuakhali Sadar",
+      "Kalapara",
+      "Bauphal",
+      "Galachipa",
+      "Dashmina"
+    ]
+  },
+  {
+    "en": "Pirojpur",
+    "bn": "পিরোজপুর",
+    "div": "Barishal",
+    "famous_en": "Rivers, guava and coconut",
+    "famous_bn": "নদী, পেয়ারা ও নারকেল",
+    "spots": [
+      "Baleshwar River",
+      "Swarupkathi guava area"
+    ],
+    "history_en": "Pirojpur was part of Barishal/Bakerganj and is a riverine delta district. Guava orchards around Swarupkathi are well known.",
+    "history_bn": "পিরোজপুর বরিশাল/বাকেরগঞ্জের অংশ ছিল, নদীবিধৌত বদ্বীপ জেলা। স্বরূপকাঠির পেয়ারা বাগান সুপরিচিত।",
+    "upazila_count": 7,
+    "notable_upazilas": [
+      "Pirojpur Sadar",
+      "Mathbaria",
+      "Nesarabad (Swarupkathi)",
+      "Bhandaria",
+      "Kawkhali"
+    ]
+  },
+  {
+    "en": "Habiganj",
+    "bn": "হবিগঞ্জ",
+    "div": "Sylhet",
+    "famous_en": "Tea gardens and haor",
+    "famous_bn": "চা বাগান ও হাওর",
+    "spots": [
+      "Satchari National Park",
+      "Tea gardens, Chunarughat"
+    ],
+    "history_en": "Habiganj is part of greater Sylhet, with tea gardens in the east and haor wetlands in the west. It was once part of Sylhet district.",
+    "history_bn": "হবিগঞ্জ বৃহত্তর সিলেটের অংশ, পূর্বে চা বাগান ও পশ্চিমে হাওর। এটি একসময় সিলেট জেলার অংশ ছিল।",
+    "upazila_count": 9,
+    "notable_upazilas": [
+      "Habiganj Sadar",
+      "Chunarughat",
+      "Madhabpur",
+      "Nabiganj",
+      "Ajmiriganj"
+    ]
+  },
+  {
+    "en": "Moulvibazar",
+    "bn": "মৌলভীবাজার",
+    "div": "Sylhet",
+    "famous_en": "Tea capital and Sreemangal",
+    "famous_bn": "চায়ের রাজধানী ও শ্রীমঙ্গল",
+    "spots": [
+      "Sreemangal tea gardens",
+      "Lawachara National Park",
+      "Madhabkunda Waterfall"
+    ],
+    "history_en": "Moulvibazar is Bangladesh's tea heartland around Sreemangal. Lawachara rainforest protects rich wildlife.",
+    "history_bn": "মৌলভীবাজার শ্রীমঙ্গল ঘিরে বাংলাদেশের চায়ের কেন্দ্র। লাউয়াছড়া বন সমৃদ্ধ বন্যপ্রাণী রক্ষা করে।",
+    "upazila_count": 7,
+    "notable_upazilas": [
+      "Moulvibazar Sadar",
+      "Sreemangal",
+      "Kulaura",
+      "Barlekha",
+      "Kamalganj"
+    ]
+  },
+  {
+    "en": "Sunamganj",
+    "bn": "সুনামগঞ্জ",
+    "div": "Sylhet",
+    "famous_en": "Haor capital and Tanguar Haor",
+    "famous_bn": "হাওরের রাজধানী ও টাঙ্গুয়ার হাওর",
+    "spots": [
+      "Tanguar Haor",
+      "Shimul Bagan",
+      "Jadukata River"
+    ],
+    "history_en": "Sunamganj is a haor district by the Meghalaya hills, famous for Tanguar Haor wetlands. Baul poet Hason Raja lived here.",
+    "history_bn": "সুনামগঞ্জ মেঘালয় পাহাড়ের পাশে হাওর জেলা, টাঙ্গুয়ার হাওরের জন্য বিখ্যাত। বাউল কবি হাছন রাজা এখানে থাকতেন।",
+    "upazila_count": 12,
+    "notable_upazilas": [
+      "Sunamganj Sadar",
+      "Tahirpur",
+      "Chhatak",
+      "Jagannathpur",
+      "Derai"
+    ]
+  },
+  {
+    "en": "Sylhet",
+    "bn": "সিলেট",
+    "div": "Sylhet",
+    "famous_en": "Tea gardens, Hazrat Shah Jalal shrine",
+    "famous_bn": "চা বাগান, হযরত শাহজালালের মাজার",
+    "spots": [
+      "Hazrat Shah Jalal Shrine",
+      "Ratargul Swamp Forest",
+      "Jaflong",
+      "Bichanakandi"
+    ],
+    "history_en": "Sylhet is an old region by the Surma river, linked to Sufi saint Shah Jalal in the 1300s. Tea gardens and hills bordering India define it.",
+    "history_bn": "সিলেট সুরমা নদীর পাশে পুরনো অঞ্চল, ১৩০০-এর দশকে সুফি সাধক শাহজালালের সঙ্গে যুক্ত। চা বাগান ও ভারত সীমান্তের পাহাড় এর বৈশিষ্ট্য।",
+    "upazila_count": 13,
+    "notable_upazilas": [
+      "Sylhet Sadar",
+      "Beanibazar",
+      "Golapganj",
+      "Jaintiapur",
+      "Companiganj"
+    ]
+  },
+  {
+    "en": "Dinajpur",
+    "bn": "দিনাজপুর",
+    "div": "Rangpur",
+    "famous_en": "Kantajew Temple and litchi",
+    "famous_bn": "কান্তজিউ মন্দির ও লিচু",
+    "spots": [
+      "Kantajew Temple",
+      "Ramsagar",
+      "Dinajpur Rajbari area"
+    ],
+    "history_en": "Dinajpur is an old northern district; its Kantajew Temple (1700s) is famed for terracotta. Litchi and rice are major crops.",
+    "history_bn": "দিনাজপুর উত্তরাঞ্চলের পুরনো জেলা; ১৭০০-এর দশকের কান্তজিউ মন্দির টেরাকোটার জন্য বিখ্যাত। লিচু ও ধান প্রধান ফসল।",
+    "upazila_count": 13,
+    "notable_upazilas": [
+      "Dinajpur Sadar",
+      "Birganj",
+      "Parbatipur",
+      "Phulbari",
+      "Hakimpur (Hili)"
+    ]
+  },
+  {
+    "en": "Gaibandha",
+    "bn": "গাইবান্ধা",
+    "div": "Rangpur",
+    "famous_en": "Brahmaputra chars and agriculture",
+    "famous_bn": "ব্রহ্মপুত্রের চর ও কৃষি",
+    "spots": [
+      "Brahmaputra River chars",
+      "Balashighat"
+    ],
+    "history_en": "Gaibandha was part of Rangpur and lies by the Brahmaputra-Jamuna chars. Farming and river life dominate.",
+    "history_bn": "গাইবান্ধা রংপুরের অংশ ছিল, ব্রহ্মপুত্র-যমুনার চরের পাশে অবস্থিত। কৃষি ও নদীজীবন এখানে প্রধান।",
+    "upazila_count": 7,
+    "notable_upazilas": [
+      "Gaibandha Sadar",
+      "Gobindaganj",
+      "Palashbari",
+      "Sundarganj",
+      "Saghata"
+    ]
+  },
+  {
+    "en": "Kurigram",
+    "bn": "কুড়িগ্রাম",
+    "div": "Rangpur",
+    "famous_en": "Brahmaputra river and chars",
+    "famous_bn": "ব্রহ্মপুত্র নদ ও চর",
+    "spots": [
+      "Brahmaputra River",
+      "Dharla Bridge area"
+    ],
+    "history_en": "Kurigram is a northern river district by the Brahmaputra and Dharla, once part of Rangpur. Floods and chars shape livelihoods.",
+    "history_bn": "কুড়িগ্রাম ব্রহ্মপুত্র ও ধরলার পাশে উত্তরাঞ্চলের নদীজেলা, একসময় রংপুরের অংশ ছিল। বন্যা ও চর জীবিকাকে রূপ দেয়।",
+    "upazila_count": 9,
+    "notable_upazilas": [
+      "Kurigram Sadar",
+      "Ulipur",
+      "Nageshwari",
+      "Bhurungamari",
+      "Chilmari"
+    ]
+  },
+  {
+    "en": "Lalmonirhat",
+    "bn": "লালমনিরহাট",
+    "div": "Rangpur",
+    "famous_en": "Teesta river and border district",
+    "famous_bn": "তিস্তা নদী ও সীমান্ত জেলা",
+    "spots": [
+      "Teesta River",
+      "Burimari land port"
+    ],
+    "history_en": "Lalmonirhat was part of Rangpur and lies by the Teesta near India. Burimari is a border trade point.",
+    "history_bn": "লালমনিরহাট রংপুরের অংশ ছিল, ভারতের কাছে তিস্তার পাশে অবস্থিত। বুড়িমারী সীমান্ত বাণিজ্য কেন্দ্র।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Lalmonirhat Sadar",
+      "Patgram",
+      "Hatibandha",
+      "Aditmari",
+      "Kaliganj"
+    ]
+  },
+  {
+    "en": "Nilphamari",
+    "bn": "নীলফামারী",
+    "div": "Rangpur",
+    "famous_en": "Saidpur rail town and Uttara EPZ",
+    "famous_bn": "সৈয়দপুর রেলশহর ও উত্তরা ইপিজেড",
+    "spots": [
+      "Saidpur",
+      "Uttara EPZ",
+      "Teesta Barrage area"
+    ],
+    "history_en": "Nilphamari was part of Rangpur; Saidpur grew as a British-era railway workshop town. The Teesta Barrage is nearby at Dalia.",
+    "history_bn": "নীলফামারী রংপুরের অংশ ছিল; সৈয়দপুর ব্রিটিশ আমলের রেল কারখানার শহর হিসেবে গড়ে ওঠে। ডালিয়ায় তিস্তা ব্যারেজ কাছে।",
+    "upazila_count": 6,
+    "notable_upazilas": [
+      "Nilphamari Sadar",
+      "Saidpur",
+      "Jaldhaka",
+      "Dimla",
+      "Domar"
+    ]
+  },
+  {
+    "en": "Panchagarh",
+    "bn": "পঞ্চগড়",
+    "div": "Rangpur",
+    "famous_en": "Northernmost district, tea and Kanchenjunga view",
+    "famous_bn": "সর্বউত্তরের জেলা, চা ও কাঞ্চনজঙ্ঘা দর্শন",
+    "spots": [
+      "Tetulia",
+      "Banglabandha land port",
+      "Panchagarh tea gardens"
+    ],
+    "history_en": "Panchagarh is Bangladesh's northernmost district, near Darjeeling hills. On clear days Kanchenjunga can be seen from Tetulia.",
+    "history_bn": "পঞ্চগড় বাংলাদেশের সর্বউত্তরের জেলা, দার্জিলিং পাহাড়ের কাছে। পরিষ্কার দিনে তেঁতুলিয়া থেকে কাঞ্চনজঙ্ঘা দেখা যায়।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Panchagarh Sadar",
+      "Tetulia",
+      "Debiganj",
+      "Boda",
+      "Atwari"
+    ]
+  },
+  {
+    "en": "Rangpur",
+    "bn": "রংপুর",
+    "div": "Rangpur",
+    "famous_en": "Northern city, Begum Rokeya's home district",
+    "famous_bn": "উত্তরের শহর, বেগম রোকেয়ার জন্মজেলা",
+    "spots": [
+      "Tajhat Palace",
+      "Begum Rokeya's home, Pairaband",
+      "Carmichael College"
+    ],
+    "history_en": "Rangpur is an old northern administrative centre; Begum Rokeya, pioneer of women's education, was born at Pairaband in 1880.",
+    "history_bn": "রংপুর উত্তরাঞ্চলের পুরনো প্রশাসনিক কেন্দ্র; নারীশিক্ষার পথিকৃৎ বেগম রোকেয়া ১৮৮০ সালে পায়রাবন্দে জন্ম নেন।",
+    "upazila_count": 8,
+    "notable_upazilas": [
+      "Rangpur Sadar",
+      "Mithapukur",
+      "Pirganj",
+      "Badarganj",
+      "Kaunia"
+    ]
+  },
+  {
+    "en": "Thakurgaon",
+    "bn": "ঠাকুরগাঁও",
+    "div": "Rangpur",
+    "famous_en": "Agriculture and Tangon river",
+    "famous_bn": "কৃষি ও টাঙ্গন নদী",
+    "spots": [
+      "Tangon River",
+      "Thakurgaon Sugar Mills area"
+    ],
+    "history_en": "Thakurgaon was part of Dinajpur and is a northwestern farming district near India. Sugarcane and rice are important.",
+    "history_bn": "ঠাকুরগাঁও দিনাজপুরের অংশ ছিল, ভারতের কাছে উত্তর-পশ্চিমের কৃষিজেলা। আখ ও ধান এখানে গুরুত্বপূর্ণ।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Thakurgaon Sadar",
+      "Pirganj",
+      "Ranisankail",
+      "Baliadangi",
+      "Haripur"
+    ]
+  },
+  {
+    "en": "Jamalpur",
+    "bn": "জামালপুর",
+    "div": "Mymensingh",
+    "famous_en": "Jamuna river and handloom",
+    "famous_bn": "যমুনা নদী ও তাঁত",
+    "spots": [
+      "Jamuna River bank",
+      "Jamalpur town"
+    ],
+    "history_en": "Jamalpur was part of Mymensingh and lies by the Jamuna and old Brahmaputra. Handloom and farming are important.",
+    "history_bn": "জামালপুর ময়মনসিংহের অংশ ছিল, যমুনা ও পুরনো ব্রহ্মপুত্রের পাশে অবস্থিত। তাঁত ও কৃষি এখানে গুরুত্বপূর্ণ।",
+    "upazila_count": 7,
+    "notable_upazilas": [
+      "Jamalpur Sadar",
+      "Sarishabari",
+      "Islampur",
+      "Melandaha",
+      "Madarganj"
+    ]
+  },
+  {
+    "en": "Mymensingh",
+    "bn": "ময়মনসিংহ",
+    "div": "Mymensingh",
+    "famous_en": "Brahmaputra river and agricultural university",
+    "famous_bn": "ব্রহ্মপুত্র নদ ও কৃষি বিশ্ববিদ্যালয়",
+    "spots": [
+      "Bangladesh Agricultural University",
+      "Shashi Lodge",
+      "Brahmaputra River bank"
+    ],
+    "history_en": "Mymensingh grew on the old Brahmaputra as a zamindari and education centre. Bangladesh Agricultural University is based here.",
+    "history_bn": "ময়মনসিংহ পুরনো ব্রহ্মপুত্রের তীরে জমিদারি ও শিক্ষার কেন্দ্র হিসেবে গড়ে ওঠে। বাংলাদেশ কৃষি বিশ্ববিদ্যালয় এখানে অবস্থিত।",
+    "upazila_count": 13,
+    "notable_upazilas": [
+      "Mymensingh Sadar",
+      "Trishal",
+      "Bhaluka",
+      "Muktagachha",
+      "Gaffargaon"
+    ]
+  },
+  {
+    "en": "Netrokona",
+    "bn": "নেত্রকোনা",
+    "div": "Mymensingh",
+    "famous_en": "Haor, hills and Birishiri",
+    "famous_bn": "হাওর, পাহাড় ও বিরিশিরি",
+    "spots": [
+      "Birishiri",
+      "Someshwari River",
+      "Haor wetlands"
+    ],
+    "history_en": "Netrokona was part of Mymensingh, with haors in the south and Garo Hills foothills in the north. Birishiri is known for coloured clay hills.",
+    "history_bn": "নেত্রকোনা ময়মনসিংহের অংশ ছিল, দক্ষিণে হাওর ও উত্তরে গারো পাহাড়ের পাদদেশ। বিরিশিরি রঙিন মাটির পাহাড়ের জন্য পরিচিত।",
+    "upazila_count": 10,
+    "notable_upazilas": [
+      "Netrokona Sadar",
+      "Durgapur",
+      "Kalmakanda",
+      "Mohanganj",
+      "Kendua"
+    ]
+  },
+  {
+    "en": "Sherpur",
+    "bn": "শেরপুর",
+    "div": "Mymensingh",
+    "famous_en": "Garo Hills foothills and Madhutila",
+    "famous_bn": "গারো পাহাড়ের পাদদেশ ও মধুটিলা",
+    "spots": [
+      "Madhutila Eco Park",
+      "Garo Hills foothills"
+    ],
+    "history_en": "Sherpur was part of Mymensingh/Jamalpur region and borders India's Garo Hills. Madhutila is a forested hill area.",
+    "history_bn": "শেরপুর ময়মনসিংহ/জামালপুর অঞ্চলের অংশ ছিল, ভারতের গারো পাহাড়ের সীমানায়। মধুটিলা বনাচ্ছাদিত পাহাড়ি এলাকা।",
+    "upazila_count": 5,
+    "notable_upazilas": [
+      "Sherpur Sadar",
+      "Nalitabari",
+      "Sreebardi",
+      "Nakla",
+      "Jhenaigati"
+    ]
+  }
+]
+, C={"culture":[{"icon":"🌅","text_bn":"বাংলা পঞ্জিকার প্রথম দিন, ১৪ এপ্রিল পালিত হয়। মানুষ লাল-সাদা পোশাক পরে, ইলিশ দিয়ে পান্তা ভাত খায়, ঢাকার মঙ্গল শোভাযাত্রার মতো রঙিন শোভাযাত্রায় যোগ দেয় এবং বৈশাখী মেলায় যায়।","text_en":"Celebrated on 14 April, the first day of the Bengali calendar. People wear red and white, eat panta bhat (fermented rice) with hilsa, join colourful processions such as Dhaka's Mangal Shobhajatra, and visit Boishakhi fairs.","title_bn":"পহেলা বৈশাখ — বাংলা নববর্ষ","title_en":"Pohela Boishakh — Bengali New Year"},{"icon":"🌙","text_bn":"মুসলমানদের দুই বড় উৎসব। রমজানের রোজার শেষে ঈদুল ফিতরে নামাজ, নতুন পোশাক, সেমাইয়ের মতো মিষ্টি আর আত্মীয়দের বাড়ি বেড়ানো হয়। ঈদুল আজহা কোরবানির উৎসব — কোরবানি দিয়ে মাংস আত্মীয়, প্রতিবেশী ও গরিবদের মধ্যে ভাগ করে দেওয়া হয়।","text_en":"The two great Muslim festivals. Eid-ul-Fitr ends the fasting month of Ramadan with prayers, new clothes, sweets such as semai, and visits to family. Eid-ul-Adha, the festival of sacrifice, is marked by Qurbani and sharing meat with relatives, neighbours and the poor.","title_bn":"ঈদুল ফিতর ও ঈদুল আজহা","title_en":"Eid-ul-Fitr and Eid-ul-Adha"},{"icon":"🪔","text_bn":"বাংলাদেশে হিন্দুদের সবচেয়ে বড় উৎসব, শরৎকালে (আশ্বিন মাসে) পালিত হয়। সারাদেশে দেবী দুর্গার প্রতিমা নিয়ে জমকালো মণ্ডপ সাজানো হয়, আর বিজয়া দশমীতে নদীতে প্রতিমা বিসর্জনের মাধ্যমে উৎসব শেষ হয়।","text_en":"The biggest Hindu festival in Bangladesh, held in autumn (Ashwin month). Elaborate pandals with images of Goddess Durga are set up across the country, and the festival ends with Bijoya Dashami, when images are immersed in rivers.","title_bn":"দুর্গাপূজা","title_en":"Durga Puja"},{"icon":"🍚","text_bn":"ভাত আর মাছ বাঙালির খাবারের প্রাণ — কথায় আছে ‘মাছে-ভাতে বাঙালি’। ইলিশ জাতীয় মাছ ও অত্যন্ত প্রিয় খাবার। অন্যান্য প্রিয় খাবারের মধ্যে আছে বিরিয়ানি, ভর্তা, ডাল, শীতে পিঠা এবং রসগোল্লা, মিষ্টি দই ও জিলাপির মতো মিষ্টি।","text_en":"Rice and fish are the heart of Bengali food — the saying goes 'machhe-bhate Bangali' (a Bengali is made of fish and rice). Hilsa (ilish) is the national fish and a prized delicacy. Other favourites include biryani, bharta (mashed vegetables), dal, pitha rice cakes in winter, and sweets such as roshogolla, mishti doi and jilapi.","title_bn":"খাবার — ভাত, মাছ আর আরও","title_en":"Food — Rice, Fish and More"},{"icon":"👘","text_bn":"অনেক নারী বিশেষ করে উৎসবে শাড়ি পরেন, আর সালোয়ার কামিজ দৈনন্দিন পোশাক। পুরুষরা উৎসবে পাঞ্জাবি-পাজামা পরেন এবং বাড়িতে ও গ্রামজীবনে আরামদায়ক লুঙ্গি পরেন। গরম ও আর্দ্র আবহাওয়ায় সুতি পোশাকই সবচেয়ে উপযোগী।","text_en":"Many women wear the saree, especially on festivals, while salwar kameez is everyday wear. Men wear panjabi (kurta) with pajama on festive occasions and the comfortable lungi at home and in rural life. Cotton clothing suits the warm, humid climate.","title_bn":"পোশাক — শাড়ি, পাঞ্জাবি ও লুঙ্গি","title_en":"Dress — Saree, Panjabi and Lungi"},{"icon":"🎶","text_bn":"বাংলাদেশের সংগীতঐতিহ্য সমৃদ্ধ: লালন শাহের মরমি বাউল গান, রবীন্দ্রনাথ ঠাকুরের রবীন্দ্রসংগীত, কাজী নজরুল ইসলামের নজরুলগীতি, ভাটিয়ালির মতো লোকগান এবং প্রাণবন্ত আধুনিক ব্যান্ড ও চলচ্চিত্রের গান।","text_en":"Bangladesh has a rich musical heritage: the mystic Baul songs of Lalon Shah, the songs of Rabindranath Tagore (Rabindra Sangeet) and Kazi Nazrul Islam (Nazrul Geeti), folk forms such as Bhatiali boat songs, and a lively modern band and film music scene.","title_bn":"সংগীত — বাউল, রবীন্দ্র ও নজরুল","title_en":"Music — Baul, Rabindra and Nazrul"},{"icon":"🧵","text_bn":"জামদানি হলো তাঁতে বোনা সূক্ষ্ম নকশার মসলিন, যা ইউনেস্কোর অধরা সাংস্কৃতিক ঐতিহ্যের তালিকায় আছে। নকশী কাঁথা গ্রামের নারীদের সেলাই করা নকশাদার কাঁথা, যার প্রতিটিতে সুতোয় গল্প বোনা থাকে। মাটির কাজ, বাঁশ, বেত ও পাটের হস্তশিল্পও ব্যাপকভাবে প্রচলিত।","text_en":"Jamdani, a fine handwoven muslin with intricate patterns woven on the loom, is inscribed by UNESCO as Intangible Cultural Heritage. Nakshi kantha are embroidered quilts stitched by rural women, each telling stories in thread. Pottery, bamboo, cane and jute crafts are also widespread.","title_bn":"হস্তশিল্প — জামদানি ও নকশী কাঁথা","title_en":"Crafts — Jamdani and Nakshi Kantha"},{"icon":"🏏","text_bn":"ক্রিকেট বাংলাদেশের সবচেয়ে জনপ্রিয় খেলা। জাতীয় দল ‘টাইগার্স’ টেস্ট, ওয়ানডে ও টি-টোয়েন্টি আন্তর্জাতিক ক্রিকেট খেলে, আর ম্যাচের দিনে সারাদেশ পর্দার সামনে ও ঢাকার শেরেবাংলা জাতীয় ক্রিকেট স্টেডিয়ামের মতো মাঠে এক হয়ে যায়।","text_en":"Cricket is the most popular sport in Bangladesh. The national team, the Tigers, plays Test, ODI and T20 international cricket, and match days bring the whole country together in front of screens and in stadiums such as Sher-e-Bangla National Cricket Stadium in Dhaka.","title_bn":"ক্রিকেট","title_en":"Cricket"},{"icon":"🍥","text_bn":"শীতে ঘরে ঘরে পিঠা তৈরি হয় — ভাপা পিঠা, চিতই, পাটিসাপটার মতো চালের পিঠা, প্রায়ই খেজুরের গুড় দিয়ে মিষ্টি করা হয়। নবান্ন হলো ফসল তোলার উৎসব, যেখানে নতুন আমন ধান ঘরে তোলা উপলক্ষে ভোজ ও লোকগান হয়।","text_en":"In winter, homes make pitha — rice cakes such as bhapa pitha, chitoi and patishapta, often sweetened with date-palm jaggery (khejur gur). Nabanna, the harvest festival, celebrates the new Aman rice with feasts and folk songs.","title_bn":"পিঠা ও নবান্ন","title_en":"Pitha and Nabanna"},{"icon":"📚","text_bn":"বাংলা সাহিত্য মধ্যযুগের মঙ্গলকাব্য থেকে রবীন্দ্রনাথ ঠাকুর, কাজী নজরুল ইসলাম, জীবনানন্দ দাশ ও হুমায়ূন আহমেদ পর্যন্ত বিস্তৃত। প্রতি ফেব্রুয়ারিতে ঢাকায় ভাষা-শহীদদের স্মরণে অমর একুশে বইমেলা হয়, যেখানে পাঠকদের বিশাল ভিড় জমে।","text_en":"Bengali literature ranges from medieval Mangalkavya to Rabindranath Tagore, Kazi Nazrul Islam, Jibanananda Das and Humayun Ahmed. Every February, the Amar Ekushey Book Fair in Dhaka — held in memory of the Language Movement martyrs — draws huge crowds of readers.","title_bn":"সাহিত্য ও একুশে বইমেলা","title_en":"Literature and Ekushey Book Fair"}],"destinations":[{"best_time":"November to February","desc_bn":"বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকতগুলোর একটি এখানে — বঙ্গোপসাগরের তীর ধরে প্রায় ১২০ কিলোমিটার বিস্তৃত। প্রশস্ত বালুকাবেলা, সমুদ্রে সূর্যোদয় ও সূর্যাস্ত, সামুদ্রিক খাবার এবং কাছের হিমছড়ি ও ইনানী সৈকতের জন্য পর্যটকরা এখানে আসেন।","desc_en":"Home to one of the longest natural sea beaches in the world, stretching about 120 km along the Bay of Bengal. Visitors come for the wide sandy shore, sunrise and sunset over the sea, seafood, and nearby Himchari and Inani beaches.","name_bn":"কক্সবাজার","name_en":"Cox's Bazar","region":"Chattogram Division (southeast coast)"},{"best_time":"November to February","desc_bn":"বিশ্বের বৃহত্তম ম্যানগ্রোভ বন, ভারতের সঙ্গে ভাগ করা এবং ইউনেস্কোর বিশ্ব ঐতিহ্য। এখানে বেঙ্গল টাইগার, চিত্রা হরিণ, কুমির ও অনেক পাখি থাকে। বেশির ভাগ পর্যটক খুলনা বা মোংলা থেকে লাইসেন্সপ্রাপ্ত গাইডসহ নৌকায় ঘোরেন।","desc_en":"The world's largest mangrove forest, shared with India and a UNESCO World Heritage Site. It is home to the Bengal tiger, spotted deer, crocodiles and many birds. Most visitors explore by boat from Khulna or Mongla with a licensed guide.","name_bn":"সুন্দরবন","name_en":"Sundarbans","region":"Khulna Division (southwest coast)"},{"best_time":"October to March (tea gardens greenest in monsoon, June to September)","desc_bn":"সিলেট শহরের চারপাশে ঢেউখেলানো সবুজ চা-বাগান, যেমন এই অঞ্চলের প্রাচীনতম চা-বাগানগুলোর একটি মালনীছড়া। কাছের দর্শনীয় স্থানের মধ্যে আছে হযরত শাহজালালের মাজার, রাতারগুল জলাবন ও বিছনাকান্দির স্বচ্ছ পানি।","desc_en":"Rolling green tea estates around Sylhet city, such as Malnicherra, one of the oldest tea gardens in the region. Nearby attractions include the shrine of Hazrat Shah Jalal, Ratargul swamp forest and the clear waters of Bichanakandi.","name_bn":"সিলেটের চা-বাগান","name_en":"Sylhet Tea Gardens","region":"Sylhet Division (northeast)"},{"best_time":"October to March","desc_bn":"পাহাড়, ঝরনা ও নানা জাতিগোষ্ঠীর মানুষের পার্বত্য জেলা। দর্শনীয় স্থানের মধ্যে আছে নীলগিরি, নাফাখুম ঝরনা, বগা লেক এবং বাংলাদেশের অন্যতম উঁচু চূড়া কেওক্রাডংয়ের দিকে ট্রেকিং। কিছু এলাকায় বিদেশি পর্যটকদের বিশেষ অনুমতি লাগে।","desc_en":"A hill district of mountains, waterfalls and diverse ethnic communities. Highlights include Nilgiri viewpoint, Nafakhum waterfall, Boga Lake and treks toward Keokradong, one of Bangladesh's highest peaks. Some areas need special permission for foreign visitors.","name_bn":"বান্দরবান","name_en":"Bandarban","region":"Chattogram Hill Tracts (southeast hills)"},{"best_time":"October to March","desc_bn":"বাংলাদেশের বৃহত্তম কৃত্রিম হ্রদ কাপ্তাই লেকের পাশে মনোরম পাহাড়ি শহর। পর্যটকরা লেকে নৌভ্রমণ করেন, ঝুলন্ত সেতু পার হন এবং রাজবন বিহার প্যাগোডা ও স্থানীয় হস্তশিল্পের বাজার ঘোরেন।","desc_en":"A scenic hill town beside Kaptai Lake, the largest man-made lake in Bangladesh. Visitors take boat trips on the lake, cross the hanging bridge, and visit the Rajban Bihar pagoda and local handicraft markets.","name_bn":"রাঙ্গামাটি","name_en":"Rangamati","region":"Chattogram Hill Tracts (southeast hills)"},{"best_time":"November to February","desc_bn":"বাংলাদেশের একমাত্র প্রবাল দ্বীপ — মিয়ানমার সীমান্তের কাছে নারকেল গাছ, স্বচ্ছ নীল পানি আর বালুকাবেলার ছোট্ট দ্বীপ। টেকনাফ বা কক্সবাজার থেকে নৌকা বা জাহাজে যেতে হয়; সার্ভিস মৌসুম ও সমুদ্রের অবস্থার ওপর নির্ভর করে।","desc_en":"Bangladesh's only coral island, a small island of coconut palms, clear blue water and sandy beaches near the Myanmar border. It is reached by boat or ship from Teknaf or Cox's Bazar, and services depend on the season and sea conditions.","name_bn":"সেন্ট মার্টিন দ্বীপ","name_en":"Saint Martin's Island","region":"Bay of Bengal, south of Cox's Bazar"},{"best_time":"November to February","desc_bn":"‘সাগরকন্যা’ নামে পরিচিত কুয়াকাটা বিশ্বের হাতে গোনা সৈকতগুলোর একটি, যেখানে সমুদ্রে সূর্যোদয় ও সূর্যাস্ত দুটোই দেখা যায়। এটি হিন্দু ও বৌদ্ধ ধর্মাবলম্বীদের তীর্থস্থানও।","desc_en":"Known as the 'daughter of the sea' (Sagarkanya), Kuakata is one of the few beaches in the world where both sunrise and sunset can be seen over the sea. It is also a pilgrimage site for Hindu and Buddhist devotees.","name_bn":"কুয়াকাটা","name_en":"Kuakata","region":"Barishal Division (south coast)"},{"best_time":"October to March","desc_bn":"বাংলাদেশের চায়ের রাজধানী বলা হয়। চারপাশে চা-বাগান, লাউয়াছড়া জাতীয় উদ্যানের বৃষ্টিবন (যেখানে উল্লুক থাকে), মাধবপুর লেক এবং বিখ্যাত সাত রঙের চা এখানকার আকর্ষণ।","desc_en":"Called the tea capital of Bangladesh, surrounded by tea estates, the Lawachara National Park rainforest (home to hoolock gibbons), Madhabpur Lake and the famous seven-layer tea.","name_bn":"শ্রীমঙ্গল","name_en":"Sreemangal","region":"Sylhet Division (northeast)"},{"best_time":"November to February","desc_bn":"পাল সম্রাট ধর্মপালের আমলে নির্মিত অষ্টম–নবম শতকের বিশাল বৌদ্ধ মহাবিহারের ধ্বংসাবশেষ, ইউনেস্কোর বিশ্ব ঐতিহ্য। টেরাকোটা ফলকে সাজানো কেন্দ্রীয় মন্দির ও ভিক্ষুদের কক্ষের সারি প্রাচীন বাংলার শিক্ষার বিশালতা তুলে ধরে।","desc_en":"The ruins of a vast 8th–9th century Buddhist monastery built under the Pala emperor Dharmapala, and a UNESCO World Heritage Site. Its central shrine and rows of monks' cells, decorated with terracotta plaques, show the scale of ancient Bengal's learning.","name_bn":"পাহাড়পুর (সোমপুর মহাবিহার)","name_en":"Paharpur (Somapura Mahavihara)","region":"Rajshahi Division (northwest), Naogaon district"},{"best_time":"November to February","desc_bn":"বাংলাদেশের প্রাচীনতম পরিচিত নগর প্রত্নস্থল — করতোয়া নদীর তীরে প্রাচীন পুণ্ড্রবর্ধনের প্রাচীরঘেরা রাজধানী। দর্শনার্থীরা দুর্গপ্রাচীর, খনন করা স্থাপনা ও প্রত্নতত্ত্ব জাদুঘর দেখতে পারেন।","desc_en":"The oldest known urban archaeological site in Bangladesh, the fortified capital of ancient Pundravardhana beside the Karatoya River. Visitors can see the citadel ramparts, excavated structures and a site museum.","name_bn":"মহাস্থানগড়","name_en":"Mahasthangarh","region":"Rajshahi Division (north), Bogura district"},{"best_time":"November to February","desc_bn":"সম্রাট আওরঙ্গজেবের পুত্র শাহজাদা মুহাম্মদ আজমের শুরু করা অসমাপ্ত মুঘল দুর্গ, নির্মাণ শুরু ১৬৭৮ সালে। এর প্রাচীরের ভেতরে আছে একটি মসজিদ, পরী বিবির সমাধি এবং দিওয়ান-ই-আম (দরবার হল), যা এখন জাদুঘর।","desc_en":"An unfinished Mughal fort complex begun in 1678 by Prince Muhammad Azam, son of Emperor Aurangzeb. Within its walls stand a mosque, the tomb of Pari Bibi, and a diwan-i-aam (audience hall), now a museum.","name_bn":"লালবাগ কেল্লা","name_en":"Lalbagh Fort","region":"Dhaka (Old Dhaka)"},{"best_time":"November to February","desc_bn":"ঢাকার নবাবদের গোলাপি প্রাসাদ, ঊনবিংশ শতকে বুড়িগঙ্গা নদীর তীরে নির্মিত। এখন এটি জাতীয় জাদুঘর, যেখানে ঢাকার নবাব পরিবারের জীবনযাত্রা, আসবাব ও ইতিহাস প্রদর্শিত হয়।","desc_en":"The pink palace of the Nawabs of Dhaka, built in the 19th century on the bank of the Buriganga River. Now a national museum, it displays the lifestyle, furniture and history of the Dhaka Nawab family.","name_bn":"আহসান মঞ্জিল","name_en":"Ahsan Manzil","region":"Dhaka (Old Dhaka, Buriganga riverbank)"}],"site":{"tagline_bn":"বাংলাদেশের পর্যটন ও ইতিহাস — নদী, ঐতিহ্য, সংস্কৃতি আর আতিথেয়তা।","tagline_en":"Tourism and history of Bangladesh — rivers, heritage, culture and hospitality.","title_bn":"আমার বাংলাদেশ","title_en":"Amar Bangladesh"},"timeline":[{"text_bn":"বর্তমান বগুড়ার মহাস্থানগড় ছিল প্রাচীন পুণ্ড্র অঞ্চলের পুণ্ড্রবর্ধনের রাজধানী। সেখানে পাওয়া খ্রিস্টপূর্ব তৃতীয় শতকের কাছাকাছি সময়ের ব্রাহ্মী লিপি বাংলার প্রাচীনতম লিখিত নিদর্শনগুলোর একটি, আর এই প্রাচীরঘেরা নগরী হাজার বছরেরও বেশি সময় ধরে গুরুত্বপূর্ণ ছিল।","text_en":"Mahasthangarh in present-day Bogura was the capital of Pundravardhana, in the ancient land of Pundra. A Brahmi inscription from around the 3rd century BCE, found there, is among the earliest written records in Bengal, and the fortified city remained important for well over a thousand years.","title_bn":"পুণ্ড্র ও মহাস্থানগড়","title_en":"Pundra and Mahasthangarh","year":"c. 3rd century BCE"},{"text_bn":"আনুমানিক ৭৫০ খ্রিস্টাব্দে গোপাল পাল বংশ প্রতিষ্ঠা করেন। ধর্মপাল ও দেবপালের মতো শাসকদের আমলে বাংলা বৌদ্ধধর্ম ও শিক্ষার বড় কেন্দ্র হয়ে ওঠে; পাহাড়পুরের সোমপুর মহাবিহার ও বিক্রমশিলার মতো মহাবিহার এ সময়েই গড়ে ওঠে।","text_en":"Gopala founded the Pala dynasty around 750 CE. Under rulers such as Dharmapala and Devapala, Bengal became a major centre of Buddhism and learning, home to great monasteries such as Somapura Mahavihara at Paharpur and Vikramashila.","title_bn":"পাল সাম্রাজ্য","title_en":"The Pala Empire","year":"c. 750–1161 CE"},{"text_bn":"পালদের পর সেন বংশ দ্বাদশ শতকে বাংলার বড় অংশ শাসন করে। বল্লাল সেন ও লক্ষ্মণ সেন ছিলেন এর সবচেয়ে পরিচিত রাজা; লক্ষ্মণ সেনের রাজসভা ‘গীতগোবিন্দ’-এর রচয়িতা জয়দেবের মতো কবিদের জন্য খ্যাত ছিল।","text_en":"The Sena dynasty followed the Palas and ruled much of Bengal in the 12th century. Ballala Sena and Lakshmana Sena were its best-known kings; Lakshmana Sena's court was famed for poets such as Jayadeva, author of the Gita Govinda.","title_bn":"সেন বংশ","title_en":"The Sena Dynasty","year":"c. 1070–1230 CE"},{"text_bn":"১৩৫২ সালে শামসুদ্দীন ইলিয়াস শাহ বাংলাকে স্বাধীন সুলতানি রাজ্য হিসেবে ঐক্যবদ্ধ করেন। দুই শতাব্দীরও বেশি সময় সুলতানরা সোনারগাঁ, পাণ্ডুয়া ও গৌড়ের মতো নগরী থেকে শাসন করেন; বাংলা তখন সম্পদ, মসলিন, ধান ও বাণিজ্যের পাশাপাশি বাংলা সাহিত্য এবং ইট ও টেরাকোটার স্বতন্ত্র মসজিদ-স্থাপত্যের জন্য পরিচিত ছিল।","text_en":"In 1352 Shamsuddin Ilyas Shah united Bengal as an independent sultanate. For over two centuries its sultans ruled from cities such as Sonargaon, Pandua and Gaur, and Bengal became known for its wealth, muslin, rice and trade, as well as for Bengali literature and distinctive terracotta-and-brick mosque architecture.","title_bn":"বাংলার সুলতানি আমল","title_en":"The Bengal Sultanate","year":"1352–1576"},{"text_bn":"১৫৭৬ সালে মুঘলরা বাংলা জয় করে, আর ১৬১০ সালে সুবাদার ইসলাম খাঁ প্রথম ঢাকাকে মুঘল বাংলার রাজধানী করেন এবং সম্রাট জাহাঙ্গীরের নামে এর নাম রাখেন জাহাঙ্গীরনগর। নদীবন্দর ও মসলিন-বাণিজ্যের শহর হিসেবে ঢাকা মুঘল সাম্রাজ্যের অন্যতম বড় নগরী হয়ে ওঠে।","text_en":"The Mughals conquered Bengal in 1576, and in 1610 the subahdar Islam Khan I made Dhaka the capital of Mughal Bengal, naming it Jahangirnagar after Emperor Jahangir. As a river port and muslin-trading city, Dhaka grew into one of the great cities of the Mughal Empire.","title_bn":"ঢাকা মুঘল রাজধানী হলো","title_en":"Dhaka Becomes the Mughal Capital","year":"1610"},{"text_bn":"পলাশীতে রবার্ট ক্লাইভের নেতৃত্বে ব্রিটিশ ইস্ট ইন্ডিয়া কোম্পানি নবাব সিরাজউদ্দৌলাকে পরাজিত করে; তাঁর সেনাপতি মীর জাফর তাঁর সঙ্গে বিশ্বাসঘাতকতা করেছিলেন। এই যুদ্ধ বাংলায় এবং শেষ পর্যন্ত ভারতের বেশির ভাগ অংশে ব্রিটিশ ঔপনিবেশিক শাসনের পথ খুলে দেয়।","text_en":"At Plassey (Palashi), the British East India Company under Robert Clive defeated Nawab Siraj-ud-Daulah, whose commander Mir Jafar betrayed him. The battle opened the way to British colonial rule over Bengal and, eventually, most of India.","title_bn":"পলাশীর যুদ্ধ","title_en":"The Battle of Plassey","year":"23 June 1757"},{"text_bn":"১৮৫৭ সালে ভারতীয় সিপাহীরা উত্তর ভারতজুড়ে ইস্ট ইন্ডিয়া কোম্পানির বিরুদ্ধে বিদ্রোহ করেন, বাংলাতেও এর ঢেউ লাগে — ১৮৫৭ সালের নভেম্বরে চট্টগ্রামের সিপাহীরা বিদ্রোহ করেন। বিদ্রোহ দমন করা হয়, আর ১৮৫৮ সালে ব্রিটিশ রাজমুকুট কোম্পানির কাছ থেকে ভারতের সরাসরি শাসনভার নেয়।","text_en":"In 1857 Indian soldiers (sepoys) rose against the East India Company across northern India, including in Bengal — sepoys at Chittagong revolted in November 1857. The revolt was suppressed, and in 1858 the British Crown took direct control of India from the Company.","title_bn":"সিপাহী বিদ্রোহ","title_en":"The Sepoy Revolt","year":"1857"},{"text_bn":"ভাইসরয় লর্ড কার্জন বাংলাকে ভাগ করে পশ্চিম অংশ ও ঢাকাকে রাজধানী করে পূর্ববঙ্গ ও আসাম নামে নতুন প্রদেশ গঠন করেন। বাঙালিরা একে ধর্মের ভিত্তিতে তাঁদের বিভক্ত করার চেষ্টা হিসেবে দেখেন; এর বিরুদ্ধে স্বদেশী আন্দোলন ও ব্যাপক প্রতিবাদ গড়ে ওঠে।","text_en":"Viceroy Lord Curzon partitioned Bengal into a western province and a new province of Eastern Bengal and Assam, with Dhaka as its capital. Bengalis saw the move as an attempt to divide them along religious lines, and it sparked the Swadeshi movement and mass protests.","title_bn":"বঙ্গভঙ্গ","title_en":"Partition of Bengal","year":"16 October 1905"},{"text_bn":"বছরের পর বছর প্রতিবাদের পর ১৯১১ সালে ব্রিটিশ সরকার বঙ্গভঙ্গ রদ করে; দিল্লি দরবারে রাজা পঞ্চম জর্জ তা ঘোষণা করেন। একই সময়ে ব্রিটিশ ভারতের রাজধানী কলকাতা থেকে দিল্লিতে সরিয়ে নেওয়া হয়।","text_en":"After years of protest, the British government annulled the Partition of Bengal in 1911, announced by King George V at the Delhi Durbar. At the same time the capital of British India was moved from Kolkata (Calcutta) to Delhi.","title_bn":"বঙ্গভঙ্গ রদ","title_en":"Annulment of the Partition","year":"1911"},{"text_bn":"১৯৪৭ সালের আগস্টে ব্রিটিশ ভারত বিভক্ত হলে বাংলা আবার ভাগ হয়: মুসলিম-সংখ্যাগরিষ্ঠ পূর্ব বাংলা নতুন রাষ্ট্র পাকিস্তানে যোগ দেয় (১৯৫৫ সালে যার নাম হয় পূর্ব পাকিস্তান), আর পশ্চিমবঙ্গ যোগ দেয় ভারতে। এই বিভাজনে উপমহাদেশজুড়ে ব্যাপক বাস্তুচ্যুতি ও সহিংসতা ঘটে।","text_en":"When British India was partitioned in August 1947, Bengal was divided again: East Bengal, with a Muslim majority, joined the new state of Pakistan (later renamed East Pakistan in 1955), while West Bengal joined India. The partition caused mass displacement and violence across the subcontinent.","title_bn":"ভারত বিভাজন","title_en":"Partition of India","year":"August 1947"},{"text_bn":"পাকিস্তান সরকার উর্দুকে একমাত্র রাষ্ট্রভাষা করতে চাইলে বাংলাভাষী ছাত্ররা প্রতিবাদ করেন। ১৯৫২ সালের ২১ ফেব্রুয়ারি ঢাকায় মিছিলে পুলিশ গুলি চালায়; সালাম, বরকত, রফিক ও জব্বারসহ ছাত্ররা শহীদ হন। ১৯৫৬ সালে বাংলা রাষ্ট্রভাষার স্বীকৃতি পায়, আর পরে ইউনেস্কো ২১ ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা দিবস ঘোষণা করে (১৯৯৯ সালে)।","text_en":"When Pakistan's government tried to make Urdu the sole state language, Bengali-speaking students protested. On 21 February 1952 police fired on demonstrators in Dhaka, killing students including Salam, Barkat, Rafiq and Jabbar. Bengali was recognised as a state language in 1956, and UNESCO later declared 21 February International Mother Language Day (in 1999).","title_bn":"ভাষা আন্দোলন","title_en":"The Language Movement","year":"21 February 1952"},{"text_bn":"১৯৬৯ সালের শুরুতে পূর্ব পাকিস্তানে ছাত্রদের নেতৃত্বে গণঅভ্যুত্থান ঘটে, যার ফলে ১৯৬৯ সালের মার্চে প্রেসিডেন্ট আইয়ুব খান ক্ষমতা ছাড়তে বাধ্য হন। এই আন্দোলন স্বায়ত্তশাসনের দাবিকে শক্তিশালী করে, যা ১৯৭০ সালের নির্বাচনে গড়ায় — সেখানে আওয়ামী লীগ পাকিস্তানের জাতীয় পরিষদে স্পষ্ট সংখ্যাগরিষ্ঠতা পায়।","text_en":"A mass uprising in East Pakistan in early 1969, led largely by students, forced President Ayub Khan to step down in March 1969. The movement strengthened the demand for autonomy that carried into the 1970 elections, where the Awami League won a clear majority in Pakistan's National Assembly.","title_bn":"গণঅভ্যুত্থান","title_en":"The Mass Uprising","year":"1969"},{"text_bn":"১৯৭১ সালের ২৫ মার্চ রাতে পাকিস্তানি সেনাবাহিনী ঢাকায় অপারেশন সার্চলাইট শুরু করে। ২৬ মার্চ প্রথম প্রহরে বঙ্গবন্ধু শেখ মুজিবুর রহমান বাংলাদেশের স্বাধীনতা ঘোষণা করেন। নয় মাসের যুদ্ধের পর, যাতে লক্ষ লক্ষ মানুষ নিহত ও বাস্তুচ্যুত হন, ১৯৭১ সালের ১৬ ডিসেম্বর ঢাকায় পাকিস্তানি বাহিনী আত্মসমর্পণ করে — এই দিনটিই বিজয় দিবস।","text_en":"On the night of 25 March 1971 the Pakistan Army launched Operation Searchlight in Dhaka. In the early hours of 26 March, Bangabandhu Sheikh Mujibur Rahman declared the independence of Bangladesh. After a nine-month war, in which millions were killed and displaced, Pakistani forces surrendered in Dhaka on 16 December 1971 — Victory Day.","title_bn":"মুক্তিযুদ্ধ","title_en":"The Liberation War","year":"1971"},{"text_bn":"স্বাধীন বাংলাদেশ ১৯৭২ সালের ৪ নভেম্বর তার প্রথম সংবিধান গ্রহণ করে, আর তা কার্যকর হয় ১৯৭২ সালের ১৬ ডিসেম্বর, প্রথম বিজয় দিবসে। এতে বাংলাদেশকে জাতীয়তাবাদ, সমাজতন্ত্র, গণতন্ত্র ও ধর্মনিরপেক্ষতার ভিত্তিতে একটি ধর্মনিরপেক্ষ গণতান্ত্রিক প্রজাতন্ত্র ঘোষণা করা হয়।","text_en":"Independent Bangladesh adopted its first constitution on 4 November 1972, and it came into effect on 16 December 1972, the first Victory Day. It declared Bangladesh a secular, democratic republic founded on nationalism, socialism, democracy and secularism.","title_bn":"সংবিধান","title_en":"The Constitution","year":"1972"},{"text_bn":"আজ বাংলাদেশ প্রায় ১৭ কোটি মানুষের ঘনবসতিপূর্ণ বদ্বীপ-রাষ্ট্র, যা নদী, তৈরি পোশাকশিল্প, কৃষি আর তরুণ প্রাণবন্ত জনগোষ্ঠীর জন্য পরিচিত। রাজধানী ঢাকা বিশ্বের অন্যতম বড় শহর, আর দেশের উপকূল, পাহাড়, চা-বাগান ও ম্যানগ্রোভ বন দেশ-বিদেশের পর্যটকদের টানে।","text_en":"Today Bangladesh is a densely populated delta nation of around 170 million people, known for its rivers, ready-made garments, agriculture, and a young, energetic population. Dhaka, its capital, is one of the largest cities in the world, while the country's coast, hills, tea gardens and mangrove forest draw visitors from home and abroad.","title_bn":"আজকের বাংলাদেশ","title_en":"Bangladesh Today","year":"Present day"}],"visitor_guide":{"best_season":{"text_bn":"নভেম্বর থেকে ফেব্রুয়ারি পর্যন্ত শীতল ও শুষ্ক শীতকাল ভ্রমণের সবচেয়ে আরামদায়ক সময় — আবহাওয়া মৃদু থাকে, বৃষ্টি কম হয়। বর্ষায় (জুন থেকে সেপ্টেম্বর) প্রচুর বৃষ্টি ও কিছু এলাকায় বন্যা হয়, যদিও প্রকৃতি তখন সবচেয়ে সবুজ থাকে; বর্ষার আগের মাসগুলোতে (মার্চ থেকে মে) খুব গরম ও আর্দ্র থাকতে পারে।","text_en":"The cool, dry winter from November to February is the most comfortable time to visit, with mild temperatures and little rain. The monsoon (June to September) brings heavy rain and flooding in some areas, though the countryside is at its greenest; the pre-monsoon months (March to May) can be very hot and humid.","title_bn":"ভ্রমণের সেরা মৌসুম","title_en":"Best Season to Visit"},"currency":{"text_bn":"মুদ্রা হলো বাংলাদেশি টাকা (BDT), প্রতীক ৳। সাধারণত ৫, ১০, ২০, ৫০, ১০০, ২০০, ৫০০ ও ১০০০ টাকার নোট পাওয়া যায়। নগদ টাকাই বেশি চলে; কার্ড মূলত শহরের বড় হোটেল, রেস্তোরাঁ ও দোকানে চলে, আর শহর এলাকায় এটিএম সহজলভ্য। স্থানীয়দের মধ্যে বিকাশের মতো মোবাইল ব্যাংকিং খুব জনপ্রিয়।","text_en":"The currency is the Bangladeshi taka (BDT), written with the symbol ৳. Banknotes are commonly available in denominations of ৳5, ৳10, ৳20, ৳50, ৳100, ৳200, ৳500 and ৳1000. Cash is widely used; cards are accepted mainly in larger hotels, restaurants and shops in cities, and ATMs are common in urban areas. Mobile banking such as bKash is very popular with locals.","title_bn":"মুদ্রা","title_en":"Currency"},"emergency":{"numbers":[{"label_bn":"জাতীয় জরুরি সেবা — পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স (ফ্রি, ২৪ ঘণ্টা)","label_en":"National emergency service — police, fire and ambulance (free, 24 hours)","number":"999"},{"label_bn":"জাতীয় তথ্য ও সেবা হেল্পলাইন (সরকারি সেবা ও তথ্য)","label_en":"National information and service helpline (government services and information)","number":"333"}],"title_bn":"জরুরি নম্বর","title_en":"Emergency Numbers"},"phrases":[{"bn":"আসসালামু আলাইকুম","english":"Hello (greeting)","note_bn":"সাধারণ অভিবাদন; উত্তরে বলুন ‘ওয়ালাইকুম আসসালাম’।","note_en":"The common greeting; reply with 'Wa alaikum assalam'.","transliteration":"Assalamu alaikum"},{"bn":"ধন্যবাদ","english":"Thank you","note_bn":"","note_en":"","transliteration":"Dhonnobad"},{"bn":"কত টাকা?","english":"How much?","note_bn":"কেনাকাটা বা রিকশা ভাড়া করার সময় কাজে লাগে।","note_en":"Useful when shopping or hiring a rickshaw.","transliteration":"Koto taka?"},{"bn":"... কোথায়?","english":"Where is ...?","note_bn":"উদাহরণ: ‘হোটেল কোথায়?’","note_en":"Example: 'Hotel kothay?' — Where is the hotel?","transliteration":"... kothay?"},{"bn":"হ্যাঁ","english":"Yes","note_bn":"","note_en":"","transliteration":"Hya"},{"bn":"না","english":"No","note_bn":"","note_en":"","transliteration":"Na"},{"bn":"পানি","english":"Water","note_bn":"বোতলজাত বা বিশুদ্ধ পানি পান করুন।","note_en":"Drink bottled or purified water.","transliteration":"Pani"},{"bn":"দয়া করে","english":"Please","note_bn":"","note_en":"","transliteration":"Doya kore"},{"bn":"আচ্ছা, ঠিক আছে","english":"Goodbye / OK, fine","note_bn":"‘আচ্ছা’ খুব প্রচলিত শব্দ, অর্থ ঠিক আছে / বুঝলাম।","note_en":"'Accha' is a very common word meaning OK / I see.","transliteration":"Accha, thik ache"}],"safety_respect":{"tips_bn":["বাংলাদেশিরা আন্তরিক আতিথেয়তার জন্য পরিচিত; হাসি আর অভিবাদন অনেক দূর যায়। বিশেষ করে ঢাকার বাইরে এবং মসজিদ, মন্দির ও গ্রামে গেলে শালীন পোশাক পরুন; উপাসনালয় ও বাড়িতে ঢোকার আগে জুতা খুলুন।","মানুষের ছবি তোলার আগে অনুমতি নিন, আর সামরিক বা সংবেদনশীল স্থাপনার ছবি তোলা থেকে বিরত থাকুন।","বোতলজাত বা বিশুদ্ধ পানি পান করুন, টাটকা গরম খাবার খান, আর পেট সংবেদনশীল হলে রাস্তার খাবারে সতর্ক থাকুন।","মূল্যবান জিনিস সুরক্ষিত রাখুন, হোটেলের সেফ ব্যবহার করুন এবং ভিড়ের জায়গায় সতর্ক থাকুন। সাবধানে রাস্তা পার হোন — যান চলাচল বিশৃঙ্খল হতে পারে; যেখানে আছে ফুটব্রিজ ও জেব্রা ক্রসিং ব্যবহার করুন।","রমজানে দিনের বেলা প্রকাশ্যে খাওয়া-দাওয়ার ব্যাপারে সংযত থাকুন। শুক্রবার সাপ্তাহিক ছুটি; অনেক অফিস ও কিছু দোকান বন্ধ থাকে বা দেরিতে খোলে।","জরুরি অবস্থায় ৯৯৯ নম্বরে কল করুন (পুলিশ, ফায়ার সার্ভিস, অ্যাম্বুলেন্স)। সরকারি সেবার তথ্যের জন্য ৩৩৩ নম্বরে কল করুন।"],"tips_en":["Bangladeshis are known for warm hospitality; a smile and a greeting go a long way. Dress modestly, especially outside Dhaka and when visiting mosques, temples and rural areas; remove shoes before entering places of worship and homes.","Ask permission before photographing people, and avoid photographing military or sensitive installations.","Drink bottled or purified water, eat freshly cooked hot food, and be careful with street food if your stomach is sensitive.","Keep valuables secure, use hotel safes, and be cautious in crowded places. Cross roads carefully — traffic can be chaotic; use footbridges and zebra crossings where available.","During Ramadan, be discreet about eating and drinking in public in the daytime. Friday is the weekly holiday; many offices and some shops close or open late.","In an emergency call 999 (police, fire, ambulance). For government service information call 333."],"title_bn":"নিরাপত্তা ও সম্মানের পরামর্শ","title_en":"Safety and Respect Tips"},"transport":{"tips_bn":["ঢাকায় যানজট বেশি; বিশেষ করে বিমানবন্দরে যাওয়ার সময় হাতে অনেকটা বাড়তি সময় রাখুন। ঢাকা মেট্রোরেল (এমআরটি) তার রুটে দ্রুত ও শীতাতপ নিয়ন্ত্রিত।","শহরে ছোট দূরত্বের জন্য রিকশা সুবিধাজনক — ওঠার আগে ভাড়া ঠিক করে নিন। ঢাকা ও চট্টগ্রামে রাইড-শেয়ারিং অ্যাপ চলে।","আন্তঃজেলা যাতায়াত: শীতাতপ নিয়ন্ত্রিত বাস ও ট্রেন বড় শহরগুলোকে যুক্ত করে; বিশেষ করে ঈদের ছুটিতে ট্রেনের টিকিট আগে থেকে কাটুন। অভ্যন্তরীণ ফ্লাইটে ঢাকা থেকে কক্সবাজার, চট্টগ্রাম, সিলেটসহ অন্যান্য শহরে যাওয়া যায়।","দক্ষিণাঞ্চলে লঞ্চ (নদীপথের ফেরি) ঐতিহ্যবাহী যাতায়াত মাধ্যম, যেমন ঢাকা থেকে বরিশাল; বিশ্বস্ত অপারেটর বেছে নিন এবং অতিরিক্ত ভিড়ের নৌযান এড়িয়ে চলুন।","সুন্দরবন ও পার্বত্য চট্টগ্রামে লাইসেন্সপ্রাপ্ত গাইড/অপারেটরের সঙ্গে যান এবং আগে থেকে অনুমতির প্রয়োজনীয়তা যাচাই করুন।"],"tips_en":["Dhaka has heavy traffic; allow plenty of extra time, especially for airport trips. The Dhaka Metro Rail (MRT) is fast and air-conditioned on its route.","Cycle rickshaws are ideal for short trips in towns — agree the fare before you start. Ride-hailing apps operate in Dhaka and Chattogram.","Intercity travel: air-conditioned buses and trains connect major cities; book train tickets in advance, especially around Eid holidays. Domestic flights link Dhaka with Cox's Bazar, Chattogram, Sylhet and other cities.","Launches (river ferries) are a classic way to travel in the south, for example Dhaka to Barishal; choose reputable operators and avoid overcrowded vessels.","For the Sundarbans and the Hill Tracts, travel with a licensed guide/operator and check permit requirements in advance."],"title_bn":"যাতায়াতের পরামর্শ","title_en":"Transport Tips"},"visa":{"official_links":[{"label_bn":"বাংলাদেশ পর্যটন বোর্ড","label_en":"Bangladesh Tourism Board","url":"https://visitbangladesh.gov.bd"},{"label_bn":"বাংলাদেশ জাতীয় তথ্য বাতায়ন","label_en":"National Portal of Bangladesh","url":"https://bangladesh.gov.bd"}],"text_bn":"বেশির ভাগ বিদেশি পর্যটকের বাংলাদেশে প্রবেশে ভিসা লাগে। কিছু দেশের নাগরিক পর্যটন বা ব্যবসার জন্য অন-অ্যারাইভাল ভিসা পেতে পারেন, অন্যদের আগে থেকে বাংলাদেশি দূতাবাস বা কনস্যুলেটে আবেদন করতে হয়। নিয়ম বদলাতে পারে, তাই ভ্রমণের আগে অবশ্যই সরকারি সূত্রে যাচাই করুন এবং অন্তত ছয় মাস মেয়াদি পাসপোর্ট রাখুন।","text_en":"Most foreign visitors need a visa to enter Bangladesh. Citizens of some countries may be eligible for a visa on arrival for tourism or business, while others must apply in advance at a Bangladeshi embassy or consulate. Rules change, so always check the official sources before travelling and carry a passport valid for at least six months.","title_bn":"ভিসার প্রাথমিক তথ্য","title_en":"Visa Basics"}}};
+let lang='bn', divFilter='All';
+const T={bn:{map:'মানচিত্র',districts:'জেলা',history:'ইতিহাস',culture:'ঐতিহ্য',tour:'পর্যটন',guide:'ভ্রমণ গাইড',numbers:'সংখ্যায়',admin:'থানা-গ্রাম',education:'শিক্ষা',health:'স্বাস্থ্য',transport:'যাতায়াত',records:'বড় প্রকল্প',divisions:'বিভাগ',upazilas:'উপজেলা',rivers:'নদী (প্রায়)'},
+en:{map:'Map',districts:'Districts',history:'History',culture:'Culture',tour:'Tourism',guide:'Visitor Guide',numbers:'In Numbers',admin:'Thana & Village',education:'Education',health:'Health',transport:'Transport',records:'Mega Projects',divisions:'Divisions',upazilas:'Upazilas',rivers:'Rivers (approx.)'}};
+const DIVBN={Dhaka:'ঢাকা',Chattogram:'চট্টগ্রাম',Khulna:'খুলনা',Rajshahi:'রাজশahi'.replace('ahi','াহী'),Barishal:'বরিশাল',Sylhet:'সিলেট',Rangpur:'রংপুর',Mymensingh:'ময়মনসিংহ'};
+const $=id=>document.getElementById(id);
+function setLang(l){lang=l;document.documentElement.lang=l;$('bnBtn').classList.toggle('on',l=='bn');$('enBtn').classList.toggle('on',l=='en');render()}
+$('bnBtn').onclick=()=>setLang('bn');$('enBtn').onclick=()=>setLang('en');
+function render(){const bn=lang=='bn';
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[lang][e.dataset.i]);
+$('hTitle').innerHTML=bn?'আমার <span class="grad">বাংলাদেশ</span>':'Amar <span class="grad">Bangladesh</span>';
+$('hSub').textContent=bn?'নদী, সবুজ মাঠ, হাজার বছরের ইতিহাস আর অতিথিপরায়ণ মানুষের দেশ — ৬৪ জেলার গল্প এক জায়গায়।':'Land of rivers, green fields, a thousand years of history and warm hospitality — all 64 districts in one place.';
+$('mapH').innerHTML=bn?'🗺️ <span>বিভাগ</span> মানচিত্র':'🗺️ <span>Division</span> Map';
+$('mapLead').textContent=bn?'মানচিত্রের বিভাগে চাপ দিলে সেই বিভাগের জেলাগুলো দেখাবে।':'Tap a division on the map to see its districts.';
+$('mapNote').textContent=bn?'নোট: এটি শৈল্পিক (stylized) মানচিত্র, জরিপ-নির্ভুল সীমানা নয়।':'Note: stylized map, not survey-accurate boundaries.';
+$('distH').innerHTML=bn?'🏙️ ৬৪ <span>জেলা</span>':'🏙️ 64 <span>Districts</span>';
+$('distLead').textContent=bn?'খুঁজুন, বিভাগ অনুযায়ী ছাঁকুন, কার্ডে চাপ দিলে জেলার ইতিহাস ও দর্শনীয় স্থান দেখাবে।':'Search, filter by division, tap a card for history and sights.';
+$('q').placeholder=bn?'জেলার নাম খুঁজুন…':'Search district…';
+$('histH').innerHTML=bn?'📜 <span>ইতিহাস</span> যুগে যুগে':'📜 <span>History</span> Through the Ages';
+$('histLead').textContent=bn?'প্রাচীন পুণ্ড্র থেকে ব্রিটিশ আমল, ভাষা আন্দোলন ও মুক্তিযুদ্ধ হয়ে আজকের বাংলাদেশ।':'From ancient Pundra through British rule, the Language Movement and Liberation War to today.';
+$('cultH').innerHTML=bn?'🎭 ঐতিহ্য ও <span>সংস্কৃতি</span>':'🎭 Tradition & <span>Culture</span>';
+$('cultLead').textContent=bn?'উৎসব, খাবার, পোশাক, গান আর হস্তশিল্পে বাংলাদেশের প্রাণ।':'Festivals, food, dress, music and crafts — the soul of Bangladesh.';
+$('tourH').innerHTML=bn?'🌴 সেরা <span>পর্যটন</span> স্থান':'🌴 Top <span>Destinations</span>';
+$('tourLead').textContent=bn?'বিশ্বের দীর্ঘতম সমুদ্র সৈকত থেকে সুন্দরবনের বাঘ — দেখার মতো জায়গা।':'From the world\u2019s longest sea beach to Sundarbans tigers.';
+$('guideH').innerHTML=bn?'🧭 বিদেশি অতিথির <span>গাইড</span>':'🧭 Foreign Visitor <span>Guide</span>';
+$('guideLead').textContent=bn?'ভিসা, জরুরি নম্বর, টাকা, যাতায়াত আর সম্মানের নিয়ম — আসার আগে জেনে নিন।':'Visa, emergency numbers, money, transport and respect tips before you come.';
+$('phraseH').textContent=bn?'🗣️ দরকারি বাংলা কথা':'🗣️ Useful Bengali Phrases';
+$('langH').textContent=bn?'🌐 অন্য ভাষায় পড়ুন':'🌐 Read in Other Languages';
+$('langP').textContent=bn?'বাংলা/ইংরেজি অ্যাপের ভিতরে আছে। অন্য ভাষার জন্য Google Translate ব্যবহার করুন:':'Bengali/English built in. For other languages use Google Translate:';
+$('langLinks').innerHTML=['hi','ar','ur','zh-CN','ja','ko','fr','es','de','ru'].map(c=>`<a target="_blank" rel="noopener" href="https://translate.google.com/translate?sl=auto&tl=${c}&u=${encodeURIComponent(location.href)}">${c}</a>`).join(' ');
+renderV2();renderFilters();renderDistricts();renderTimeline();renderCulture();renderTour();renderGuide();selectDiv(divFilter=='All'?'Dhaka':divFilter,false);if(divFilter=='Dhaka'&&!window._touched){divFilter='All';renderFilters();renderDistricts()}
+}
+function renderFilters(){const divs=['All',...new Set(DISTRICTS.map(d=>d.div))];
+$('filters').innerHTML=divs.map(d=>`<button class="${d==divFilter?'on':''}" onclick="divFilter='${d}';renderFilters();renderDistricts()">${d=='All'?(lang=='bn'?'সব':'All'):(lang=='bn'?DIVBN[d]:d)}</button>`).join('')}
+function renderDistricts(){const q=$('q').value.toLowerCase();
+const list=DISTRICTS.filter(d=>(divFilter=='All'||d.div==divFilter)&&(d.en.toLowerCase().includes(q)||d.bn.includes(q)));
+$('dgrid').innerHTML=list.map(d=>{const i=DISTRICTS.indexOf(d);return `<div class="card" onclick="openDist(${i})" style="cursor:pointer"><span class="tag">${lang=='bn'?DIVBN[d.div]:d.div}</span><h3>${lang=='bn'?d.bn:d.en}</h3><p>${lang=='bn'?d.famous_bn:d.famous_en}</p><p style="margin-top:8px;opacity:.7">📍 ${d.spots.slice(0,2).join(' • ')}</p></div>`}).join('')||'<p>—</p>'}
+$('q').oninput=renderDistricts;
+function openDist(i){const d=DISTRICTS[i],bn=lang=='bn';
+$('mbox').innerHTML=`<button style="float:right" onclick="modal.classList.remove('open')">✕</button>
+<span class="tag">${bn?DIVBN[d.div]:d.div} ${bn?'বিভাগ':'Division'}</span>
+<h2>${bn?d.bn:d.en} <small style="opacity:.6">${bn?d.en:d.bn}</small></h2>
+<p style="margin:10px 0">${bn?d.famous_bn:d.famous_en}</p>
+<h3>📜 ${bn?'সংক্ষিপ্ত ইতিহাস':'Brief History'}</h3><p style="margin:8px 0;line-height:1.7">${bn?d.history_bn:d.history_en}</p>
+<h3>📍 ${bn?'দর্শনীয় স্থান':'Places to See'}</h3><p style="margin:8px 0">${d.spots.join(' • ')}</p>
+<h3>🏘️ ${bn?'উপজেলা':'Upazilas'}: ${d.upazila_count}</h3><p style="margin:8px 0">${d.notable_upazilas.join(', ')}</p>`;
+$('modal').classList.add('open')}
+$('modal').onclick=e=>{if(e.target.id=='modal')e.target.classList.remove('open')};
+function selectDiv(div,scroll=true){divFilter=div;const list=DISTRICTS.filter(d=>d.div==div),bn=lang=='bn';
+document.querySelectorAll('.region').forEach(r=>r.classList.toggle('sel',r.dataset.div==div));
+$('divName').textContent=(bn?DIVBN[div]:div)+' '+(bn?'বিভাগ':'Division');
+$('divInfo').textContent=(bn?`${list.length}টি জেলা: `:`${list.length} districts: `)+list.map(d=>bn?d.bn:d.en).join(', ');
+renderFilters();renderDistricts();if(scroll)$('districts').scrollIntoView({behavior:'smooth'})}
+document.querySelectorAll('.region').forEach(r=>r.onclick=()=>{window._touched=1;selectDiv(r.dataset.div)});
+const mapEl=$('bdmap');mapEl.parentElement.onmousemove=e=>{const r=mapEl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;mapEl.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`};
+mapEl.parentElement.onmouseleave=()=>mapEl.style.transform='';
+function renderTimeline(){$('timeline').innerHTML=C.timeline.map(e=>`<div class="ev reveal vis"><div class="yr">${e.year}</div><h3>${lang=='bn'?e.title_bn:e.title_en}</h3><p style="opacity:.88;line-height:1.65">${lang=='bn'?e.text_bn:e.text_en}</p></div>`).join('')}
+function renderCulture(){$('cgrid').innerHTML=C.culture.map(c=>`<div class="card"><div style="font-size:38px">${c.icon}</div><h3>${lang=='bn'?c.title_bn:c.title_en}</h3><p>${lang=='bn'?c.text_bn:c.text_en}</p></div>`).join('')}
+const GRADS=['linear-gradient(160deg,#0077b6,#00b4d8)','linear-gradient(160deg,#1b4332,#40916c)','linear-gradient(160deg,#2d6a4f,#95d5b2)','linear-gradient(160deg,#5a189a,#9d4edd)','linear-gradient(160deg,#023e8a,#48cae4)','linear-gradient(160deg,#e76f51,#f4a261)','linear-gradient(160deg,#9c6644,#ddb892)','linear-gradient(160deg,#606c38,#dda15e)'];
+function renderTour(){$('tgrid').innerHTML=C.destinations.map((d,i)=>`<div class="card dest" style="--bg:${GRADS[i%GRADS.length]}"><span class="tag">${d.region}</span><h3>${lang=='bn'?d.name_bn:d.name_en}</h3><p>${lang=='bn'?d.desc_bn:d.desc_en}</p><p style="margin-top:6px">🗓️ ${d.best_time}</p></div>`).join('')}
+function pick(o){if(typeof o=='string')return o;return o[lang]||o.en||o.bn||Object.values(o).join(' ')}
+function renderGuide(){const g=C.visitor_guide,bn=lang=='bn';const cards=[];
+const add=(icon,title,val)=>cards.push(`<div class="card"><div style="font-size:34px">${icon}</div><h3>${title}</h3><p>${val}</p></div>`);
+add('🗓️',bn?'সেরা সময়':'Best Season',pick(g.best_season));
+add('🛂',bn?'ভিসা':'Visa',pick(g.visa)+' <br><a style="color:var(--gold)" target="_blank" rel="noopener" href="https://visitbangladesh.gov.bd">visitbangladesh.gov.bd</a> • <a style="color:var(--gold)" target="_blank" rel="noopener" href="https://bangladesh.gov.bd">bangladesh.gov.bd</a>');
+add('🚨',bn?'জরুরি নম্বর':'Emergency',pick(g.emergency)+' <br><b style="font-size:22px">999</b> • <b style="font-size:22px">333</b>');
+add('💵',bn?'টাকা (BDT)':'Currency (BDT)',pick(g.currency));
+add('🚌',bn?'যাতায়াত':'Transport',(Array.isArray(g.transport)?g.transport.map(pick):[pick(g.transport)]).join('<br>• '));
+add('🤝',bn?'নিরাপত্তা ও সম্মান':'Safety & Respect',(Array.isArray(g.safety_respect)?g.safety_respect.map(pick):[pick(g.safety_respect)]).join('<br>• '));
+$('ggrid').innerHTML=cards.join('');
+$('phrases').innerHTML=g.phrases.map(p=>`<tr><td>${p.en||p.meaning_en||''}</td><td><b>${p.bn||p.bengali||''}</b></td><td>${p.transliteration||p.pronunciation||''}</td></tr>`).join('')}
+
+/* ===== v2: numbers, admin, education, health, transport, records ===== */
+const V2={
+numbers:[
+['🗺️',8,'বিভাগ','Divisions'],['🏙️',64,'জেলা','Districts'],['🏘️',495,'উপজেলা (প্রায়)','Upazilas (approx.)'],
+['🌾',4571,'ইউনিয়ন (প্রায়)','Unions (approx.)'],['🏡',87000,'গ্রাম (প্রায়)','Villages (approx.)'],
+['👥',17,'জনসংখ্যা (প্রায়)','Population (approx.)',170,' কোটি','M'],['📐',147570,'আয়তন (বর্গকিমি)','Area (sq km)'],
+['🌊',700,'নদী (প্রায়)','Rivers (approx.)'],['📖',75,'সাক্ষরতার হার % (প্রায়)','Literacy % (approx.)'],
+['🏫',65000,'প্রাথমিক বিদ্যালয়+','Primary schools+'],['🎒',20000,'মাধ্যমিক বিদ্যালয়+','Secondary schools+'],
+['🎓',4500,'কলেজ+','Colleges+'],['🏛️',165,'বিশ্ববিদ্যালয় (প্রায়)','Universities (approx.)'],
+['🏥',400,'উপজেলা স্বাস্থ্য কমপ্লেক্স+','Upazila health complexes+'],['🩺',14000,'কমিউনিটি ক্লিনিক (প্রায়)','Community clinics (approx.)'],
+['✈️',8,'বিমানবন্দর (চালু)','Airports (operating)']],
+adminFlow:[['বিভাগ','Division','৮টি'],['জেলা','District','৬৪টি'],['উপজেলা / থানা','Upazila / Thana','প্রায় ৪৯৫টি'],['ইউনিয়ন','Union','প্রায় ৪,৫৭১টি'],['গ্রাম','Village','প্রায় ৮৭,০০০টি']],
+admin:[
+['🏛️','প্রশাসনিক কাঠামো','Administrative Structure','বাংলাদেশের প্রশাসন বিভাগ → জেলা → উপজেলা → ইউনিয়ন → গ্রাম এই ধাপে সাজানো। বিভাগের প্রধান বিভাগীয় কমিশনার, জেলার প্রধান জেলা প্রশাসক (ডিসি), উপজেলায় উপজেলা নির্বাহী অফিসার (ইউএনও) এবং ইউনিয়নে নির্বাচিত ইউনিয়ন পরিষদ চেয়ারম্যান থাকেন।','Administration runs Division → District → Upazila → Union → Village. A Divisional Commissioner heads a division, a Deputy Commissioner (DC) a district, an Upazila Nirbahi Officer (UNO) an upazila, and an elected Union Parishad chairman a union.'],
+['🚓','থানা বনাম উপজেলা','Thana vs Upazila','উপজেলা হলো প্রশাসনিক একক, আর থানা হলো পুলিশের এলাকা। বেশির ভাগ উপজেলায় একটি করে থানা থাকলেও বড় শহরে এক উপজেলায় একাধিক থানা থাকে — যেমন ঢাকা মহানগরে অনেক থানা। তাই থানার সংখ্যা উপজেলার চেয়ে বেশি।','An upazila is an administrative unit; a thana is a police jurisdiction. Most upazilas have one thana, but big cities have many thanas within one area — Dhaka metropolis has dozens — so thanas outnumber upazilas.'],
+['🏡','গ্রামবাংলা','Village Bangladesh','বাংলাদেশের বেশির ভাগ মানুষ এখনো গ্রামে থাকেন। ধানক্ষেত, পুকুর, বাঁশঝাড়, হাট আর মসজিদ-মন্দির ঘিরে গ্রামের জীবন। ইউনিয়ন পরিষদ গ্রাম পর্যায়ে জন্মনিবন্ধন, ভাতা ও স্থানীয় সেবা দেয়।','Most Bangladeshis still live in villages, centred on paddy fields, ponds, bamboo groves, weekly haat markets, mosques and temples. Union Parishads provide birth registration, allowances and local services at village level.'],
+['🏺','ঐতিহ্যবাহী জনপদ','Heritage Settlements','সোনারগাঁয়ের পানাম নগর, ঢাকার পুরান ঢাকা, বাগেরহাটের খান জাহান আলীর শহর, পুঠিয়ার মন্দিরনগরী আর মহাস্থানগড়ের মতো প্রাচীন জনপদ বাংলার হাজার বছরের বসতির সাক্ষী।','Ancient settlements such as Panam Nagar in Sonargaon, Old Dhaka, Khan Jahan Ali\u2019s city in Bagerhat, the temple town of Puthia and Mahasthangarh witness a thousand years of Bengali settlement.'],
+['🔎','থানা-গ্রাম খুঁজুন','Find Thana & Village','উপরের ৬৪ জেলার যেকোনো কার্ডে চাপ দিলে সেই জেলার উপজেলার সংখ্যা ও উল্লেখযোগ্য উপজেলার নাম দেখতে পাবেন। প্রতিটি থানা-গ্রামের বিস্তারিত ইতিহাস ধাপে ধাপে যোগ করা হচ্ছে — ভুল তথ্য দেওয়া হয় না।','Tap any of the 64 district cards above to see its upazila count and notable upazilas. Detailed history of every thana and village is being added step by step — no fabricated data.']],
+education:[
+['📚','শিক্ষাব্যবস্থা','Education System','প্রাথমিক (১ম–৫ম শ্রেণি), মাধ্যমিক (৬ষ্ঠ–১০ম, এসএসসি), উচ্চমাধ্যমিক (একাদশ–দ্বাদশ, এইচএসসি), তারপর বিশ্ববিদ্যালয়। পাশাপাশি মাদ্রাসা শিক্ষা, কারিগরি শিক্ষা ও ক্যাডেট কলেজ ব্যবস্থা আছে। জানুয়ারিতে শিক্ষার্থীদের হাতে বিনামূল্যে পাঠ্যবই পৌঁছে যায়।','Primary (Class 1–5), secondary (6–10, SSC), higher secondary (11–12, HSC), then university. Alongside run madrasa education, technical education and cadet colleges. Free textbooks reach students every January.'],
+['🏛️','বড় বিশ্ববিদ্যালয়','Leading Universities','ঢাকা বিশ্ববিদ্যালয় (১৯২১, "প্রাচ্যের অক্সফোর্ড"), বুয়েট, জাহাঙ্গীরনগর, রাজশাহী, চট্টগ্রাম, খুলনা, শাহজালাল বিজ্ঞান ও প্রযুক্তি (সিলেট), কুয়েট-রুয়েট-চুয়েট, বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (ময়মনসিংহ), ঢাকা মেডিকেল কলেজ। সরকারি প্রায় ৫৫টি ও বেসরকারি প্রায় ১১০টি বিশ্ববিদ্যালয় আছে।','University of Dhaka (1921, "Oxford of the East"), BUET, Jahangirnagar, Rajshahi, Chattogram, Khulna, SUST (Sylhet), KUET-RUET-CUET, Bangladesh Agricultural University (Mymensingh), Dhaka Medical College. About 55 public and 110 private universities.'],
+['🎒','বিখ্যাত স্কুল-কলেজ','Famous Schools & Colleges','নটর ডেম কলেজ, হলি ক্রস, ভিকারুননিসা নূন, রাজউক উত্তরা মডেল, সরকারি ল্যাবরেটরি, আইডিয়াল স্কুল, ঢাকা কলেজ, ইডেন মহিলা কলেজ, রাজশাহী কলেজ, চট্টগ্রাম কলেজ, আনন্দ মোহন কলেজ ও সারা দেশের ক্যাডেট কলেজসমূহ।','Notre Dame College, Holy Cross, Viqarunnisa Noon, Rajuk Uttara Model, Govt. Laboratory, Ideal School, Dhaka College, Eden Mohila College, Rajshahi College, Chattogram College, Ananda Mohan College and cadet colleges nationwide.'],
+['🕌','মাদ্রাসা ও কারিগরি','Madrasa & Technical','হাজার হাজার মাদ্রাসায় (দাখিল-আলিম-ফাজিল-কামিল) ধর্মীয় ও সাধারণ শিক্ষা চলে। পলিটেকনিক ইনস্টিটিউট ও কারিগরি স্কুলে ডিপ্লোমা ও ভোকেশনাল শিক্ষা দেওয়া হয়।','Thousands of madrasas (Dakhil-Alim-Fazil-Kamil) teach religious and general education. Polytechnic institutes and technical schools offer diploma and vocational training.'],
+['🔗','অফিসিয়াল তথ্য','Official Sources','শিক্ষার পরিসংখ্যানের জন্য BANBEIS ও বিশ্ববিদ্যালয়ের তথ্যের জন্য UGC দেখুন:','For education statistics see BANBEIS, for universities the UGC:','<a class="ext" target="_blank" rel="noopener" href="https://banbeis.gov.bd">banbeis.gov.bd</a> • <a class="ext" target="_blank" rel="noopener" href="https://ugc.gov.bd">ugc.gov.bd</a>']],
+health:[
+['🏥','বড় সরকারি হাসপাতাল','Major Public Hospitals','ঢাকা মেডিকেল কলেজ হাসপাতাল, বঙ্গবন্ধু শেখ মুজিব মেডিকেল বিশ্ববিদ্যালয় (পিজি), পঙ্গু হাসপাতাল (নিটোর), জাতীয় হৃদরোগ ইনস্টিটিউট (NICVD), সোহরাওয়ার্দী হাসপাতাল, সিএমএইচ, চট্টগ্রাম ও রাজশাহী মেডিকেল কলেজ হাসপাতাল। সরকারি মেডিকেল কলেজ ৩৭টি।','Dhaka Medical College Hospital, BSMMU (PG), NITOR (Pongu), National Institute of Cardiovascular Diseases, Suhrawardy Hospital, CMH, Chattogram and Rajshahi Medical College Hospitals. There are 37 government medical colleges.'],
+['🏨','বেসরকারি হাসপাতাল','Private Hospitals','এভারকেয়ার (সাবেক অ্যাপোলো), স্কয়ার, ইউনাইটেড, ল্যাবএইড, ইবনে সিনা, পপুলারসহ ঢাকা ও বড় শহরে অনেক আধুনিক বেসরকারি হাসপাতাল আছে।','Evercare (formerly Apollo), Square, United, Labaid, Ibn Sina, Popular and many modern private hospitals serve Dhaka and other big cities.'],
+['🌾','গ্রামে স্বাস্থ্যসেবা','Rural Healthcare','প্রতিটি উপজেলায় উপজেলা স্বাস্থ্য কমপ্লেক্স (৪০০+), ইউনিয়নে ইউনিয়ন স্বাস্থ্যকেন্দ্র আর গ্রামে প্রায় ১৪,০০০ কমিউনিটি ক্লিনিক — যেখানে বিনামূল্যে প্রাথমিক চিকিৎসা ও ওষুধ মেলে।','Every upazila has an Upazila Health Complex (400+), unions have health centres, and about 14,000 community clinics give free primary care and medicine in villages.'],
+['🚨','জরুরি সেবা','Emergency','জরুরি অবস্থায় ৯৯৯ নম্বরে কল করুন (পুলিশ, ফায়ার সার্ভিস, অ্যাম্বুলেন্স — ফ্রি, ২৪ ঘণ্টা)। সরকারি সেবার তথ্যের জন্য ৩৩৩।','In an emergency call 999 (police, fire, ambulance — free, 24 hours). For government service information call 333.'],
+['🔗','অফিসিয়াল তথ্য','Official Source','স্বাস্থ্য অধিদপ্তর:','Directorate General of Health Services:','<a class="ext" target="_blank" rel="noopener" href="https://dghs.gov.bd">dghs.gov.bd</a>']],
+transport:[
+['✈️','বিমানবন্দর','Airports','আন্তর্জাতিক: হযরত শাহজালাল (ঢাকা), শাহ আমানত (চট্টগ্রাম), ওসমানী (সিলেট), কক্সবাজার। অভ্যন্তরীণ: সৈয়দপুর, রাজশাহী (শাহ মখদুম), বরিশাল, যশোর। ঢাকায় নতুন তৃতীয় টার্মিনাল চালু হচ্ছে।','International: Hazrat Shahjalal (Dhaka), Shah Amanat (Chattogram), Osmani (Sylhet), Cox\u2019s Bazar. Domestic: Saidpur, Rajshahi (Shah Makhdum), Barishal, Jashore. A new third terminal is opening in Dhaka.'],
+['🌉','বড় সেতু ও টানেল','Mega Bridges & Tunnel','পদ্মা সেতু (৬.১৫ কিমি, ২০২২) দক্ষিণাঞ্চলকে ঢাকার সঙ্গে যুক্ত করেছে। যমুনা সেতু (বঙ্গবন্ধু সেতু, ৪.৮ কিমি), কর্ণফুলী টানেল (বঙ্গবন্ধু টানেল, নদীর তলদেশে), ঢাকা এলিভেটেড এক্সপ্রেসওয়ে ও মেট্রোরেল শহরের যাতায়াত বদলে দিয়েছে।','Padma Bridge (6.15 km, 2022) links the south to Dhaka. Jamuna (Bangabandhu) Bridge (4.8 km), Karnaphuli Tunnel under the river, Dhaka Elevated Expressway and Metro Rail have transformed travel.'],
+['🚆','রেলপথ','Railways','বাংলাদেশ রেলওয়ে ঢাকা থেকে চট্টগ্রাম, সিলেট, রাজশাহী, খুলনা, রংপুরসহ সারা দেশে ট্রেন চালায়। কমলাপুর প্রধান স্টেশন। পদ্মা সেতু দিয়ে ঢাকা-যশোর রেলপথও চালু হয়েছে।','Bangladesh Railway runs trains from Dhaka to Chattogram, Sylhet, Rajshahi, Khulna, Rangpur and beyond. Kamalapur is the main station. Rail over Padma Bridge now links Dhaka–Jashore.'],
+['⛴️','নৌপথ ও সড়ক','Rivers & Roads','দক্ষিণে লঞ্চ-ফেরি ঐতিহ্যবাহী যাতায়াত — ঢাকা-বরিশাল, আরিচা-কাজিরহাট। জাতীয় মহাসড়ক সারা দেশকে যুক্ত করে; ঢাকা-চট্টগ্রাম মহাসড়ক সবচেয়ে ব্যস্ত।','Launches and ferries serve the south — Dhaka–Barishal, Aricha–Kazirhat. National highways connect the country; Dhaka–Chattogram is the busiest.']],
+stations:['Uttara North','Uttara Center','Uttara South','Pallabi','Mirpur 11','Mirpur 10','Kazipara','Shewrapara','Agargaon','Bijoy Sarani','Farmgate','Karwan Bazar','Shahbagh','Dhaka University','Bangladesh Secretariat','Motijheel'],
+records:[
+['🌉','পদ্মা সেতু','Padma Bridge','৬.১৫ কিমি দীর্ঘ, বিশ্বের অন্যতম দীর্ঘ সেতু, নিজস্ব অর্থায়নে নির্মিত (২০২২)।','6.15 km long, one of the world\u2019s longest bridges, self-financed (2022).'],
+['🏖️','কক্সবাজার সৈকত','Cox\u2019s Bazar Beach','প্রায় ১২০ কিমি — বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্র সৈকত।','About 120 km — the world\u2019s longest natural sea beach.'],
+['🐅','সুন্দরবন','Sundarbans','বিশ্বের বৃহত্তম ম্যানগ্রোভ বন, বেঙ্গল টাইগারের আবাস, ইউনেস্কো বিশ্ব ঐতিহ্য।','World\u2019s largest mangrove forest, home of the Bengal tiger, UNESCO World Heritage.'],
+['🧵','জামদানি','Jamdani','ইউনেস্কো অধরা সাংস্কৃতিক ঐতিহ্য (২০১৩) — তাঁতে বোনা সূক্ষ্ম মসলিন।','UNESCO Intangible Cultural Heritage (2013) — fine handwoven muslin.'],
+['🗣️','২১ ফেব্রুয়ারি','21 February','ইউনেস্কো ঘোষিত আন্তর্জাতিক মাতৃভাষা দিবস (১৯৯৯) — ভাষা শহীদদের স্মরণে।','UNESCO International Mother Language Day (1999), honouring the language martyrs.'],
+['🎭','মঙ্গল শোভাযাত্রা','Mangal Shobhajatra','পহেলা বৈশাখের শোভাযাত্রা, ইউনেস্কো অধরা ঐতিহ্য (২০১৬)।','Pohela Boishakh procession, UNESCO Intangible Heritage (2016).'],
+['🎶','বাউল গান','Baul Music','লালন শাহের মরমি গান, ইউনেস্কো অধরা ঐতিহ্য (২০০৮)।','Mystic songs of Lalon Shah, UNESCO Intangible Heritage (2008).'],
+['🕌','ষাট গম্বুজ মসজিদ','Sixty Dome Mosque','বাগেরহাটে খান জাহান আলীর আমলের (১৫শ শতক) বিশাল মসজিদ, ইউনেস্কো বিশ্ব ঐতিহ্য।','Vast 15th-century mosque of Khan Jahan Ali in Bagerhat, UNESCO World Heritage.'],
+['🏏','ক্রিকেট','Cricket','টাইগার্স জাতীয় দল; শেরেবাংলা জাতীয় স্টেডিয়াম, মিরপুর — ক্রিকেটের প্রাণকেন্দ্র।','The Tigers national team; Sher-e-Bangla National Stadium, Mirpur, is cricket\u2019s heartbeat.'],
+['👗','তৈরি পোশাক','Ready-Made Garments','বিশ্বের অন্যতম শীর্ষ পোশাক রপ্তানিকারক দেশ — লাখ লাখ মানুষের কর্মসংস্থান।','One of the world\u2019s top garment exporters, employing millions.']]};
+function fmtN(n){return lang=='bn'?n.toLocaleString('bn-BD'):n.toLocaleString('en-US')}
+function cardHTML(a){const bn=lang=='bn';return `<div class="card"><div style="font-size:36px">${a[0]}</div><h3>${bn?a[1]:a[2]}</h3><p>${bn?a[3]:a[4]}</p>${a[5]?`<p style="margin-top:8px">${a[5]}</p>`:''}</div>`}
+function animNums(){document.querySelectorAll('#numgrid [data-count]').forEach(el=>{const end=+el.dataset.count;let n=0;const step=Math.max(1,Math.ceil(end/50));const iv=setInterval(()=>{n+=step;if(n>=end){n=end;clearInterval(iv)}el.textContent=fmtN(n)+(el.dataset.suffix||'')},28)})}
+let numIO=null;
+function renderV2(){const bn=lang=='bn';
+$('numH').innerHTML=bn?'🔢 বাংলাদেশ <span>সংখ্যায়</span>':'🔢 Bangladesh <span>in Numbers</span>';
+$('numLead').textContent=bn?'এক নজরে দেশের বড় বড় সংখ্যা — বিভাগ, জেলা, থানা, গ্রাম, স্কুল, কলেজ, হাসপাতাল, বিমানবন্দর।':'The big numbers at a glance — divisions, districts, thanas, villages, schools, colleges, hospitals, airports.';
+$('numgrid').innerHTML=V2.numbers.map(a=>`<div class="num"><div class="ic">${a[0]}</div><b data-count="${a[4]?(bn?a[1]:a[4]):a[1]}" data-suffix="${a[4]?(bn?a[5]:a[6]):''}">0</b><span>${bn?a[2]:a[3]}</span></div>`).join('');
+$('numNote').textContent=bn?'নোট: সংখ্যাগুলো আনুমানিক (প্রায়), BANBEIS, বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS), স্বাস্থ্য অধিদপ্তর ও UGC-র সাম্প্রতিক তথ্যের ভিত্তিতে। উপজেলার সংখ্যা সূত্র ও তারিখভেদে ৪৯৪/৪৯৫ বলা হয়।':'Note: figures are approximate, based on recent BANBEIS, Bangladesh Bureau of Statistics (BBS), DGHS and UGC data. Upazila count is cited as 494/495 depending on source and date.';
+if(numIO)numIO.disconnect();numIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animNums();numIO.disconnect()}}),{threshold:.1});numIO.observe($('numbers'));
+$('admH').innerHTML=bn?'🏘️ থানা, ইউনিয়ন ও <span>গ্রাম</span>':'🏘️ Thana, Union & <span>Village</span>';
+$('admLead').textContent=bn?'বিভাগ থেকে গ্রাম পর্যন্ত বাংলাদেশের প্রশাসনিক কাঠামো।':'Bangladesh\u2019s administrative structure, from division to village.';
+$('admFlow').innerHTML=V2.adminFlow.map((a,i)=>(i?'<span class="arr">➜</span>':'')+`<div class="step" style="animation-delay:${i*.25}s">${bn?a[0]:a[1]}<br><small>${bn?a[2]:a[2]}</small></div>`).join('');
+$('admgrid').innerHTML=V2.admin.map(cardHTML).join('');
+$('eduH').innerHTML=bn?'🎓 <span>শিক্ষা</span> — স্কুল, কলেজ, বিশ্ববিদ্যালয়':'🎓 <span>Education</span> — Schools, Colleges, Universities';
+$('eduLead').textContent=bn?'প্রায় ৬৫ হাজার প্রাথমিক বিদ্যালয় থেকে ঢাকা বিশ্ববিদ্যালয় — শিক্ষায় বাংলাদেশ।':'From about 65,000 primary schools to the University of Dhaka.';
+$('edugrid').innerHTML=V2.education.map(cardHTML).join('');
+$('heaH').innerHTML=bn?'🏥 <span>স্বাস্থ্য</span> — হাসপাতাল ও চিকিৎসা':'🏥 <span>Health</span> — Hospitals & Care';
+$('heaLead').textContent=bn?'ঢাকা মেডিকেল থেকে গ্রামের কমিউনিটি ক্লিনিক পর্যন্ত স্বাস্থ্যসেবার জাল।':'A healthcare web from Dhaka Medical to village community clinics.';
+$('heagrid').innerHTML=V2.health.map(cardHTML).join('');
+$('traH').innerHTML=bn?'✈️ <span>যাতায়াত</span> — বিমানবন্দর, মেট্রোরেল, সেতু':'✈️ <span>Transport</span> — Airports, Metro, Bridges';
+$('traLead').textContent=bn?'পদ্মা সেতু, মেট্রোরেল আর আন্তর্জাতিক বিমানবন্দর — চলমান বাংলাদেশ।':'Padma Bridge, metro rail and international airports — Bangladesh on the move.';
+$('tragrid').innerHTML=V2.transport.map(cardHTML).join('');
+$('metroH').textContent=bn?'🚇 ঢাকা মেট্রোরেল (MRT-6)':'🚇 Dhaka Metro Rail (MRT-6)';
+$('metroP').textContent=bn?'উত্তরা থেকে মতিঝিল পর্যন্ত ১৬টি স্টেশন, শীতাতপ নিয়ন্ত্রিত, যানজটের ঢাকায় সবচেয়ে দ্রুত যাতায়াত। ভাড়া প্রায় ২০–১০০ টাকা (দূরত্ব অনুযায়ী)।':'16 stations from Uttara to Motijheel, air-conditioned, the fastest way across traffic-choked Dhaka. Fares about ৳20–100 by distance.';
+$('stations').innerHTML=V2.stations.map((st,i)=>(i?'<span class="dot">—●—</span>':'<span class="dot">●</span>')+`<span class="st">${st}</span>`).join('');
+$('metroNote').textContent=bn?'আরও লাইন আসছে: MRT-1 (বিমানবন্দর–কমলাপুর/পূর্বাচল) ও MRT-5 নির্মাণাধীন/পরিকল্পনায়। স্টেশনের নাম ইংরেজিতে দেওয়া হলো যাতে বিদেশি অতিথিরা চিনতে পারেন।':'More lines coming: MRT-1 (Airport–Kamalapur/Purbachal) and MRT-5 under construction/planned. Station names in English for foreign visitors.';
+$('recH').innerHTML=bn?'🏆 বড় প্রকল্প ও <span>বিশ্ব রেকর্ড</span>':'🏆 Mega Projects & <span>World Records</span>';
+$('recLead').textContent=bn?'যে জিনিসগুলোর জন্য বাংলাদেশ বিশ্বে পরিচিত।':'What Bangladesh is known for around the world.';
+$('recgrid').innerHTML=V2.records.map(cardHTML).join('');
+}
+
+/* counters + reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');
+e.target.querySelectorAll('[data-count]').forEach(el=>{if(el.closest('#numgrid'))return;const end=+el.dataset.count;let n=0;const iv=setInterval(()=>{n+=Math.ceil(end/40);if(n>=end){n=end;clearInterval(iv)}el.textContent=(lang=='bn'?n.toLocaleString('bn-BD'):n)},30)})}}),{threshold:.15});
+document.querySelectorAll('.reveal,.hero').forEach(e=>io.observe(e));
+/* animated hero scene: sky, sun, river, boat, birds, particles */
+const cv=$('scene'),ctx=cv.getContext('2d');let W,H,t=0;
+function rs(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio}addEventListener('resize',rs);rs();
+const parts=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:Math.random()*2+1,v:Math.random()*.0006+.0002}));
+function draw(){t+=.008;const d=devicePixelRatio;
+let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#031a12');sky.addColorStop(.55,'#065f46');sky.addColorStop(.72,'#0e7490');sky.addColorStop(1,'#082f49');
+ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#f42a41';ctx.shadowColor='#f42a41';ctx.shadowBlur=60*d;ctx.beginPath();ctx.arc(W*.78,H*.26,54*d,0,7);ctx.fill();ctx.shadowBlur=0;
+ctx.fillStyle='#064e3b';ctx.beginPath();ctx.moveTo(0,H*.68);for(let x=0;x<=W;x+=40*d)ctx.lineTo(x,H*.68-Math.sin(x*.004/d+t)*14*d-30*d);ctx.lineTo(W,H*.78);ctx.lineTo(0,H*.78);ctx.fill();
+let wat=ctx.createLinearGradient(0,H*.76,0,H);wat.addColorStop(0,'#0ea5b7');wat.addColorStop(1,'#083344');ctx.fillStyle=wat;ctx.fillRect(0,H*.76,W,H*.24);
+ctx.strokeStyle='rgba(255,255,255,.35)';for(let i=0;i<26;i++){const y=H*.78+((i*37)%(H*.2)),x=((i*173+t*900*d)%(W+200*d))-100*d;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+60*d,y);ctx.stroke()}
+const bx=W*(.5+Math.sin(t*.6)*.22),by=H*.84+Math.sin(t*2)*5*d;
+ctx.fillStyle='#3f2a14';ctx.beginPath();ctx.moveTo(bx-70*d,by);ctx.quadraticCurveTo(bx,by+34*d,bx+80*d,by-6*d);ctx.lineTo(bx+58*d,by-16*d);ctx.lineTo(bx-52*d,by-14*d);ctx.fill();
+ctx.strokeStyle='#2b1c0d';ctx.lineWidth=4*d;ctx.beginPath();ctx.moveTo(bx,by-14*d);ctx.lineTo(bx,by-86*d);ctx.stroke();
+ctx.fillStyle='#fff7e0';ctx.beginPath();ctx.moveTo(bx,by-86*d);ctx.quadraticCurveTo(bx+52*d,by-52*d,bx+4*d,by-16*d);ctx.fill();
+ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2*d;
+for(let i=0;i<7;i++){const fx=((i*.17+t*.02)%1.2-.1)*W,fy=H*(.14+(i%3)*.05)+Math.sin(t*3+i)*6*d,w=12*d+Math.sin(t*8+i)*4*d;
+ctx.beginPath();ctx.moveTo(fx-w,fy);ctx.quadraticCurveTo(fx,fy-w*.6,fx,fy);ctx.quadraticCurveTo(fx,fy-w*.6,fx+w,fy);ctx.stroke()}
+parts.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=1;ctx.fillStyle='rgba(255,220,120,.8)';ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.s*d,0,7);ctx.fill()});
+requestAnimationFrame(draw)}draw();
+render();
+</script></body></html>
