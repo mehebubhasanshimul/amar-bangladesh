@@ -65,8 +65,78 @@ footer{text-align:center;padding:44px 18px;border-top:1px solid var(--line);opac
 a.ext{color:var(--gold);font-weight:700}
 .stations{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.stations .st{background:#ffffff12;border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-size:12.5px}
 .stations .dot{color:var(--g);font-weight:900}
-</style></head><body>
-<nav><div class="logo">🇧🇩 আমার <b>বাংলাদেশ</b></div><a href="#map" data-i="map"></a><a href="#districts" data-i="districts"></a><a href="#history" data-i="history"></a><a href="#culture" data-i="culture"></a><a href="#tour" data-i="tour"></a><a href="#numbers" data-i="numbers"></a><a href="#admin" data-i="admin"></a><a href="#education" data-i="education"></a><a href="#health" data-i="health"></a><a href="#transport" data-i="transport"></a><a href="#records" data-i="records"></a><a href="#guide" data-i="guide"></a><div class="sp"></div><button id="bnBtn" class="on">বাংলা</button><button id="enBtn">English</button></nav>
+
+/* ===== v3 Future 2030 ===== */
+body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gradient(600px 400px at 20% 20%,rgba(0,200,83,.22),transparent 60%),radial-gradient(700px 500px at 85% 15%,rgba(244,42,65,.16),transparent 60%),radial-gradient(800px 600px at 50% 90%,rgba(255,207,77,.13),transparent 60%),linear-gradient(160deg,#04120d,#06231a 45%,#03140f);animation:mesh 16s ease-in-out infinite alternate}
+@keyframes mesh{to{transform:translate(3%,2%) scale(1.06) rotate(1deg)}}
+#progress{position:fixed;top:0;left:0;height:4px;z-index:99;background:linear-gradient(90deg,var(--g),var(--gold),var(--r));width:0}
+#intro{position:fixed;inset:0;z-index:200;background:#04120d;display:grid;place-items:center;animation:introOut .5s ease .9s forwards}
+#intro .flag{animation:wave 1s ease-in-out infinite}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+.grad-anim{background:linear-gradient(90deg,#7dffb0,var(--gold),#ff8296,#7dffb0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.emo{display:inline-block;animation:emob 2.2s ease-in-out infinite}
+@keyframes emob{50%{transform:translateY(-7px) rotate(-5deg) scale(1.12)}}
+#cursorGlow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(0,255,150,.13),transparent 65%);transform:translate(-50%,-50%);display:none}
+@media(pointer:fine){#cursorGlow{display:block}}
+.chipbtn{transition:.25s}.chipbtn:hover{transform:translateY(-3px) scale(1.04)}
+.explorer-results{max-height:520px;overflow:auto}
+@media(prefers-reduced-motion:reduce){body:before,.emo,.grad-anim{animation:none}#intro{display:none}}
+</style><style>
+/* Amar Bangladesh v3 map — tilt, glow border, division fills, river flow, pulsing pins, district dots */
+.bd-map-wrap{perspective:1100px;max-width:600px;margin:0 auto}
+.bd-map{display:block;width:100%;height:auto;transform:rotateX(7deg) rotateY(-5deg);transform-style:preserve-3d;transition:transform .6s ease;filter:drop-shadow(0 22px 34px rgba(0,80,50,.35))}
+.bd-map-wrap:hover .bd-map{transform:rotateX(2deg) rotateY(0deg) scale(1.015)}
+.bd-outline-glow{fill:none;stroke:#34d399;stroke-width:7;stroke-linejoin:round;opacity:.45;filter:blur(5px)}
+.bd-outline{fill:rgba(6,78,59,.18);stroke:#10b981;stroke-width:2.6;stroke-linejoin:round}
+.division{fill-opacity:.34;stroke:rgba(255,255,255,.75);stroke-width:1.1;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .25s ease}
+.division:hover{fill-opacity:.62}
+.river{fill:none;stroke:#38bdf8;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 7;opacity:.9;animation:river-flow 1.6s linear infinite}
+.river-brahmaputra,.river-jamuna{stroke-width:4.2}
+@keyframes river-flow{to{stroke-dashoffset:-32}}
+.tourist-pin{cursor:pointer}
+.pin-dot{fill:#fbbf24;stroke:#fff;stroke-width:1.6}
+.pin-pulse{fill:none;stroke:#f59e0b;stroke-width:2;opacity:.85;transform-box:fill-box;transform-origin:center;animation:pin-pulse 1.9s ease-out infinite}
+@keyframes pin-pulse{0%{transform:scale(.45);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.saint-martin{fill:#10b981;stroke:#a7f3d0;stroke-width:1.4}
+.district-dot{fill:#fff;stroke:#065f46;stroke-width:1.3;cursor:pointer;transition:r .18s ease,fill .18s ease}
+.district-dot:hover{fill:#fbbf24;r:6.5}
+.district-label{font:600 11px system-ui,sans-serif;fill:#064e3b;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:3px;pointer-events:none;opacity:0;transition:opacity .18s ease}
+.district-dot:hover + .district-label{opacity:1}
+@media (prefers-reduced-motion:reduce){.bd-map{transform:none;transition:none}.river,.pin-pulse{animation:none}}
+</style><style>
+  .ab-history{--ab-green:#006a4e;--ab-red:#f42a41;--ab-ink:#17211c;--ab-muted:#5b6b62;
+    --ab-card:#ffffff;--ab-line:#dce7df;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ab-ink);max-width:920px;margin:0 auto;padding:8px 4px 24px}
+  .ab-history h2{font-size:1.55rem;margin:28px 0 4px;line-height:1.25}
+  .ab-history h3{font-size:1.15rem;margin:26px 0 10px}
+  .ab-history .ab-sub{color:var(--ab-muted);margin:0 0 16px;font-size:.95rem}
+  .ab-timeline{position:relative;margin:0;padding:0 0 0 22px;list-style:none}
+  .ab-timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(var(--ab-green),var(--ab-red))}
+  .ab-timeline li{position:relative;background:var(--ab-card);border:1px solid var(--ab-line);
+    border-radius:12px;padding:12px 14px;margin:0 0 10px}
+  .ab-timeline li::before{content:"";position:absolute;left:-21px;top:18px;width:10px;height:10px;
+    border-radius:50%;background:var(--ab-red);border:2px solid #fff;box-shadow:0 0 0 2px var(--ab-green)}
+  .ab-date{display:inline-block;font-weight:700;font-size:.82rem;color:#fff;background:var(--ab-green);
+    border-radius:999px;padding:2px 10px;margin-bottom:6px}
+  .ab-bn{margin:0;line-height:1.65;font-size:1rem}
+  .ab-en{margin:5px 0 0;line-height:1.5;font-size:.88rem;color:var(--ab-muted)}
+  .ab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .ab-card{background:var(--ab-card);border:1px solid var(--ab-line);border-radius:12px;padding:12px 14px}
+  .ab-card .ab-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
+    border-radius:50%;background:var(--ab-green);color:#fff;font-weight:700;margin-bottom:6px}
+  .ab-card h4{margin:2px 0 4px;font-size:1rem;line-height:1.4}
+  .ab-tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px;margin-bottom:6px}
+  .ab-tag-cooperation{background:#e2f2ea;color:#00573f}
+  .ab-tag-dispute{background:#fde7ea;color:#9c1224}
+  @media (prefers-color-scheme:dark){
+    .ab-history{--ab-ink:#eef4f0;--ab-muted:#a9bab0;--ab-card:#16201a;--ab-line:#2b3a31}
+    .ab-tag-cooperation{background:#123528;color:#8fe3bd}
+    .ab-tag-dispute{background:#3d1620;color:#ffb3bc}
+  }
+</style></head><body><div id="progress"></div><div id="cursorGlow"></div><div id="intro"><div><div class="flag"></div><p style="text-align:center;margin-top:16px;font-weight:900">আমার বাংলাদেশ • Future 2030</p></div></div>
+<nav><div class="logo">🇧🇩 আমার <b>বাংলাদেশ</b></div><a href="#map" data-i="map"></a><a href="#districts" data-i="districts"></a><a href="#history" data-i="history"></a><a href="#culture" data-i="culture"></a><a href="#tour" data-i="tour"></a><a href="#numbers" data-i="numbers"></a><a href="#admin" data-i="admin"></a><a href="#education" data-i="education"></a><a href="#health" data-i="health"></a><a href="#transport" data-i="transport"></a><a href="#records" data-i="records"></a><a href="#explorer">🧭 থানা-গ্রাম</a><a href="#war">⚔️ মুক্তিযুদ্ধ</a><a href="#india">🤝 ভারত সম্পর্ক</a><a href="#guide" data-i="guide"></a><div class="sp"></div><button id="bnBtn" class="on">বাংলা</button><button id="enBtn">English</button></nav>
 
 <header class="hero"><canvas id="scene"></canvas><div class="in">
 <div class="flag"></div>
@@ -79,22 +149,55 @@ a.ext{color:var(--gold);font-weight:700}
 </div></div></header>
 
 <section id="map" class="reveal"><h2 id="mapH"></h2><p class="lead" id="mapLead"></p>
-<div class="mapwrap"><div class="mapbox"><svg class="map3d" id="bdmap" viewBox="0 0 400 460" width="100%">
-<!-- stylized division regions -->
-<path class="region" data-div="Rangpur" fill="#2e9e5b" d="M70 30 L190 18 L205 95 L150 120 L95 105 L58 70 Z"/>
-<path class="region" data-div="Rajshahi" fill="#57b368" d="M58 70 L95 105 L150 120 L165 185 L120 235 L55 215 L38 140 Z"/>
-<path class="region" data-div="Mymensingh" fill="#7cc47f" d="M205 95 L300 80 L330 140 L270 175 L205 160 L190 120 Z"/>
-<path class="region" data-div="Sylhet" fill="#3aa655" d="M300 80 L368 95 L372 165 L320 200 L270 175 L330 140 Z"/>
-<path class="region" data-div="Dhaka" fill="#1f8a4c" d="M150 120 L205 160 L270 175 L285 250 L225 300 L160 280 L120 235 L165 185 Z"/>
-<path class="region" data-div="Khulna" fill="#4caf7d" d="M55 215 L120 235 L160 280 L150 365 L80 385 L40 300 Z"/>
-<path class="region" data-div="Barishal" fill="#66bb8a" d="M160 280 L225 300 L240 375 L185 405 L150 365 Z"/>
-<path class="region" data-div="Chattogram" fill="#2f9e63" d="M270 175 L320 200 L372 165 L385 260 L340 420 L290 430 L240 375 L225 300 L285 250 Z"/>
-<g font-size="14" fill="#fff" font-weight="700" text-anchor="middle" pointer-events="none">
-<text x="130" y="72">Rangpur</text><text x="105" y="170">Rajshahi</text><text x="258" y="128">Mymensingh</text>
-<text x="330" y="140">Sylhet</text><text x="205" y="222">Dhaka</text><text x="100" y="305">Khulna</text>
-<text x="195" y="345">Barishal</text><text x="315" y="300">Chattogram</text></g>
-<circle class="pin" cx="205" cy="205" r="6"/><circle class="pin" cx="330" cy="390" r="6"/><circle class="pin" cx="95" cy="360" r="6"/><circle class="pin" cx="335" cy="130" r="6"/>
-</svg></div>
+<div class="mapwrap"><div class="mapbox" id="bdmapbox"><div class="bd-map-wrap">
+<svg class="bd-map" viewBox="0 0 600 700" role="img" aria-label="Map of Bangladesh with 8 divisions, major rivers and tourist pins" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="bd-clip"><path d="M79.4 16.7 L101.2 22.2 L121.9 39.8 L147.2 55.2 L179.4 61.8 L200.0 80.5 L225.3 83.8 L250.6 88.2 L262.1 105.8 L252.9 130.0 L255.2 149.8 L265.5 157.5 L282.8 165.2 L311.5 163.0 L346.0 171.8 L374.7 165.2 L414.9 176.2 L449.4 171.8 L478.1 182.8 L498.8 178.4 L521.7 198.2 L537.8 226.8 L533.2 256.5 L521.7 278.5 L487.3 300.5 L475.8 314.8 L452.8 333.5 L464.3 355.5 L483.8 380.8 L503.4 399.5 L521.7 410.5 L529.8 432.5 L552.8 465.5 L564.3 498.5 L552.8 531.5 L541.3 564.5 L533.2 597.5 L527.5 630.5 L524.0 651.4 L512.6 641.5 L495.3 614.0 L487.3 586.5 L480.4 553.5 L472.3 520.5 L466.6 490.8 L437.9 465.5 L403.4 443.5 L368.9 435.8 L363.2 465.5 L346.0 493.0 L323.0 504.0 L300.0 531.5 L271.3 542.5 L242.6 537.0 L208.1 553.5 L167.9 564.5 L142.6 561.2 L144.9 520.5 L139.1 487.5 L133.4 454.5 L116.2 416.0 L98.9 377.5 L81.7 347.8 L64.5 330.2 L78.3 311.5 L70.2 295.0 L53.0 275.2 L43.8 256.5 L50.7 231.2 L70.2 212.5 L93.2 190.5 L87.4 168.5 L78.3 135.5 L73.7 102.5 L66.8 75.0 L70.2 44.2 Z"/></clipPath>
+    <linearGradient id="bd-land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a7f3d0"/><stop offset=".55" stop-color="#6ee7b7"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <!-- Division boundaries (approximate, clipped to the national outline) -->
+  <g clip-path="url(#bd-clip)">
+    <path d="M79.4 16.7 L101.2 22.2 L121.9 39.8 L147.2 55.2 L179.4 61.8 L200.0 80.5 L225.3 83.8 L250.6 88.2 L262.1 105.8 L252.9 130.0 L255.2 149.8 L265.5 157.5 L282.8 165.2 L311.5 163.0 L346.0 171.8 L374.7 165.2 L414.9 176.2 L449.4 171.8 L478.1 182.8 L498.8 178.4 L521.7 198.2 L537.8 226.8 L533.2 256.5 L521.7 278.5 L487.3 300.5 L475.8 314.8 L452.8 333.5 L464.3 355.5 L483.8 380.8 L503.4 399.5 L521.7 410.5 L529.8 432.5 L552.8 465.5 L564.3 498.5 L552.8 531.5 L541.3 564.5 L533.2 597.5 L527.5 630.5 L524.0 651.4 L512.6 641.5 L495.3 614.0 L487.3 586.5 L480.4 553.5 L472.3 520.5 L466.6 490.8 L437.9 465.5 L403.4 443.5 L368.9 435.8 L363.2 465.5 L346.0 493.0 L323.0 504.0 L300.0 531.5 L271.3 542.5 L242.6 537.0 L208.1 553.5 L167.9 564.5 L142.6 561.2 L144.9 520.5 L139.1 487.5 L133.4 454.5 L116.2 416.0 L98.9 377.5 L81.7 347.8 L64.5 330.2 L78.3 311.5 L70.2 295.0 L53.0 275.2 L43.8 256.5 L50.7 231.2 L70.2 212.5 L93.2 190.5 L87.4 168.5 L78.3 135.5 L73.7 102.5 L66.8 75.0 L70.2 44.2 Z" fill="url(#bd-land)"/>
+    <path class="division" data-div="rangpur" fill="#38bdf8" d="M79.4 16.7 L121.9 39.8 L200.0 80.5 L250.6 88.2 L252.9 130.0 L236.8 179.5 L185.1 196.0 L139.1 179.5 L76.0 157.5 L70.2 91.5 L70.2 44.2 Z"><title>rangpur</title></path>
+    <path class="division" data-div="rajshahi" fill="#f59e0b" d="M76.0 157.5 L139.1 179.5 L185.1 196.0 L234.5 201.5 L246.0 267.5 L211.5 322.5 L144.9 330.2 L78.3 311.5 L53.0 275.2 L50.7 231.2 L93.2 190.5 Z"><title>rajshahi</title></path>
+    <path class="division" data-div="khulna" fill="#22c55e" d="M78.3 311.5 L144.9 330.2 L211.5 322.5 L246.0 372.0 L257.5 427.0 L248.3 504.0 L167.9 564.5 L142.6 561.2 L139.1 487.5 L116.2 416.0 L81.7 347.8 Z"><title>khulna</title></path>
+    <path class="division" data-div="barishal" fill="#06b6d4" d="M246.0 407.2 L337.9 407.2 L368.9 435.8 L363.2 465.5 L323.0 504.0 L271.3 542.5 L242.6 537.0 L248.3 504.0 L257.5 427.0 Z"><title>barishal</title></path>
+    <path class="division" data-div="dhaka" fill="#ef4444" d="M227.6 231.2 L360.9 237.8 L383.9 278.5 L360.9 339.0 L349.4 385.2 L337.9 407.2 L246.0 407.2 L246.0 372.0 L211.5 322.5 L246.0 267.5 Z"><title>dhaka</title></path>
+    <path class="division" data-div="mymensingh" fill="#a855f7" d="M255.2 149.8 L311.5 163.0 L346.0 171.8 L374.7 165.2 L383.9 209.2 L360.9 237.8 L227.6 231.2 L234.5 201.5 L236.8 179.5 Z"><title>mymensingh</title></path>
+    <path class="division" data-div="sylhet" fill="#84cc16" d="M374.7 165.2 L414.9 176.2 L498.8 178.4 L521.7 198.2 L537.8 226.8 L521.7 278.5 L487.3 300.5 L437.9 306.0 L383.9 286.2 L383.9 209.2 Z"><title>sylhet</title></path>
+    <path class="division" data-div="chattogram" fill="#f97316" d="M383.9 286.2 L437.9 306.0 L487.3 300.5 L452.8 333.5 L475.8 380.8 L518.3 410.5 L552.8 465.5 L564.3 498.5 L541.3 564.5 L524.0 651.4 L487.3 586.5 L466.6 490.8 L403.4 443.5 L368.9 435.8 L337.9 407.2 L349.4 385.2 L360.9 339.0 L383.9 278.5 Z"><title>chattogram</title></path>
+  </g>
+  <!-- Rivers: Brahmaputra -> Jamuna, Padma, Meghna (animated dashed flow) -->
+  <g clip-path="url(#bd-clip)">
+    <path class="river river-brahmaputra" data-river="brahmaputra" d="M246.0 80.5 L232.2 102.5 L232.2 127.8 L243.7 149.8"><title>brahmaputra</title></path>
+    <path class="river river-jamuna" data-river="jamuna" d="M243.7 149.8 L236.8 176.2 L229.9 201.5 L225.3 234.5 L232.2 262.0 L243.7 295.0 L265.5 314.8 L280.5 325.8"><title>jamuna</title></path>
+    <path class="river river-padma" data-river="padma" d="M58.7 267.5 L98.9 284.0 L139.1 300.5 L173.6 311.5 L213.8 321.4 L248.3 328.0 L280.5 325.8 L305.7 350.0 L328.7 376.4 L342.5 396.2"><title>padma</title></path>
+    <path class="river river-meghna" data-river="meghna" d="M414.9 237.8 L397.7 266.4 L380.4 299.4 L370.1 328.0 L358.6 354.4 L347.1 380.8 L342.5 396.2 L351.7 421.5 L358.6 451.2 L354.0 484.2 L347.1 520.5"><title>meghna</title></path>
+  </g>
+  <!-- Glow border + national outline: Panchagarh/Kurigram north, Sylhet NE, Chattogram hills east,
+       Teknaf south tip, Cox's Bazar + Barishal delta + Khulna/Satkhira coast, Rajshahi/Chapai west -->
+  <path class="bd-outline-glow" d="M79.4 16.7 L101.2 22.2 L121.9 39.8 L147.2 55.2 L179.4 61.8 L200.0 80.5 L225.3 83.8 L250.6 88.2 L262.1 105.8 L252.9 130.0 L255.2 149.8 L265.5 157.5 L282.8 165.2 L311.5 163.0 L346.0 171.8 L374.7 165.2 L414.9 176.2 L449.4 171.8 L478.1 182.8 L498.8 178.4 L521.7 198.2 L537.8 226.8 L533.2 256.5 L521.7 278.5 L487.3 300.5 L475.8 314.8 L452.8 333.5 L464.3 355.5 L483.8 380.8 L503.4 399.5 L521.7 410.5 L529.8 432.5 L552.8 465.5 L564.3 498.5 L552.8 531.5 L541.3 564.5 L533.2 597.5 L527.5 630.5 L524.0 651.4 L512.6 641.5 L495.3 614.0 L487.3 586.5 L480.4 553.5 L472.3 520.5 L466.6 490.8 L437.9 465.5 L403.4 443.5 L368.9 435.8 L363.2 465.5 L346.0 493.0 L323.0 504.0 L300.0 531.5 L271.3 542.5 L242.6 537.0 L208.1 553.5 L167.9 564.5 L142.6 561.2 L144.9 520.5 L139.1 487.5 L133.4 454.5 L116.2 416.0 L98.9 377.5 L81.7 347.8 L64.5 330.2 L78.3 311.5 L70.2 295.0 L53.0 275.2 L43.8 256.5 L50.7 231.2 L70.2 212.5 L93.2 190.5 L87.4 168.5 L78.3 135.5 L73.7 102.5 L66.8 75.0 L70.2 44.2 Z"/>
+  <path class="bd-outline" d="M79.4 16.7 L101.2 22.2 L121.9 39.8 L147.2 55.2 L179.4 61.8 L200.0 80.5 L225.3 83.8 L250.6 88.2 L262.1 105.8 L252.9 130.0 L255.2 149.8 L265.5 157.5 L282.8 165.2 L311.5 163.0 L346.0 171.8 L374.7 165.2 L414.9 176.2 L449.4 171.8 L478.1 182.8 L498.8 178.4 L521.7 198.2 L537.8 226.8 L533.2 256.5 L521.7 278.5 L487.3 300.5 L475.8 314.8 L452.8 333.5 L464.3 355.5 L483.8 380.8 L503.4 399.5 L521.7 410.5 L529.8 432.5 L552.8 465.5 L564.3 498.5 L552.8 531.5 L541.3 564.5 L533.2 597.5 L527.5 630.5 L524.0 651.4 L512.6 641.5 L495.3 614.0 L487.3 586.5 L480.4 553.5 L472.3 520.5 L466.6 490.8 L437.9 465.5 L403.4 443.5 L368.9 435.8 L363.2 465.5 L346.0 493.0 L323.0 504.0 L300.0 531.5 L271.3 542.5 L242.6 537.0 L208.1 553.5 L167.9 564.5 L142.6 561.2 L144.9 520.5 L139.1 487.5 L133.4 454.5 L116.2 416.0 L98.9 377.5 L81.7 347.8 L64.5 330.2 L78.3 311.5 L70.2 295.0 L53.0 275.2 L43.8 256.5 L50.7 231.2 L70.2 212.5 L93.2 190.5 L87.4 168.5 L78.3 135.5 L73.7 102.5 L66.8 75.0 L70.2 44.2 Z"/>
+  <!-- Saint Martin island -->
+  <circle class="saint-martin" cx="526.3" cy="677.8" r="4.5"><title>Saint Martin Island</title></circle>
+  <!-- Pulsing tourist pins -->
+    <g class="tourist-pin" data-name="Dhaka"><circle class="pin-pulse" cx="306.9" cy="326.9" r="6"/><circle class="pin-dot" cx="306.9" cy="326.9" r="3.5"><title>Dhaka</title></circle></g>
+    <g class="tourist-pin" data-name="Cox&#39;s Bazar"><circle class="pin-pulse" cx="490.7" cy="586.5" r="6"/><circle class="pin-dot" cx="490.7" cy="586.5" r="3.5"><title>Cox&#39;s Bazar</title></circle></g>
+    <g class="tourist-pin" data-name="Saint Martin"><circle class="pin-pulse" cx="526.3" cy="677.8" r="6"/><circle class="pin-dot" cx="526.3" cy="677.8" r="3.5"><title>Saint Martin</title></circle></g>
+    <g class="tourist-pin" data-name="Sundarbans"><circle class="pin-pulse" cx="179.4" cy="526.0" r="6"/><circle class="pin-dot" cx="179.4" cy="526.0" r="3.5"><title>Sundarbans</title></circle></g>
+    <g class="tourist-pin" data-name="Jaflong, Sylhet"><circle class="pin-pulse" cx="491.9" cy="178.4" r="6"/><circle class="pin-dot" cx="491.9" cy="178.4" r="3.5"><title>Jaflong, Sylhet</title></circle></g>
+    <g class="tourist-pin" data-name="Sajek Valley"><circle class="pin-pulse" cx="522.9" cy="374.2" r="6"/><circle class="pin-dot" cx="522.9" cy="374.2" r="3.5"><title>Sajek Valley</title></circle></g>
+    <g class="tourist-pin" data-name="Kuakata"><circle class="pin-pulse" cx="273.6" cy="545.8" r="6"/><circle class="pin-dot" cx="273.6" cy="545.8" r="3.5"><title>Kuakata</title></circle></g>
+    <g class="tourist-pin" data-name="Paharpur"><circle class="pin-pulse" cx="142.6" cy="192.7" r="6"/><circle class="pin-dot" cx="142.6" cy="192.7" r="3.5"><title>Paharpur</title></circle></g>
+    <g class="tourist-pin" data-name="Sreemangal"><circle class="pin-pulse" cx="458.6" cy="271.9" r="6"/><circle class="pin-dot" cx="458.6" cy="271.9" r="3.5"><title>Sreemangal</title></circle></g>
+    <g class="tourist-pin" data-name="Nilgiri, Bandarban"><circle class="pin-pulse" cx="526.3" cy="518.3" r="6"/><circle class="pin-dot" cx="526.3" cy="518.3" r="3.5"><title>Nilgiri, Bandarban</title></circle></g>
+  <!-- District dots are rendered by the host page from DISTRICT_COORDS below
+       as <circle class="district-dot" cx="x" cy="y" r="3.5"> + <text class="district-label"> -->
+  <g id="district-dots"></g>
+</svg>
+</div></div>
 <div><div class="card"><h3 id="divName"></h3><p id="divInfo"></p><p style="margin-top:10px;opacity:.7" id="mapNote"></p></div></div>
 </div></section>
 
@@ -119,6 +222,20 @@ a.ext{color:var(--gold);font-weight:700}
 
 <section id="records" class="reveal"><h2 id="recH"></h2><p class="lead" id="recLead"></p><div class="grid" id="recgrid"></div></section>
 
+
+<section id="explorer" class="reveal"><h2>🧭 <span class="grad-anim">থানা • ইউনিয়ন • গ্রাম</span> এক্সপ্লোরার</h2>
+<p class="lead" id="expLead"></p>
+<input type="search" id="expQ" placeholder="থানা / উপজেলা / ইউনিয়ন / গ্রাম / জেলা খুঁজুন…">
+<div class="grid explorer-results" id="expGrid"></div>
+<p class="note">পূর্ণ তালিকার অফিসিয়াল উৎস: <a class="ext" target="_blank" rel="noopener" href="https://bangladesh.gov.bd">bangladesh.gov.bd</a> • <a class="ext" target="_blank" rel="noopener" href="https://lgd.gov.bd">lgd.gov.bd</a> • <a class="ext" target="_blank" rel="noopener" href="https://nilg.gov.bd">nilg.gov.bd</a></p></section>
+
+<section id="war" class="reveal"><h2>⚔️ <span class="grad-anim">মুক্তিযুদ্ধের ইতিহাস</span> ১৯৪৮–১৯৭১</h2>
+<p class="lead">ভাষা আন্দোলন থেকে বিজয় — শহীদদের প্রতি গভীর শ্রদ্ধা। From the Language Movement to Victory.</p>
+<div id="warMount"></div></section>
+
+<section id="india" class="reveal"><h2>🤝 <span class="grad-anim">বাংলাদেশ–ভারত সম্পর্ক</span> ও বিরোধের ইতিহাস</h2>
+<p class="lead">সহযোগিতা ও বিরোধ — দুটোই তথ্যভিত্তিকভাবে। Cooperation and disputes, factually.</p>
+<div id="indiaMount"></div></section>
 <section id="guide" class="reveal"><h2 id="guideH"></h2><p class="lead" id="guideLead"></p>
 <div class="grid" id="ggrid"></div>
 <div class="card" style="margin-top:16px"><h3 id="phraseH"></h3><table id="phrases"></table></div>
@@ -1563,8 +1680,8 @@ $('divName').textContent=(bn?DIVBN[div]:div)+' '+(bn?'বিভাগ':'Division
 $('divInfo').textContent=(bn?`${list.length}টি জেলা: `:`${list.length} districts: `)+list.map(d=>bn?d.bn:d.en).join(', ');
 renderFilters();renderDistricts();if(scroll)$('districts').scrollIntoView({behavior:'smooth'})}
 document.querySelectorAll('.region').forEach(r=>r.onclick=()=>{window._touched=1;selectDiv(r.dataset.div)});
-const mapEl=$('bdmap');mapEl.parentElement.onmousemove=e=>{const r=mapEl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;mapEl.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`};
-mapEl.parentElement.onmouseleave=()=>mapEl.style.transform='';
+const mapEl=document.querySelector('.bd-map');if(mapEl)mapEl.parentElement.onmousemove=e=>{const r=mapEl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;mapEl.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`};
+if(mapEl)mapEl.parentElement.onmouseleave=()=>mapEl.style.transform='';
 function renderTimeline(){$('timeline').innerHTML=C.timeline.map(e=>`<div class="ev reveal vis"><div class="yr">${e.year}</div><h3>${lang=='bn'?e.title_bn:e.title_en}</h3><p style="opacity:.88;line-height:1.65">${lang=='bn'?e.text_bn:e.text_en}</p></div>`).join('')}
 function renderCulture(){$('cgrid').innerHTML=C.culture.map(c=>`<div class="card"><div style="font-size:38px">${c.icon}</div><h3>${lang=='bn'?c.title_bn:c.title_en}</h3><p>${lang=='bn'?c.text_bn:c.text_en}</p></div>`).join('')}
 const GRADS=['linear-gradient(160deg,#0077b6,#00b4d8)','linear-gradient(160deg,#1b4332,#40916c)','linear-gradient(160deg,#2d6a4f,#95d5b2)','linear-gradient(160deg,#5a189a,#9d4edd)','linear-gradient(160deg,#023e8a,#48cae4)','linear-gradient(160deg,#e76f51,#f4a261)','linear-gradient(160deg,#9c6644,#ddb892)','linear-gradient(160deg,#606c38,#dda15e)'];
@@ -1685,4 +1802,418 @@ ctx.beginPath();ctx.moveTo(fx-w,fy);ctx.quadraticCurveTo(fx,fy-w*.6,fx,fy);ctx.q
 parts.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=1;ctx.fillStyle='rgba(255,220,120,.8)';ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.s*d,0,7);ctx.fill()});
 requestAnimationFrame(draw)}draw();
 render();
+</script><script>
+// Coordinate formula (viewBox 0 0 600 700, same mapping used for the outline above):
+//   x = 30 + (lon - 88.0) / (92.7 - 88.0) * 540      // lon 88.0-92.7 -> x 30-570
+//   y = 20 + (26.6 - lat) / (26.6 - 20.6) * 660      // lat 20.6-26.6 -> y 680-20 (inverted)
+// Each district uses its HQ town's approx. lat/lon, converted with that formula.
+// 64 districts: Dhaka 13, Chattogram 11, Khulna 10, Rajshahi 8, Barishal 6, Sylhet 4, Rangpur 8, Mymensingh 4.
+const DISTRICT_COORDS = [
+  {en:'Dhaka',bn:'ঢাকা',x:306.9,y:326.9},
+  {en:'Faridpur',bn:'ফরিদপুর',x:241.4,y:348.9},
+  {en:'Gazipur',bn:'গাজীপুর',x:308.0,y:307.1},
+  {en:'Gopalganj',bn:'গোপালগঞ্জ',x:240.3,y:414.9},
+  {en:'Kishoreganj',bn:'কিশোরগঞ্জ',x:349.4,y:258.7},
+  {en:'Madaripur',bn:'মাদারীপুর',x:281.6,y:398.4},
+  {en:'Manikganj',bn:'মানিকগঞ্জ',x:259.8,y:321.4},
+  {en:'Munshiganj',bn:'মুন্সীগঞ্জ',x:320.7,y:356.6},
+  {en:'Narayanganj',bn:'নারায়ণগঞ্জ',x:317.2,y:347.8},
+  {en:'Narsingdi',bn:'নরসিংদী',x:342.5,y:314.8},
+  {en:'Rajbari',bn:'রাজবাড়ী',x:218.4,y:332.4},
+  {en:'Shariatpur',bn:'শরীয়তপুর',x:309.2,y:391.8},
+  {en:'Tangail',bn:'টাঙ্গাইল',x:250.6,y:278.5},
+  {en:'Bandarban',bn:'বান্দরবান',x:514.9,y:504.0},
+  {en:'Brahmanbaria',bn:'ব্রাহ্মণবাড়িয়া',x:387.3,y:310.4},
+  {en:'Chandpur',bn:'চাঁদপুর',x:336.8,y:390.7},
+  {en:'Chattogram',bn:'চট্টগ্রাম',x:464.3,y:486.4},
+  {en:'Cumilla',bn:'কুমিল্লা',x:395.4,y:365.4},
+  {en:'Cox\'s Bazar',bn:'কক্সবাজার',x:490.7,y:586.5},
+  {en:'Feni',bn:'ফেনী',x:420.6,y:413.8},
+  {en:'Khagrachhari',bn:'খাগড়াছড়ি',x:487.3,y:402.8},
+  {en:'Lakshmipur',bn:'লক্ষ্মীপুর',x:355.1,y:422.6},
+  {en:'Noakhali',bn:'নোয়াখালী',x:386.2,y:430.3},
+  {en:'Rangamati',bn:'রাঙ্গামাটি',x:512.6,y:454.5},
+  {en:'Bagerhat',bn:'বাগেরহাট',x:235.7,y:453.4},
+  {en:'Chuadanga',bn:'চুয়াডাঙ্গা',x:126.5,y:345.6},
+  {en:'Jashore',bn:'যশোর',x:169.0,y:397.3},
+  {en:'Jhenaidah',bn:'ঝিনাইদহ',x:164.4,y:356.6},
+  {en:'Khulna',bn:'খুলনা',x:206.9,y:432.5},
+  {en:'Kushtia',bn:'কুষ্টিয়া',x:158.7,y:315.9},
+  {en:'Magura',bn:'মাগুরা',x:193.1,y:362.1},
+  {en:'Meherpur',bn:'মেহেরপুর',x:102.4,y:332.4},
+  {en:'Narail',bn:'নড়াইল',x:203.5,y:397.3},
+  {en:'Satkhira',bn:'সাতক্ষীরা',x:152.9,y:446.8},
+  {en:'Bogura',bn:'বগুড়া',x:187.4,y:212.5},
+  {en:'Chapainawabganj',bn:'চাঁপাইনবাবগঞ্জ',x:62.2,y:240.0},
+  {en:'Joypurhat',bn:'জয়পুরহাট',x:147.2,y:185.0},
+  {en:'Naogaon',bn:'নওগাঁ',x:136.9,y:219.1},
+  {en:'Natore',bn:'নাটোর',x:143.7,y:259.8},
+  {en:'Pabna',bn:'পাবনা',x:172.5,y:304.9},
+  {en:'Rajshahi',bn:'রাজশাহী',x:98.9,y:265.3},
+  {en:'Sirajganj',bn:'সিরাজগঞ্জ',x:226.5,y:256.5},
+  {en:'Barguna',bn:'বরগুনা',x:273.6,y:509.5},
+  {en:'Barishal',bn:'বরিশাল',x:302.3,y:449.0},
+  {en:'Bhola',bn:'ভোলা',x:334.5,y:450.1},
+  {en:'Jhalokati',bn:'ঝালকাঠি',x:282.8,y:455.6},
+  {en:'Patuakhali',bn:'পটুয়াখালী',x:297.7,y:486.4},
+  {en:'Pirojpur',bn:'পিরোজপুর',x:256.3,y:462.2},
+  {en:'Habiganj',bn:'হবিগঞ্জ',x:422.9,y:265.3},
+  {en:'Moulvibazar',bn:'মৌলভীবাজার',x:464.3,y:253.2},
+  {en:'Sunamganj',bn:'সুনামগঞ্জ',x:420.6,y:188.3},
+  {en:'Sylhet',bn:'সিলেট',x:474.6,y:207.0},
+  {en:'Dinajpur',bn:'দিনাজপুর',x:103.5,y:126.7},
+  {en:'Gaibandha',bn:'গাইবান্ধা',x:206.9,y:159.7},
+  {en:'Kurigram',bn:'কুড়িগ্রাম',x:218.4,y:106.9},
+  {en:'Lalmonirhat',bn:'লালমনিরহাট',x:196.6,y:94.8},
+  {en:'Nilphamari',bn:'নীলফামারী',x:128.8,y:93.7},
+  {en:'Panchagarh',bn:'পঞ্চগড়',x:93.2,y:48.6},
+  {en:'Rangpur',bn:'রংপুর',x:172.5,y:114.6},
+  {en:'Thakurgaon',bn:'ঠাকুরগাঁও',x:84.0,y:82.7},
+  {en:'Jamalpur',bn:'জামালপুর',x:252.9,y:204.8},
+  {en:'Mymensingh',bn:'ময়মনসিংহ',x:306.9,y:223.5},
+  {en:'Netrokona',bn:'নেত্রকোণা',x:343.7,y:209.2},
+  {en:'Sherpur',bn:'শেরপুর',x:262.1,y:193.8}
+];
+
+// Amar Bangladesh v3 — Upazila / Thana data
+// Total upazila/thana names: 492 across 64 districts (of 64).
+// Notable unions/villages: 47 entries.
+// Keyed by district English name; values are Bengali upazila/thana names.
+// Accuracy over completeness: only names confidently known to belong to that district are listed.
+
+const UPAZILAS = {
+  'Dhaka': ['সাভার', 'ধামরাই', 'কেরানীগঞ্জ', 'নবাবগঞ্জ', 'দোহার'],
+  'Faridpur': ['ফরিদপুর সদর', 'আলফাডাঙ্গা', 'ভাঙ্গা', 'বোয়ালমারী', 'চরভদ্রাসন', 'মধুখালী', 'নগরকান্দা', 'সদরপুর', 'সালথা'],
+  'Gazipur': ['গাজীপুর সদর', 'কালিয়াকৈর', 'কালীগঞ্জ', 'কাপাসিয়া', 'শ্রীপুর'],
+  'Gopalganj': ['গোপালগঞ্জ সদর', 'কাশিয়ানী', 'কোটালীপাড়া', 'মুকসুদপুর', 'টুঙ্গিপাড়া'],
+  'Kishoreganj': ['কিশোরগঞ্জ সদর', 'অষ্টগ্রাম', 'বাজিতপুর', 'ভৈরব', 'হোসেনপুর', 'ইটনা', 'করিমগঞ্জ', 'কটিয়াদী', 'কুলিয়ারচর', 'মিঠামইন', 'নিকলী', 'পাকুন্দিয়া', 'তাড়াইল'],
+  'Madaripur': ['মাদারীপুর সদর', 'কালকিনি', 'রাজৈর', 'শিবচর'],
+  'Manikganj': ['মানিকগঞ্জ সদর', 'দৌলতপুর', 'ঘিওর', 'হরিরামপুর', 'সাটুরিয়া', 'শিবালয়', 'সিংগাইর'],
+  'Munshiganj': ['মুন্সীগঞ্জ সদর', 'গজারিয়া', 'লৌহজং', 'সিরাজদিখান', 'শ্রীনগর', 'টঙ্গীবাড়ী'],
+  'Narayanganj': ['নারায়ণগঞ্জ সদর', 'আড়াইহাজার', 'বন্দর', 'রূপগঞ্জ', 'সোনারগাঁ'],
+  'Narsingdi': ['নরসিংদী সদর', 'বেলাবো', 'মনোহরদী', 'পলাশ', 'রায়পুরা', 'শিবপুর'],
+  'Rajbari': ['রাজবাড়ী সদর', 'বালিয়াকান্দি', 'গোয়ালন্দ', 'কালুখালী', 'পাংশা'],
+  'Shariatpur': ['শরীয়তপুর সদর', 'ভেদরগঞ্জ', 'ডামুড্যা', 'গোসাইরহাট', 'নড়িয়া', 'জাজিরা'],
+  'Tangail': ['টাঙ্গাইল সদর', 'বাসাইল', 'ভূঞাপুর', 'দেলদুয়ার', 'ঘাটাইল', 'গোপালপুর', 'কালিহাতী', 'মধুপুর', 'মির্জাপুর', 'নাগরপুর', 'সখিপুর', 'ধনবাড়ী'],
+  'Bandarban': ['বান্দরবান সদর', 'আলীকদম', 'লামা', 'নাইক্ষ্যংছড়ি', 'রোয়াংছড়ি', 'রুমা', 'থানচি'],
+  'Brahmanbaria': ['ব্রাহ্মণবাড়িয়া সদর', 'আখাউড়া', 'আশুগঞ্জ', 'বাঞ্ছারামপুর', 'বিজয়নগর', 'কসবা', 'নবীনগর', 'নাসিরনগর', 'সরাইল'],
+  'Chandpur': ['চাঁদপুর সদর', 'ফরিদগঞ্জ', 'হাইমচর', 'হাজীগঞ্জ', 'কচুয়া', 'মতলব উত্তর', 'মতলব দক্ষিণ', 'শাহরাস্তি'],
+  'Chattogram': ['আনোয়ারা', 'বাঁশখালী', 'বোয়ালখালী', 'চন্দনাইশ', 'ফটিকছড়ি', 'হাটহাজারী', 'লোহাগাড়া', 'মীরসরাই', 'পটিয়া', 'রাঙ্গুনিয়া', 'রাউজান', 'সন্দ্বীপ', 'সাতকানিয়া', 'সীতাকুণ্ড', 'কর্ণফুলী'],
+  'Cumilla': ['কুমিল্লা সদর', 'বরুড়া', 'ব্রাহ্মণপাড়া', 'বুড়িচং', 'চান্দিনা', 'চৌদ্দগ্রাম', 'দাউদকান্দি', 'দেবিদ্বার', 'হোমনা', 'লাকসাম', 'মনোহরগঞ্জ', 'মেঘনা', 'মুরাদনগর', 'নাঙ্গলকোট', 'সদর দক্ষিণ', 'তিতাস', 'লালমাই'],
+  'Cox\'s Bazar': ['কক্সবাজার সদর', 'চকরিয়া', 'কুতুবদিয়া', 'মহেশখালী', 'পেকুয়া', 'রামু', 'টেকনাফ', 'উখিয়া'],
+  'Feni': ['ফেনী সদর', 'ছাগলনাইয়া', 'দাগনভূঞা', 'ফুলগাজী', 'পরশুরাম', 'সোনাগাজী'],
+  'Khagrachhari': ['খাগড়াছড়ি সদর', 'দীঘিনালা', 'গুইমারা', 'লক্ষ্মীছড়ি', 'মহালছড়ি', 'মানিকছড়ি', 'মাটিরাঙ্গা', 'পানছড়ি', 'রামগড়'],
+  'Lakshmipur': ['লক্ষ্মীপুর সদর', 'কমলনগর', 'রায়পুর', 'রামগঞ্জ', 'রামগতি'],
+  'Noakhali': ['নোয়াখালী সদর', 'বেগমগঞ্জ', 'চাটখিল', 'কোম্পানীগঞ্জ', 'হাতিয়া', 'কবিরহাট', 'সেনবাগ', 'সোনাইমুড়ী', 'সুবর্ণচর'],
+  'Rangamati': ['রাঙ্গামাটি সদর', 'বাঘাইছড়ি', 'বরকল', 'বেলাইছড়ি', 'জুরাছড়ি', 'কাপ্তাই', 'কাউখালী', 'লংগদু', 'নানিয়ারচর', 'রাজস্থলী'],
+  'Bogura': ['বগুড়া সদর', 'আদমদীঘি', 'ধুনট', 'ধুপচাঁচিয়া', 'গাবতলী', 'কাহালু', 'নন্দীগ্রাম', 'সারিয়াকান্দি', 'শেরপুর', 'শিবগঞ্জ', 'সোনাতলা', 'শাজাহানপুর'],
+  'Joypurhat': ['জয়পুরহাট সদর', 'আক্কেলপুর', 'কালাই', 'ক্ষেতলাল', 'পাঁচবিবি'],
+  'Naogaon': ['নওগাঁ সদর', 'আত্রাই', 'বদলগাছী', 'ধামইরহাট', 'মহাদেবপুর', 'মান্দা', 'নিয়ামতপুর', 'পত্নীতলা', 'পোরশা', 'রাণীনগর', 'সাপাহার'],
+  'Natore': ['নাটোর সদর', 'বাগাতিপাড়া', 'বড়াইগ্রাম', 'গুরুদাসপুর', 'লালপুর', 'নলডাঙ্গা', 'সিংড়া'],
+  'Chapai Nawabganj': ['চাঁপাইনবাবগঞ্জ সদর', 'ভোলাহাট', 'গোমস্তাপুর', 'নাচোল', 'শিবগঞ্জ'],
+  'Pabna': ['পাবনা সদর', 'আটঘরিয়া', 'বেড়া', 'ভাঙ্গুড়া', 'চাটমোহর', 'ফরিদপুর', 'ঈশ্বরদী', 'সাঁথিয়া', 'সুজানগর'],
+  'Rajshahi': ['পবা', 'বাঘা', 'চারঘাট', 'দুর্গাপুর', 'গোদাগাড়ী', 'মোহনপুর', 'পুঠিয়া', 'তানোর', 'বাগমারা'],
+  'Sirajganj': ['সিরাজগঞ্জ সদর', 'বেলকুচি', 'চৌহালী', 'কামারখন্দ', 'কাজিপুর', 'রায়গঞ্জ', 'শাহজাদপুর', 'তাড়াশ', 'উল্লাপাড়া'],
+  'Bagerhat': ['বাগেরহাট সদর', 'চিতলমারী', 'ফকিরহাট', 'কচুয়া', 'মোল্লাহাট', 'মোংলা', 'মোড়েলগঞ্জ', 'রামপাল', 'শরণখোলা'],
+  'Chuadanga': ['চুয়াডাঙ্গা সদর', 'আলমডাঙ্গা', 'দামুড়হুদা', 'জীবননগর'],
+  'Jashore': ['যশোর সদর', 'অভয়নগর', 'বাঘারপাড়া', 'চৌগাছা', 'ঝিকরগাছা', 'কেশবপুর', 'মণিরামপুর', 'শার্শা'],
+  'Jhenaidah': ['ঝিনাইদহ সদর', 'হরিণাকুণ্ডু', 'কালীগঞ্জ', 'কোটচাঁদপুর', 'মহেশপুর', 'শৈলকুপা'],
+  'Khulna': ['ডুমুরিয়া', 'বটিয়াঘাটা', 'দাকোপ', 'দিঘলিয়া', 'কয়রা', 'পাইকগাছা', 'ফুলতলা', 'রূপসা', 'তেরখাদা'],
+  'Kushtia': ['কুষ্টিয়া সদর', 'ভেড়ামারা', 'দৌলতপুর', 'খোকসা', 'কুমারখালী', 'মিরপুর'],
+  'Magura': ['মাগুরা সদর', 'মহম্মদপুর', 'শালিখা', 'শ্রীপুর'],
+  'Meherpur': ['মেহেরপুর সদর', 'গাংনী', 'মুজিবনগর'],
+  'Narail': ['নড়াইল সদর', 'কালিয়া', 'লোহাগড়া'],
+  'Satkhira': ['সাতক্ষীরা সদর', 'আশাশুনি', 'দেবহাটা', 'কলারোয়া', 'কালীগঞ্জ', 'শ্যামনগর', 'তালা'],
+  'Barguna': ['বরগুনা সদর', 'আমতলী', 'বামনা', 'বেতাগী', 'পাথরঘাটা', 'তালতলী'],
+  'Barishal': ['বরিশাল সদর', 'আগৈলঝাড়া', 'বাবুগঞ্জ', 'বাকেরগঞ্জ', 'বানারীপাড়া', 'গৌরনদী', 'হিজলা', 'মেহেন্দীগঞ্জ', 'মুলাদী', 'উজিরপুর'],
+  'Bhola': ['ভোলা সদর', 'বোরহানউদ্দিন', 'চরফ্যাশন', 'দৌলতখান', 'লালমোহন', 'মনপুরা', 'তজুমদ্দিন'],
+  'Jhalokati': ['ঝালকাঠি সদর', 'কাঁঠালিয়া', 'নলছিটি', 'রাজাপুর'],
+  'Patuakhali': ['পটুয়াখালী সদর', 'বাউফল', 'দশমিনা', 'দুমকি', 'গলাচিপা', 'কলাপাড়া', 'মির্জাগঞ্জ', 'রাঙ্গাবালী'],
+  'Pirojpur': ['পিরোজপুর সদর', 'ভাণ্ডারিয়া', 'কাউখালী', 'মঠবাড়িয়া', 'নাজিরপুর', 'নেছারাবাদ', 'ইন্দুরকানী'],
+  'Habiganj': ['হবিগঞ্জ সদর', 'আজমিরীগঞ্জ', 'বাহুবল', 'বানিয়াচং', 'চুনারুঘাট', 'লাখাই', 'মাধবপুর', 'নবীগঞ্জ', 'শায়েস্তাগঞ্জ'],
+  'Moulvibazar': ['মৌলভীবাজার সদর', 'বড়লেখা', 'জুড়ী', 'কমলগঞ্জ', 'কুলাউড়া', 'রাজনগর', 'শ্রীমঙ্গল'],
+  'Sunamganj': ['সুনামগঞ্জ সদর', 'বিশ্বম্ভরপুর', 'ছাতক', 'দক্ষিণ সুনামগঞ্জ', 'দিরাই', 'ধর্মপাশা', 'দোয়ারাবাজার', 'জগন্নাথপুর', 'জামালগঞ্জ', 'শাল্লা', 'তাহিরপুর'],
+  'Sylhet': ['সিলেট সদর', 'বালাগঞ্জ', 'বিয়ানীবাজার', 'বিশ্বনাথ', 'কোম্পানীগঞ্জ', 'দক্ষিণ সুরমা', 'ফেঞ্চুগঞ্জ', 'গোলাপগঞ্জ', 'গোয়াইনঘাট', 'জৈন্তাপুর', 'কানাইঘাট', 'ওসমানীনগর', 'জকিগঞ্জ'],
+  'Dinajpur': ['দিনাজপুর সদর', 'বিরামপুর', 'বিরগঞ্জ', 'বিরল', 'বোচাগঞ্জ', 'চিরিরবন্দর', 'ফুলবাড়ী', 'ঘোড়াঘাট', 'হাকিমপুর', 'কাহারোল', 'খানসামা', 'নবাবগঞ্জ', 'পার্বতীপুর'],
+  'Gaibandha': ['গাইবান্ধা সদর', 'ফুলছড়ি', 'গোবিন্দগঞ্জ', 'পলাশবাড়ী', 'সাদুল্লাপুর', 'সাঘাটা', 'সুন্দরগঞ্জ'],
+  'Kurigram': ['কুড়িগ্রাম সদর', 'ভূরুঙ্গামারী', 'চর রাজিবপুর', 'চিলমারী', 'ফুলবাড়ী', 'নাগেশ্বরী', 'রাজারহাট', 'রৌমারী', 'উলিপুর'],
+  'Lalmonirhat': ['লালমনিরহাট সদর', 'আদিতমারী', 'হাতীবান্ধা', 'কালীগঞ্জ', 'পাটগ্রাম'],
+  'Nilphamari': ['নীলফামারী সদর', 'ডিমলা', 'ডোমার', 'জলঢাকা', 'কিশোরগঞ্জ', 'সৈয়দপুর'],
+  'Panchagarh': ['পঞ্চগড় সদর', 'আটোয়ারী', 'বোদা', 'দেবীগঞ্জ', 'তেঁতুলিয়া'],
+  'Rangpur': ['রংপুর সদর', 'বদরগঞ্জ', 'গঙ্গাচড়া', 'কাউনিয়া', 'মিঠাপুকুর', 'পীরগাছা', 'পীরগঞ্জ', 'তারাগঞ্জ'],
+  'Thakurgaon': ['ঠাকুরগাঁও সদর', 'বালিয়াডাঙ্গী', 'হরিপুর', 'পীরগঞ্জ', 'রাণীশংকৈল'],
+  'Jamalpur': ['জামালপুর সদর', 'বকশীগঞ্জ', 'দেওয়ানগঞ্জ', 'ইসলামপুর', 'মাদারগঞ্জ', 'মেলান্দহ', 'সরিষাবাড়ী'],
+  'Mymensingh': ['ময়মনসিংহ সদর', 'ভালুকা', 'ধোবাউড়া', 'ফুলবাড়িয়া', 'গফরগাঁও', 'গৌরীপুর', 'হালুয়াঘাট', 'ঈশ্বরগঞ্জ', 'মুক্তাগাছা', 'নান্দাইল', 'ফুলপুর', 'তারাকান্দা', 'ত্রিশাল'],
+  'Netrokona': ['নেত্রকোণা সদর', 'আটপাড়া', 'বারহাট্টা', 'দুর্গাপুর', 'কলমাকান্দা', 'কেন্দুয়া', 'খালিয়াজুরী', 'মদন', 'মোহনগঞ্জ', 'পূর্বধলা'],
+  'Sherpur': ['শেরপুর সদর', 'ঝিনাইগাতী', 'নকলা', 'নালিতাবাড়ী', 'শ্রীবরদী'],
+};
+
+const NOTABLE_UNIONS_VILLAGES = [
+  { name: 'পানাম', type: 'village', district: 'Narayanganj', note: 'সোনারগাঁয়ের ঐতিহাসিক পানাম নগরী, প্রাচীন বাংলার রাজধানী এলাকা' },
+  { name: 'বারদী', type: 'village', district: 'Narayanganj', note: 'সোনারগাঁয়ে লোকনাথ ব্রহ্মচারীর আশ্রমের জন্য বিখ্যাত' },
+  { name: 'গিমাডাঙ্গা', type: 'village', district: 'Gopalganj', note: 'টুঙ্গিপাড়ায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের জন্মস্থান' },
+  { name: 'বালিয়াটি', type: 'village', district: 'Manikganj', note: 'সাটুরিয়ায় বালিয়াটি প্রাসাদ (জমিদার বাড়ি)' },
+  { name: 'মহেরা', type: 'village', district: 'Tangail', note: 'মির্জাপুরে মহেরা জমিদার বাড়ি' },
+  { name: 'পাহাড়পুর', type: 'village', district: 'Naogaon', note: 'বদলগাছীতে সোমপুর মহাবিহার, বিশ্ব ঐতিহ্য' },
+  { name: 'পতিসর', type: 'village', district: 'Naogaon', note: 'আত্রাইয়ে রবীন্দ্রনাথের কাচারিবাড়ি' },
+  { name: 'কুসুম্বা', type: 'village', district: 'Naogaon', note: 'মান্দায় ঐতিহাসিক কুসুম্বা মসজিদ' },
+  { name: 'মহাস্থান', type: 'village', district: 'Bogura', note: 'শিবগঞ্জে মহাস্থানগড়, প্রাচীন পুণ্ড্রনগর' },
+  { name: 'দিঘাপতিয়া', type: 'village', district: 'Natore', note: 'উত্তরা গণভবন (দিঘাপতিয়া রাজবাড়ি)' },
+  { name: 'শিলাইদহ', type: 'village', district: 'Kushtia', note: 'কুমারখালীতে রবীন্দ্রনাথের কুঠিবাড়ি' },
+  { name: 'ছেঁউড়িয়া', type: 'village', district: 'Kushtia', note: 'লালন শাহের মাজার ও আখড়া' },
+  { name: 'সাগরদাঁড়ি', type: 'village', district: 'Jashore', note: 'কেশবপুরে মাইকেল মধুসূদন দত্তের জন্মস্থান' },
+  { name: 'দক্ষিণডিহি', type: 'village', district: 'Khulna', note: 'ফুলতলায় রবীন্দ্রনাথের শ্বশুরবাড়ি এলাকা' },
+  { name: 'বৈদ্যনাথতলা', type: 'village', district: 'Meherpur', note: 'মুজিবনগর, ১৯৭১ সালের অস্থায়ী সরকারের শপথস্থল' },
+  { name: 'দর্শনা', type: 'village', district: 'Chuadanga', note: 'দামুড়হুদায় সীমান্ত ও চিনিকলের জন্য পরিচিত' },
+  { name: 'বারোবাজার', type: 'village', district: 'Jhenaidah', note: 'কালীগঞ্জে প্রাচীন মসজিদ নগরী' },
+  { name: 'মুন্সীগঞ্জ', type: 'village', district: 'Satkhira', note: 'শ্যামনগরে সুন্দরবনে প্রবেশের অন্যতম ঘাট' },
+  { name: 'মাধবপাশা', type: 'village', district: 'Barishal', note: 'বাবুগঞ্জে দুর্গাসাগর দিঘি' },
+  { name: 'চর কুকরি-মুকরি', type: 'village', district: 'Bhola', note: 'চরফ্যাশনের দ্বীপ ও বন্যপ্রাণী অভয়ারণ্য' },
+  { name: 'লতাচাপলী', type: 'union', district: 'Patuakhali', note: 'কলাপাড়ায় কুয়াকাটা সমুদ্র সৈকত এলাকা' },
+  { name: 'কাঁঠালবাড়ী', type: 'village', district: 'Madaripur', note: 'শিবচরে পদ্মা পাড়ের ফেরিঘাট এলাকা' },
+  { name: 'গোয়ালন্দ ঘাট', type: 'village', district: 'Rajbari', note: 'পদ্মা-যমুনা সঙ্গমের ঐতিহাসিক ঘাট' },
+  { name: 'সেন্টমার্টিন', type: 'union', district: 'Cox\'s Bazar', note: 'টেকনাফের প্রবাল দ্বীপ, বাংলাদেশের সর্বদক্ষিণের ইউনিয়ন' },
+  { name: 'ইনানী', type: 'village', district: 'Cox\'s Bazar', note: 'উখিয়ায় প্রবাল পাথরের সমুদ্র সৈকত' },
+  { name: 'হিমছড়ি', type: 'village', district: 'Cox\'s Bazar', note: 'ঝরনা ও সমুদ্র সৈকতের জন্য বিখ্যাত' },
+  { name: 'নিঝুম দ্বীপ', type: 'village', district: 'Noakhali', note: 'হাতিয়ার দ্বীপ, হরিণের অভয়ারণ্য' },
+  { name: 'ময়নামতি', type: 'village', district: 'Cumilla', note: 'প্রাচীন বৌদ্ধ বিহার ও প্রত্নস্থল' },
+  { name: 'সাজেক', type: 'union', district: 'Rangamati', note: 'বাঘাইছড়িতে সাজেক ভ্যালি, মেঘের রাজ্য' },
+  { name: 'বগা লেক', type: 'village', district: 'Bandarban', note: 'রুমায় পাহাড়ি হ্রদ' },
+  { name: 'আলুটিলা', type: 'village', district: 'Khagrachhari', note: 'আলুটিলা গুহা ও পাহাড়' },
+  { name: 'জাফলং', type: 'village', district: 'Sylhet', note: 'গোয়াইনঘাটে পিয়াইন নদী ও পাথর কোয়ারি এলাকা' },
+  { name: 'বিছনাকান্দি', type: 'village', district: 'Sylhet', note: 'গোয়াইনঘাটে পাহাড়-নদীর সঙ্গম' },
+  { name: 'রাতারগুল', type: 'village', district: 'Sylhet', note: 'গোয়াইনঘাটে মিঠাপানির জলাবন' },
+  { name: 'ভোলাগঞ্জ', type: 'village', district: 'Sylhet', note: 'কোম্পানীগঞ্জে সাদা পাথর এলাকা' },
+  { name: 'লালাখাল', type: 'village', district: 'Sylhet', note: 'জৈন্তাপুরে সারি নদীর নীল পানি' },
+  { name: 'মাধবকুণ্ড', type: 'village', district: 'Moulvibazar', note: 'বড়লেখায় মাধবকুণ্ড জলপ্রপাত' },
+  { name: 'লাউয়াছড়া', type: 'village', district: 'Moulvibazar', note: 'কমলগঞ্জে লাউয়াছড়া জাতীয় উদ্যান' },
+  { name: 'সাতছড়ি', type: 'village', district: 'Habiganj', note: 'চুনারুঘাটে সাতছড়ি জাতীয় উদ্যান' },
+  { name: 'বানিয়াচং', type: 'village', district: 'Habiganj', note: 'বিশ্বের অন্যতম বড় গ্রাম হিসেবে পরিচিত' },
+  { name: 'বিরিশিরি', type: 'village', district: 'Netrokona', note: 'দুর্গাপুরে সোমেশ্বরী নদী ও চীনামাটির পাহাড়' },
+  { name: 'গজনী', type: 'village', district: 'Sherpur', note: 'ঝিনাইগাতীতে গজনী অবকাশ কেন্দ্র' },
+  { name: 'কান্তনগর', type: 'village', district: 'Dinajpur', note: 'কাহারোলে কান্তজিউ মন্দির' },
+  { name: 'রামসাগর', type: 'village', district: 'Dinajpur', note: 'দিনাজপুর সদরে ঐতিহাসিক রামসাগর দিঘি' },
+  { name: 'বাংলাবান্ধা', type: 'village', district: 'Panchagarh', note: 'তেঁতুলিয়ায় স্থলবন্দর ও সর্বউত্তরের এলাকা' },
+  { name: 'দহগ্রাম', type: 'union', district: 'Lalmonirhat', note: 'পাটগ্রামে তিনবিঘা করিডোর এলাকা' },
+  { name: 'পুঠিয়া', type: 'village', district: 'Rajshahi', note: 'পুঠিয়া রাজবাড়ি ও মন্দিরসমূহ' },
+];
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = { UPAZILAS, NOTABLE_UNIONS_VILLAGES }; }
+
+
+"use strict";
+
+/* ============================================================
+   1) LIBERATION WAR — deep timeline (1948–1974)
+   date: display date · bn: Bengali (primary) · en: short summary
+   ============================================================ */
+const WAR = [
+  {date:'১৯৪৭', bn:'দেশভাগ: ব্রিটিশ ভারত ভেঙে ভারত ও পাকিস্তান সৃষ্টি হয়। বাংলা ভাষাভাষী পূর্ব বাংলা পাকিস্তানের পূর্ব অংশ (পূর্ব পাকিস্তান) হয়, যদিও জনসংখ্যার সংখ্যাগরিষ্ঠ অংশ ছিল এখানেই।', en:'Partition: East Bengal becomes the eastern wing of Pakistan, despite holding the majority of its population.'},
+  {date:'১৯৪৮', bn:'ভাষা আন্দোলনের সূচনা: পাকিস্তানের গভর্নর জেনারেল মোহাম্মদ আলী জিন্নাহ ঢাকায় ঘোষণা করেন উর্দুই হবে একমাত্র রাষ্ট্রভাষা। ছাত্র-জনতা প্রতিবাদে ফেটে পড়ে; বাংলাকে রাষ্ট্রভাষা করার দাবি জোরালো হয়।', en:'Language movement begins after Jinnah declares Urdu the sole state language in Dhaka; Bengalis demand Bengali as a state language too.'},
+  {date:'২১ ফেব্রুয়ারি ১৯৫২', bn:'ভাষা শহীদ দিবস: ১৪৪ ধারা ভেঙে মিছিলে পুলিশের গুলিতে শহীদ হন সালাম, বরকত, রফিক, জব্বারসহ অনেকে। আন্দোলনের চাপে ১৯৫৬ সালে বাংলা অন্যতম রাষ্ট্রভাষার স্বীকৃতি পায়। দিনটি পরে ইউনেস্কোর আন্তর্জাতিক মাতৃভাষা দিবস হয়।', en:'Police fire on student protesters in Dhaka, killing Salam, Barkat, Rafiq, Jabbar and others; Bengali later wins state-language status, and the day becomes UNESCO International Mother Language Day.'},
+  {date:'১৯৫৪', bn:'যুক্তফ্রন্টের বিজয়: পূর্ব বাংলার প্রাদেশিক নির্বাচনে আওয়ামী লীগসহ যুক্তফ্রন্ট বিপুল ভোটে জয়ী হয়, কিন্তু কেন্দ্রীয় সরকার শেরেবাংলা এ কে ফজলুল হকের মন্ত্রিসভা অল্প দিনেই বরখাস্ত করে। গণতান্ত্রিক রায় উপেক্ষার এই ঘটনা বাঙালির ক্ষোভ বাড়ায়।', en:'The United Front wins the East Bengal provincial election by a landslide, but the central government soon dismisses the ministry, deepening Bengali grievance.'},
+  {date:'১৯৫৮', bn:'সামরিক শাসন: জেনারেল আইয়ুব খান ক্ষমতা দখল করে সামরিক শাসন জারি করেন। রাজনৈতিক দল নিষিদ্ধ হয়, বাঙালি নেতারা কারাবন্দি হন এবং পূর্ব পাকিস্তানের স্বায়ত্তশাসনের দাবি দমনের মুখে পড়ে।', en:'General Ayub Khan imposes martial law; parties are banned and Bengali leaders jailed, suppressing demands for autonomy.'},
+  {date:'১৯৬৬', bn:'ছয় দফা: বঙ্গবন্ধু শেখ মুজিবুর রহমান লাহোরে বাঙালির মুক্তির সনদ ছয় দফা পেশ করেন — ফেডারেল শাসন, পূর্ব পাকিস্তানের পূর্ণ স্বায়ত্তশাসন, পৃথক মুদ্রা ও আর্থিক ক্ষমতা, এবং নিজস্ব প্রতিরক্ষা বাহিনীর দাবি ছিল এতে।', en:'Sheikh Mujibur Rahman presents the Six Points in Lahore: a federal system with full autonomy, separate currency and defence for East Pakistan.'},
+  {date:'১৯৬৯', bn:'গণঅভ্যুত্থান: ছাত্র-জনতার অভ্যুত্থানে আইয়ুব খানের পতন ঘটে, আগরতলা মামলা প্রত্যাহার হয় এবং বঙ্গবন্ধু মুক্তি পান। জনতা তাঁকে "বঙ্গবন্ধু" উপাধিতে ভূষিত করে।', en:'Mass uprising topples Ayub Khan; the Agartala case is withdrawn, Mujib is freed and honoured with the title Bangabandhu.'},
+  {date:'৭ ডিসেম্বর ১৯৭০', bn:'ঐতিহাসিক নির্বাচন: পাকিস্তানের প্রথম সাধারণ নির্বাচনে আওয়ামী লীগ জাতীয় পরিষদের ৩০০ আসনের মধ্যে ১৬০টি (পূর্ব পাকিস্তানের ১৬২টির মধ্যে ১৬০টি) জিতে নিরঙ্কুশ সংখ্যাগরিষ্ঠতা পায়। কিন্তু ক্ষমতা হস্তান্তরে টালবাহানা শুরু হয়।', en:'Awami League wins an absolute majority (160 of 300 National Assembly seats) in the first general election, but the transfer of power is stalled.'},
+  {date:'৭ মার্চ ১৯৭১', bn:'ঐতিহাসিক ভাষণ: ঢাকার রেসকোর্স ময়দানে (সোহরাওয়ার্দী উদ্যান) বঙ্গবন্ধু ঘোষণা করেন — "এবারের সংগ্রাম আমাদের মুক্তির সংগ্রাম, এবারের সংগ্রাম স্বাধীনতার সংগ্রাম।" ভাষণটি ইউনেস্কোর বিশ্ব প্রামাণ্য ঐতিহ্যের তালিকায় স্থান পেয়েছে।', en:'At Racecourse Maidan, Mujib declares: this struggle is for emancipation, this struggle is for independence. The speech is in the UNESCO Memory of the World register.'},
+  {date:'২৫ মার্চ ১৯৭১', bn:'অপারেশন সার্চলাইট: রাতে পাকিস্তানি সেনাবাহিনী ঢাকাসহ সারাদেশে নিরস্ত্র বাঙালির ওপর গণহত্যা শুরু করে। ঢাকা বিশ্ববিদ্যালয়, রাজারবাগ পুলিশ লাইন ও পিলখানা আক্রান্ত হয়; বঙ্গবন্ধুকে গ্রেপ্তার করে পশ্চিম পাকিস্তানে নেওয়া হয়।', en:'Operation Searchlight: the Pakistan Army launches a crackdown and mass killing across Dhaka and the country; Mujib is arrested and taken to West Pakistan.'},
+  {date:'২৬ মার্চ ১৯৭১', bn:'স্বাধীনতার ঘোষণা: গ্রেপ্তারের আগে বঙ্গবন্ধু বাংলাদেশের স্বাধীনতা ঘোষণা করেন। চট্টগ্রাম থেকে মেজর জিয়াউর রহমান বঙ্গবন্ধুর পক্ষে ঘোষণাপত্র পাঠ করেন। ২৬ মার্চ বাংলাদেশের স্বাধীনতা দিবস।', en:'Before his arrest, Mujib proclaims the independence of Bangladesh; Major Ziaur Rahman broadcasts the declaration on his behalf from Chattogram. 26 March is Independence Day.'},
+  {date:'১৭ এপ্রিল ১৯৭১', bn:'মুজিবনগর সরকার: মেহেরপুরের বৈদ্যনাথতলায় (মুজিবনগর) গণপ্রজাতন্ত্রী বাংলাদেশের অস্থায়ী সরকার শপথ নেয়। রাষ্ট্রপতি বঙ্গবন্ধু শেখ মুজিবুর রহমান, উপরাষ্ট্রপতি সৈয়দ নজরুল ইসলাম (ভারপ্রাপ্ত রাষ্ট্রপতি), প্রধানমন্ত্রী তাজউদ্দীন আহমদ এবং সেনাপ্রধান জেনারেল এম এ জি ওসমানী।', en:'The provisional Mujibnagar government is sworn in: Mujib as President, Syed Nazrul Islam as acting President, Tajuddin Ahmad as Prime Minister, General M. A. G. Osmani as commander-in-chief.'},
+  {date:'এপ্রিল–জুলাই ১৯৭১', bn:'মুক্তিবাহিনী ও সেক্টর গঠন: সারাদেশকে ১১টি সেক্টরে ভাগ করে সেক্টর কমান্ডার নিয়োগ দেওয়া হয়। নিয়মিত বাহিনী, গেরিলা যোদ্ধা, নৌ-কমান্ডো ও নারী মুক্তিযোদ্ধারা নয় মাস ধরে যুদ্ধ করেন (সেক্টরভিত্তিক বিবরণ নিচে)।', en:'The country is divided into 11 sectors under sector commanders; regular forces, guerrillas, naval commandos and women freedom fighters wage a nine-month war.'},
+  {date:'১৯৭১ (নয় মাস)', bn:'গণহত্যা: বাংলাদেশের সরকারি হিসাব অনুযায়ী মুক্তিযুদ্ধে প্রায় ৩০ লাখ মানুষ শহীদ হন এবং ২ লাখের বেশি নারী নির্যাতনের শিকার হন। গ্রাম-শহরে হত্যা, ধর্ষণ, অগ্নিসংযোগ ও লুটপাট চলে; অনেক গণকবর আজও তার সাক্ষী।', en:'Genocide: by the official Bangladesh count, about 3 million people were killed and more than 200,000 women were violated during the nine months.'},
+  {date:'১৯৭১', bn:'শরণার্থী সংকট: পাকিস্তানি বাহিনীর নির্যাতন থেকে বাঁচতে প্রায় ১ কোটি বাঙালি ভারতে আশ্রয় নেন। ভারত সরকার ও জনগণ শরণার্থী শিবিরে খাদ্য, আশ্রয় ও চিকিৎসার ব্যবস্থা করে এবং মুক্তিযোদ্ধাদের প্রশিক্ষণে সহায়তা দেয়।', en:'About 10 million Bengalis flee to India, where they receive shelter in refugee camps; India also helps train freedom fighters.'},
+  {date:'৩ ডিসেম্বর ১৯৭১', bn:'ভারত–পাকিস্তান যুদ্ধ: পাকিস্তান ভারতের বিমানঘাঁটিতে হামলা চালালে ভারত আনুষ্ঠানিকভাবে যুদ্ধে যোগ দেয়। বাংলাদেশ–ভারত যৌথ বাহিনী (মিত্রবাহিনী) গঠিত হয় এবং ঢাকার দিকে দ্রুত অগ্রসর হয়।', en:'Pakistan attacks Indian airfields; India formally enters the war and the Bangladesh–India joint forces advance rapidly on Dhaka.'},
+  {date:'৬–৭ ডিসেম্বর ১৯৭১', bn:'আন্তর্জাতিক স্বীকৃতি শুরু: ভারত ও ভুটান বাংলাদেশকে স্বাধীন রাষ্ট্র হিসেবে স্বীকৃতি দেয় — যুদ্ধ শেষ হওয়ার আগেই। পরের মাসগুলোতে বিশ্বের বহু দেশ স্বীকৃতি দেয়।', en:'India and Bhutan recognise Bangladesh as an independent state even before the war ends; many countries follow in the coming months.'},
+  {date:'১৪ ডিসেম্বর ১৯৭১', bn:'বুদ্ধিজীবী হত্যা: পরাজয় নিশ্চিত জেনে পাকিস্তানি বাহিনী ও তাদের সহযোগী আলবদর বাহিনী দেশের শ্রেষ্ঠ শিক্ষক, চিকিৎসক, সাংবাদিক, শিল্পী ও সাহিত্যিকদের ধরে নিয়ে হত্যা করে। দিনটি শহীদ বুদ্ধিজীবী দিবস।', en:'Facing defeat, Pakistani forces and their Al-Badr collaborators abduct and murder leading teachers, doctors, journalists and artists. Observed as Martyred Intellectuals Day.'},
+  {date:'১৬ ডিসেম্বর ১৯৭১', bn:'বিজয় দিবস: ঢাকার রেসকোর্স ময়দানে পাকিস্তানি বাহিনীর অধিনায়ক লে. জেনারেল এ এ কে নিয়াজী যৌথ বাহিনীর কাছে আত্মসমর্পণ করেন; প্রায় ৯৩ হাজার পাকিস্তানি সৈন্য যুদ্ধবন্দি হয়। জন্ম নেয় স্বাধীন সার্বভৌম বাংলাদেশ।', en:'Victory Day: Lt. Gen. A. A. K. Niazi surrenders to the joint forces in Dhaka; about 93,000 Pakistani troops become prisoners of war. Independent Bangladesh is born.'},
+  {date:'১০ জানুয়ারি ১৯৭২', bn:'বঙ্গবন্ধুর স্বদেশ প্রত্যাবর্তন: পাকিস্তানের কারাগার থেকে মুক্তি পেয়ে বঙ্গবন্ধু ঢাকায় ফেরেন। যুদ্ধবিধ্বস্ত দেশ পুনর্গঠন শুরু হয়; ১৯৭২ সালের ৪ নভেম্বর গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান গৃহীত হয়।', en:'Mujib returns home from prison in Pakistan; rebuilding begins and the Constitution of Bangladesh is adopted on 4 November 1972.'},
+  {date:'১৯৭৪', bn:'পূর্ণ আন্তর্জাতিক স্বীকৃতি: পাকিস্তান বাংলাদেশকে স্বীকৃতি দেয় (ফেব্রুয়ারি ১৯৭৪) এবং ১৭ সেপ্টেম্বর ১৯৭৪ বাংলাদেশ জাতিসংঘের সদস্যপদ লাভ করে।', en:'Pakistan recognises Bangladesh in February 1974, and Bangladesh joins the United Nations on 17 September 1974.'}
+];
+
+/* 11 sectors of the Mukti Bahini (commanders as appointed; where a
+   commander changed during the war, both names are listed). */
+const SECTORS = [
+  {n:1,  commander:'মেজর রফিকুল ইসলাম', commander_en:'Major Rafiqul Islam',
+   area:'চট্টগ্রাম, পার্বত্য চট্টগ্রাম ও নোয়াখালীর অংশ', area_en:'Chattogram, Chittagong Hill Tracts and part of Noakhali'},
+  {n:2,  commander:'মেজর খালেদ মোশাররফ, পরে মেজর এ টি এম হায়দার', commander_en:'Major Khaled Mosharraf, later Major A. T. M. Haider',
+   area:'ঢাকা, কুমিল্লা, নোয়াখালী ও ফরিদপুরের অংশ', area_en:'Dhaka, Cumilla, Noakhali and part of Faridpur'},
+  {n:3,  commander:'মেজর কে এম শফিউল্লাহ, পরে মেজর এ এন এম নুরুজ্জামান', commander_en:'Major K. M. Shafiullah, later Major A. N. M. Nuruzzaman',
+   area:'সিলেট, কিশোরগঞ্জ, ময়মনসিংহ ও ঢাকার অংশ', area_en:'Sylhet, Kishoreganj, and parts of Mymensingh and Dhaka'},
+  {n:4,  commander:'মেজর সি আর দত্ত', commander_en:'Major C. R. Dutta',
+   area:'সিলেট জেলা (উত্তর-পূর্বাঞ্চল)', area_en:'Sylhet district (north-eastern region)'},
+  {n:5,  commander:'মেজর মীর শওকত আলী', commander_en:'Major Mir Shawkat Ali',
+   area:'সিলেট ও সুনামগঞ্জের অংশ', area_en:'Parts of Sylhet and Sunamganj'},
+  {n:6,  commander:'উইং কমান্ডার এম খাদেমুল বাশার', commander_en:'Wing Commander M. Khademul Bashar',
+   area:'রংপুর ও দিনাজপুরের অংশ', area_en:'Rangpur and part of Dinajpur'},
+  {n:7,  commander:'মেজর কাজী নুরুজ্জামান', commander_en:'Major Kazi Nuruzzaman',
+   area:'রাজশাহী, পাবনা, বগুড়া ও দিনাজপুরের অংশ', area_en:'Rajshahi, Pabna, Bogura and part of Dinajpur'},
+  {n:8,  commander:'মেজর আবু ওসমান চৌধুরী, পরে মেজর এম এ মঞ্জুর', commander_en:'Major Abu Osman Chowdhury, later Major M. A. Manzur',
+   area:'কুষ্টিয়া, যশোর, খুলনা, বরিশাল ও ফরিদপুরের অংশ', area_en:'Kushtia, Jashore, Khulna, Barishal and part of Faridpur'},
+  {n:9,  commander:'মেজর এম এ জলিল', commander_en:'Major M. A. Jalil',
+   area:'বরিশাল, পটুয়াখালী ও খুলনার অংশ', area_en:'Barishal, Patuakhali and part of Khulna'},
+  {n:10, commander:'নৌ-কমান্ড (কোনো নির্দিষ্ট সেক্টর কমান্ডার ছিলেন না)', commander_en:'Naval command (no single sector commander)',
+   area:'উপকূল ও নদীবন্দরসমূহ — নৌ-কমান্ডোদের অপারেশন', area_en:'Coast and river ports — naval commando operations'},
+  {n:11, commander:'মেজর আবু তাহের, পরে স্কোয়াড্রন লিডার এম হামিদুল্লাহ খান', commander_en:'Major Abu Taher, later Squadron Leader M. Hamidullah Khan',
+   area:'ময়মনসিংহ ও টাঙ্গাইল', area_en:'Mymensingh and Tangail'}
+];
+
+/* Bir Shreshtho — the highest gallantry award; all seven were martyred. */
+const BIRSHRESHTHO = [
+  {name:'মোহাম্মদ রুহুল আমিন', name_en:'Mohammad Ruhul Amin', rank:'ইঞ্জিন রুম আর্টিফিসার, নৌবাহিনী', rank_en:'Engine Room Artificer, Navy',
+   detail:'১০ ডিসেম্বর ১৯৭১, খুলনার রূপসা নদীতে যুদ্ধজাহাজ পলাশে শহীদ হন।', detail_en:'Martyred on 10 December 1971 aboard the gunboat Palash on the Rupsha river, Khulna.'},
+  {name:'মহিউদ্দিন জাহাঙ্গীর', name_en:'Mohiuddin Jahangir', rank:'ক্যাপ্টেন, সেনাবাহিনী', rank_en:'Captain, Army',
+   detail:'১৪ ডিসেম্বর ১৯৭১, চাঁপাইনবাবগঞ্জ মুক্ত করতে গিয়ে শহীদ হন।', detail_en:'Martyred on 14 December 1971 while liberating Chapainawabganj.'},
+  {name:'মোস্তফা কামাল', name_en:'Mostafa Kamal', rank:'ল্যান্স নায়েক, সেনাবাহিনী', rank_en:'Lance Naik, Army',
+   detail:'১৮ এপ্রিল ১৯৭১, ব্রাহ্মণবাড়িয়ার দারুইন গ্রামে একা যুদ্ধ করে সহযোদ্ধাদের পশ্চাদপসরণের সুযোগ করে দিয়ে শহীদ হন।', detail_en:'Martyred on 18 April 1971 at Daruin, Brahmanbaria, holding off the enemy alone so his comrades could withdraw.'},
+  {name:'হামিদুর রহমান', name_en:'Hamidur Rahman', rank:'সিপাহি, সেনাবাহিনী', rank_en:'Sepoy, Army',
+   detail:'২৮ অক্টোবর ১৯৭১, সিলেট সীমান্তের ধলাইয়ে শত্রু বাংকার ধ্বংস করে শহীদ হন।', detail_en:'Martyred on 28 October 1971 at Dhalai on the Sylhet border after destroying an enemy bunker.'},
+  {name:'মুন্সি আবদুর রউফ', name_en:'Munshi Abdur Rouf', rank:'ল্যান্স নায়েক, ইপিআর', rank_en:'Lance Naik, EPR',
+   detail:'২০ এপ্রিল ১৯৭১, রাঙামাটির বুড়িঘাটে একা মেশিনগান চালিয়ে সহযোদ্ধাদের রক্ষা করে শহীদ হন।', detail_en:'Martyred on 20 April 1971 at Burighat, Rangamati, manning a machine gun alone to cover his comrades.'},
+  {name:'নূর মোহাম্মদ শেখ', name_en:'Nur Mohammad Sheikh', rank:'ল্যান্স নায়েক, ইপিআর', rank_en:'Lance Naik, EPR',
+   detail:'৫ সেপ্টেম্বর ১৯৭১, যশোরের গোয়ালহাটিতে আহত সহযোদ্ধাকে বাঁচাতে গিয়ে শহীদ হন।', detail_en:'Martyred on 5 September 1971 at Goalhati, Jashore, while saving a wounded comrade.'},
+  {name:'মতিউর রহমান', name_en:'Matiur Rahman', rank:'ফ্লাইট লেফটেন্যান্ট, বিমানবাহিনী', rank_en:'Flight Lieutenant, Air Force',
+   detail:'২০ আগস্ট ১৯৭১, করাচি থেকে যুদ্ধবিমান নিয়ে দেশে ফেরার চেষ্টায় শহীদ হন।', detail_en:'Martyred on 20 August 1971 while attempting to fly a fighter jet from Karachi to join the Liberation War.'}
+];
+
+/* ============================================================
+   2) BANGLADESH–INDIA RELATIONS — factual, balanced
+   type: 'cooperation' | 'dispute'
+   ============================================================ */
+const INDIA_REL = [
+  {topic:'১৯৭১: মুক্তিযুদ্ধে সহায়তা ও শরণার্থী', type:'cooperation',
+   bn:'মুক্তিযুদ্ধে ভারত প্রায় ১ কোটি বাঙালি শরণার্থীকে আশ্রয় দেয়, মুক্তিযোদ্ধাদের প্রশিক্ষণ ও অস্ত্রে সহায়তা করে এবং ৩ ডিসেম্বর ১৯৭১ আনুষ্ঠানিকভাবে যুদ্ধে যোগ দেয়। ৬ ডিসেম্বর ভারত বাংলাদেশকে স্বীকৃতি দেয়।',
+   en:'In 1971 India sheltered about 10 million refugees, helped train and arm freedom fighters, joined the war on 3 December and recognised Bangladesh on 6 December.'},
+  {topic:'১৯৭২: মৈত্রী চুক্তি', type:'cooperation',
+   bn:'১৯ মার্চ ১৯৭২ ঢাকায় বাংলাদেশ–ভারত ২৫ বছর মেয়াদি শান্তি, বন্ধুত্ব ও সহযোগিতা চুক্তি (মৈত্রী চুক্তি) স্বাক্ষরিত হয়। যুদ্ধের পর ভারতীয় সেনা ১৯৭২ সালের মার্চেই বাংলাদেশ ছেড়ে যায়।',
+   en:'The 25-year Treaty of Peace, Friendship and Cooperation was signed in Dhaka on 19 March 1972; Indian troops withdrew that same month.'},
+  {topic:'ফারাক্কা বাঁধ (১৯৭৫) ও এর প্রভাব', type:'dispute',
+   bn:'১৯৭৫ সালে গঙ্গায় ফারাক্কা বাঁধ চালু করে ভারত শুষ্ক মৌসুমে পানি প্রত্যাহার শুরু করে। বাংলাদেশের অভিযোগ, এতে গঙ্গার ভাটিতে পানিপ্রবাহ কমে লবণাক্ততা বেড়েছে এবং কৃষি, নৌচলাচল ও সুন্দরবনের পরিবেশ ক্ষতিগ্রস্ত হয়েছে।',
+   en:'India commissioned the Farakka Barrage on the Ganges in 1975 and began dry-season diversion; Bangladesh says reduced downstream flow raised salinity and harmed farming, navigation and the Sundarbans.'},
+  {topic:'১৯৯৬: গঙ্গা পানিবণ্টন চুক্তি', type:'cooperation',
+   bn:'১২ ডিসেম্বর ১৯৯৬ দুই দেশ ৩০ বছর মেয়াদি গঙ্গা পানিবণ্টন চুক্তি স্বাক্ষর করে, যাতে শুষ্ক মৌসুমে (১ জানুয়ারি–৩১ মে) ফারাক্কা পয়েন্টে পানিবণ্টনের ফর্মুলা ঠিক হয়। চুক্তির মেয়াদ শেষ হবে ২০২৬ সালে; নবায়ন নিয়ে আলোচনা চলমান বিষয়।',
+   en:'On 12 December 1996 the two countries signed a 30-year Ganges water-sharing treaty for the dry season; it runs to 2026, with renewal under discussion.'},
+  {topic:'তিস্তা পানিবণ্টন: অমীমাংসিত', type:'dispute',
+   bn:'তিস্তা নদীর পানিবণ্টন চুক্তি বহু বছর ধরে ঝুলে আছে। ২০১১ সালে চুক্তি স্বাক্ষরের কাছাকাছি গিয়েও পশ্চিমবঙ্গ সরকারের আপত্তিতে তা হয়নি। শুষ্ক মৌসুমে উত্তরবঙ্গের কৃষি ও সেচে পানির ঘাটতি বাংলাদেশের বড় উদ্বেগ।',
+   en:'A Teesta water-sharing deal has been pending for years; a near-agreement in 2011 stalled over objections from West Bengal. Dry-season shortages hurt irrigation in northern Bangladesh.'},
+  {topic:'সীমান্ত হত্যা (বিএসএফ)', type:'dispute',
+   bn:'বাংলাদেশ–ভারত সীমান্তে ভারতীয় সীমান্তরক্ষী বাহিনী (বিএসএফ)-এর গুলিতে বাংলাদেশি নাগরিক নিহতের ঘটনা দীর্ঘদিনের উদ্বেগ। মানবাধিকার সংস্থা অধিকারের প্রতিবেদন অনুযায়ী গত দুই দশকে শত শত বাংলাদেশি সীমান্তে নিহত হয়েছেন (সালভেদে সংখ্যা ভিন্ন)। দুই দেশের সরকার সীমান্ত হত্যা শূন্যে নামানোর অঙ্গীকার করেছে, তবে ঘটনা পুরোপুরি বন্ধ হয়নি।',
+   en:'Killings of Bangladeshi citizens by the Indian border force (BSF) are a long-standing concern; Odhikar reports document hundreds of deaths over two decades (figures vary by year). Both governments pledge zero border killings, but incidents have not fully stopped.'},
+  {topic:'ফেলানী হত্যা (২০১১)', type:'dispute',
+   bn:'৭ জানুয়ারি ২০১১ কুড়িগ্রাম সীমান্তে ১৫ বছর বয়সী ফেলানী খাতুন বিএসএফের গুলিতে নিহত হন; কাঁটাতারের বেড়ায় ঝুলন্ত তাঁর মরদেহের ছবি দেশে-বিদেশে আলোড়ন তোলে। অভিযুক্ত বিএসএফ সদস্য ভারতীয় আদালতে খালাস পান, যা বাংলাদেশে ব্যাপক অসন্তোষ সৃষ্টি করে।',
+   en:'On 7 January 2011, 15-year-old Felani Khatun was shot by the BSF at the Kurigram border; the image of her body on the barbed-wire fence drew wide attention, and the acquittal of the accused in India caused deep discontent in Bangladesh.'},
+  {topic:'টিপাইমুখ বাঁধ উদ্বেগ', type:'dispute',
+   bn:'ভারতের মণিপুরে বরাক নদীতে প্রস্তাবিত টিপাইমুখ বাঁধ নিয়ে বাংলাদেশে উদ্বেগ রয়েছে, কারণ বরাকের পানি সুরমা–কুশিয়ারা হয়ে হাওর অঞ্চলে আসে। প্রকল্পটি বহু বছর ধরে স্থগিত/অনির্মিত অবস্থায় আছে এবং দুই দেশ যৌথ সমীক্ষা নিয়ে আলোচনা করেছে।',
+   en:'The proposed Tipaimukh dam on the Barak river in Manipur worries Bangladesh, as the Barak feeds the Surma–Kushiyara and the haor wetlands; the project remains stalled and unbuilt.'},
+  {topic:'ছিটমহল সমাধান: স্থলসীমান্ত চুক্তি (২০১৫)', type:'cooperation',
+   bn:'১৯৭৪ সালের স্থলসীমান্ত চুক্তির প্রটোকল অনুমোদনের পর ৩১ জুলাই ২০১৫ মধ্যরাতে দুই দেশের ছিটমহল বিনিময় কার্যকর হয় — ভারতের ভেতরে থাকা ৫১টি বাংলাদেশি ছিটমহল ও বাংলাদেশের ভেতরে থাকা ১১১টি ভারতীয় ছিটমহল। হাজারো মানুষ নাগরিকত্ব ও রাষ্ট্রীয় সেবা পান।',
+   en:'On 31 July 2015 the enclave exchange under the Land Boundary Agreement took effect — 51 Bangladeshi enclaves in India and 111 Indian enclaves in Bangladesh — giving thousands of people citizenship and state services.'},
+  {topic:'৫৪টি যৌথ নদী', type:'cooperation',
+   bn:'বাংলাদেশ ও ভারতের মধ্যে ৫৪টি আন্তঃসীমান্ত নদী রয়েছে। যৌথ নদী কমিশন (১৯৭২ সাল থেকে) পানিবণ্টন, বন্যা সতর্কতা ও নদী ব্যবস্থাপনা নিয়ে কাজ করে; গঙ্গা ছাড়া বাকি নদীগুলোর বেশিরভাগেরই পানিবণ্টন চুক্তি এখনো হয়নি।',
+   en:'The two countries share 54 transboundary rivers; the Joint Rivers Commission (since 1972) handles water sharing and flood warnings, though most rivers besides the Ganges still lack sharing agreements.'},
+  {topic:'বাণিজ্য ঘাটতি', type:'dispute',
+   bn:'দুই দেশের বাণিজ্যে বাংলাদেশের বড় ঘাটতি রয়েছে — ভারত থেকে আমদানি বাংলাদেশের রপ্তানির তুলনায় কয়েক গুণ বেশি (সালভেদে পরিমাণ ওঠানামা করে)। শুল্ক ও অশুল্ক বাধা দূর করে বাংলাদেশি পণ্যের ভারতীয় বাজারে প্রবেশ সহজ করা ঢাকার দীর্ঘদিনের দাবি।',
+   en:'Bangladesh runs a large trade deficit with India, importing several times what it exports (amounts vary by year); easier market access for Bangladeshi goods is a long-standing demand.'},
+  {topic:'ট্রানজিট ও সংযোগ', type:'cooperation',
+   bn:'ভারতের উত্তর-পূর্বাঞ্চলে পণ্য পরিবহনে বাংলাদেশ ট্রানজিট/ট্রান্সশিপমেন্ট সুবিধা দিয়েছে — চট্টগ্রাম ও মোংলা বন্দর ব্যবহার, রেল ও সড়ক সংযোগ এবং নৌ-প্রটোকল রুট চালু রয়েছে। বিনিময়ে বাংলাদেশ নেপাল–ভুটানের সঙ্গে সংযোগসহ আঞ্চলিক সংযোগ বাড়ানোর চেষ্টা করছে।',
+   en:'Bangladesh provides transit and transshipment for the north-east of India — via Chattogram and Mongla ports, rail, road and river protocol routes — while seeking better regional links to Nepal and Bhutan.'},
+  {topic:'সাংস্কৃতিক ও ভাষাগত বন্ধন', type:'cooperation',
+   bn:'দুই দেশের মানুষের মধ্যে ভাষা, সাহিত্য ও সংস্কৃতির গভীর মিল রয়েছে — রবীন্দ্রনাথ ঠাকুর ও কাজী নজরুল ইসলাম দুই দেশেই সমানভাবে প্রিয়, দুই দেশের জাতীয় সংগীতই রবীন্দ্রনাথের রচনা। শিক্ষা, চিকিৎসা, পর্যটন ও চলচ্চিত্র-সংগীতে মানুষের যাতায়াত ও আদান-প্রদান ব্যাপক।',
+   en:'Deep cultural ties bind the two peoples: Tagore and Nazrul are cherished in both countries and both national anthems are by Tagore; travel for education, treatment and tourism is extensive.'}
+];
+
+/* ---------- Render helpers (return HTML strings) ---------- */
+function abEsc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+function renderWarHTML(){
+  return '<ol class="ab-timeline">' + WAR.map(function(w){
+    return '<li><span class="ab-date">' + abEsc(w.date) + '</span>' +
+      '<p class="ab-bn">' + abEsc(w.bn) + '</p>' +
+      '<p class="ab-en">' + abEsc(w.en) + '</p></li>';
+  }).join('') + '</ol>';
+}
+
+function renderSectorsHTML(){
+  return '<div class="ab-grid">' + SECTORS.map(function(s){
+    return '<div class="ab-card"><span class="ab-num">' + s.n + '</span>' +
+      '<h4>সেক্টর ' + s.n + ': ' + abEsc(s.commander) + '</h4>' +
+      '<p class="ab-bn">' + abEsc(s.area) + '</p>' +
+      '<p class="ab-en">Sector ' + s.n + ' — ' + abEsc(s.commander_en) + ' · ' + abEsc(s.area_en) + '</p></div>';
+  }).join('') + '</div>';
+}
+
+function renderBirShreshthoHTML(){
+  return '<div class="ab-grid">' + BIRSHRESHTHO.map(function(b){
+    return '<div class="ab-card"><h4>বীরশ্রেষ্ঠ ' + abEsc(b.name) + '</h4>' +
+      '<p class="ab-bn">' + abEsc(b.rank) + ' — ' + abEsc(b.detail) + '</p>' +
+      '<p class="ab-en">Bir Shreshtho ' + abEsc(b.name_en) + ', ' + abEsc(b.rank_en) + '. ' + abEsc(b.detail_en) + '</p></div>';
+  }).join('') + '</div>';
+}
+
+function renderIndiaHTML(){
+  return '<div class="ab-grid">' + INDIA_REL.map(function(r){
+    var label = r.type === 'cooperation' ? 'সহযোগিতা · Cooperation' : 'বিরোধ / উদ্বেগ · Dispute';
+    return '<div class="ab-card"><span class="ab-tag ab-tag-' + abEsc(r.type) + '">' + label + '</span>' +
+      '<h4>' + abEsc(r.topic) + '</h4>' +
+      '<p class="ab-bn">' + abEsc(r.bn) + '</p>' +
+      '<p class="ab-en">' + abEsc(r.en) + '</p></div>';
+  }).join('') + '</div>';
+}
+
+function renderWarSection(){
+  return '<section class="ab-history">' +
+    '<h2>মুক্তিযুদ্ধ: গভীর টাইমলাইন</h2>' +
+    '<p class="ab-sub">ভাষা আন্দোলন থেকে বিজয় ও আন্তর্জাতিক স্বীকৃতি পর্যন্ত · Liberation War timeline, 1948–1974</p>' +
+    renderWarHTML() +
+    '<h3>মুক্তিবাহিনীর ১১টি সেক্টর ও সেক্টর কমান্ডার</h3>' + renderSectorsHTML() +
+    '<h3>সাত বীরশ্রেষ্ঠ</h3>' + renderBirShreshthoHTML() +
+    '</section>';
+}
+
+function renderIndiaSection(){
+  return '<section class="ab-history">' +
+    '<h2>বাংলাদেশ–ভারত সম্পর্ক</h2>' +
+    '<p class="ab-sub">সহযোগিতা ও বিরোধ — তথ্যভিত্তিক ও ভারসাম্যপূর্ণ বিবরণ · Bangladesh–India relations: cooperation and disputes, factually stated</p>' +
+    renderIndiaHTML() +
+    '</section>';
+}
+
+/* Node export for validation/tests (ignored in the browser). */
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {WAR: WAR, SECTORS: SECTORS, BIRSHRESHTHO: BIRSHRESHTHO, INDIA_REL: INDIA_REL,
+    renderWarSection: renderWarSection, renderIndiaSection: renderIndiaSection};
+}
+
+// ===== v3 renderers =====
+function renderV3(){const bn=lang=='bn';
+ const totalUpa=Object.values(UPAZILAS).reduce((a,v)=>a+v.length,0);
+ $('expLead').textContent=bn?`এই ডেটাবেসে এখন ${totalUpa}টি উপজেলা/থানার নাম ও ${NOTABLE_UNIONS_VILLAGES.length}টি বিখ্যাত ইউনিয়ন/গ্রাম আছে। পূর্ণ ৪,৫৭১ ইউনিয়ন ও প্রায় ৮৭,০০০ গ্রামের তথ্য ধাপে ধাপে যোগ হচ্ছে।`:`${totalUpa} upazila/thana names and ${NOTABLE_UNIONS_VILLAGES.length} notable unions/villages so far; full database is being added in phases.`;
+ renderExplorer(); renderMapDots();
+ try{$('warMount').innerHTML=renderWarSection();}catch(e){}
+ try{$('indiaMount').innerHTML=renderIndiaSection();}catch(e){}
+}
+function renderExplorer(){const q=($('expQ').value||'').trim().toLowerCase();const bn=lang=='bn';let out=[];
+ for(const [dist,list] of Object.entries(UPAZILAS)){const d=DISTRICTS.find(x=>x.en==dist);
+  for(const u of list){if(!q||u.includes(q)||dist.toLowerCase().includes(q)||(d&&d.bn.includes(q)))out.push({t:u,s:(d?d.bn:dist)+' জেলা • উপজেলা/থানা',dist});}}
+ for(const v of NOTABLE_UNIONS_VILLAGES){if(!q||v.name.includes(q)||v.district.toLowerCase().includes(q))out.push({t:v.name,s:v.district+' • '+(v.type=='union'?'ইউনিয়ন':'গ্রাম')+' — '+v.note,dist:v.district});}
+ $('expGrid').innerHTML=out.slice(0,120).map(o=>`<div class="card"><h3><span class="emo">📍</span> ${o.t}</h3><p>${o.s}</p></div>`).join('')||'<p>—</p>';
+}
+function renderMapDots(){const svg=document.querySelector('.bd-map');if(!svg||svg.dataset.dots)return;svg.dataset.dots=1;
+ const NS='http://www.w3.org/2000/svg';
+ DISTRICT_COORDS.forEach(c=>{const i=DISTRICTS.findIndex(d=>d.en==c.en);
+  const dot=document.createElementNS(NS,'circle');dot.setAttribute('cx',c.x);dot.setAttribute('cy',c.y);dot.setAttribute('r',4);dot.setAttribute('class','district-dot');
+  dot.addEventListener('click',()=>{if(i>=0)openDist(i)});svg.appendChild(dot);
+  const tx=document.createElementNS(NS,'text');tx.setAttribute('x',c.x+7);tx.setAttribute('y',c.y+3);tx.setAttribute('class','district-label');tx.textContent=c.bn;svg.appendChild(tx);});
+ svg.querySelectorAll('.division').forEach(p=>p.addEventListener('click',()=>{const m={dhaka:'Dhaka',chattogram:'Chattogram',khulna:'Khulna',rajshahi:'Rajshahi',barishal:'Barishal',sylhet:'Sylhet',rangpur:'Rangpur',mymensingh:'Mymensingh'};selectDiv(m[p.dataset.div])}));
+}
+document.addEventListener('input',e=>{if(e.target.id=='expQ')renderExplorer()});
+addEventListener('scroll',()=>{const h=document.documentElement;$('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+addEventListener('pointermove',e=>{const g=$('cursorGlow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
+// hook into render
+const _render=render;render=function(){_render();renderV3()};
+renderV3();setTimeout(()=>{const i=document.getElementById('intro');if(i)i.remove()},1500);
 </script></body></html>
