@@ -136,7 +136,7 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
     .ab-tag-dispute{background:#3d1620;color:#ffb3bc}
   }
 </style></head><body><div id="progress"></div><div id="cursorGlow"></div><div id="intro"><div><div class="flag"></div><p style="text-align:center;margin-top:16px;font-weight:900">আমার বাংলাদেশ • Future 2030</p></div></div>
-<nav><div class="logo">🇧🇩 আমার <b>বাংলাদেশ</b></div><a href="#map" data-i="map"></a><a href="#districts" data-i="districts"></a><a href="#history" data-i="history"></a><a href="#culture" data-i="culture"></a><a href="#tour" data-i="tour"></a><a href="#numbers" data-i="numbers"></a><a href="#admin" data-i="admin"></a><a href="#education" data-i="education"></a><a href="#health" data-i="health"></a><a href="#transport" data-i="transport"></a><a href="#records" data-i="records"></a><a href="#explorer">🧭 থানা-গ্রাম</a><a href="#war">⚔️ মুক্তিযুদ্ধ</a><a href="#india">🤝 ভারত সম্পর্ক</a><a href="#guide" data-i="guide"></a><div class="sp"></div><button id="bnBtn" class="on">বাংলা</button><button id="enBtn">English</button></nav>
+<nav><div class="logo">🇧🇩 আমার <b>বাংলাদেশ</b></div><a href="#map" data-i="map"></a><a href="#districts" data-i="districts"></a><a href="#history" data-i="history"></a><a href="#culture" data-i="culture"></a><a href="#tour" data-i="tour"></a><a href="#numbers" data-i="numbers"></a><a href="#admin" data-i="admin"></a><a href="#education" data-i="education"></a><a href="#health" data-i="health"></a><a href="#transport" data-i="transport"></a><a href="#records" data-i="records"></a><a href="#explorer">🧭 থানা-গ্রাম</a><a href="#war">⚔️ মুক্তিযুদ্ধ</a><a href="#india">🤝 ভারত সম্পর্ক</a><a href="#database">🗄️ ডেটাবেস</a><a href="#guide" data-i="guide"></a><div class="sp"></div><button id="bnBtn" class="on">বাংলা</button><button id="enBtn">English</button></nav>
 
 <header class="hero"><canvas id="scene"></canvas><div class="in">
 <div class="flag"></div>
@@ -236,6 +236,12 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
 <section id="india" class="reveal"><h2>🤝 <span class="grad-anim">বাংলাদেশ–ভারত সম্পর্ক</span> ও বিরোধের ইতিহাস</h2>
 <p class="lead">সহযোগিতা ও বিরোধ — দুটোই তথ্যভিত্তিকভাবে। Cooperation and disputes, factually.</p>
 <div id="indiaMount"></div></section>
+<section id="database" class="reveal"><h2>🗄️ <span class="grad-anim">বাংলাদেশ ডেটাবেস</span></h2>
+<p class="lead">উন্মুক্ত ডেটা থেকে আসল তথ্য — ৮ বিভাগ, ৬৪ জেলা, ৪৯৪ উপজেলা, ৪,৫৪০ ইউনিয়ন, ৩,৫৯০ হাসপাতাল। Real open data, searchable below and in the explorer above.</p>
+<input type="search" id="hospQ" placeholder="🏥 হাসপাতাল খুঁজুন / Search hospitals…">
+<div class="grid explorer-results" id="hospGrid" style="margin-top:14px"></div>
+<div class="grid" id="dbCats" style="margin-top:16px"></div>
+<p class="note">ডেটা উৎস / Data source: <a class="ext" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database">salman-anik/bangladesh-biggest-public-database</a> (MIT; মূল সরকারি উৎসের কৃতিত্বসহ)।</p></section>
 <section id="guide" class="reveal"><h2 id="guideH"></h2><p class="lead" id="guideLead"></p>
 <div class="grid" id="ggrid"></div>
 <div class="card" style="margin-top:16px"><h3 id="phraseH"></h3><table id="phrases"></table></div>
@@ -243,7 +249,7 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
 </section>
 
 <footer><div style="font-size:22px;font-weight:900">আমার বাংলাদেশ • Amar Bangladesh</div>
-<p style="margin:8px 0">POWERED BY CYBER TEAM HELP</p><p>Developed by <b>MEHEBUB HASAN SHIMUL</b></p></footer>
+<p style="margin:8px 0">POWERED BY CYBER TEAM HELP</p><p>Developed by <b>MEHEBUB HASAN SHIMUL</b></p><p class="note">ডেটা কৃতিত্ব / Data attribution: <a class="ext" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database">Bangladesh Biggest Public Database — salman-anik</a> (MIT License)</p></footer>
 
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 
@@ -2196,12 +2202,22 @@ function renderV3(){const bn=lang=='bn';
  try{$('warMount').innerHTML=renderWarSection();}catch(e){}
  try{$('indiaMount').innerHTML=renderIndiaSection();}catch(e){}
 }
-function renderExplorer(){const q=($('expQ').value||'').trim().toLowerCase();const bn=lang=='bn';let out=[];
- for(const [dist,list] of Object.entries(UPAZILAS)){const d=DISTRICTS.find(x=>x.en==dist);
-  for(const u of list){if(!q||u.includes(q)||dist.toLowerCase().includes(q)||(d&&d.bn.includes(q)))out.push({t:u,s:(d?d.bn:dist)+' জেলা • উপজেলা/থানা',dist});}}
- for(const v of NOTABLE_UNIONS_VILLAGES){if(!q||v.name.includes(q)||v.district.toLowerCase().includes(q))out.push({t:v.name,s:v.district+' • '+(v.type=='union'?'ইউনিয়ন':'গ্রাম')+' — '+v.note,dist:v.district});}
+let GEO=null,HOSP=null;
+fetch('data/geo.json').then(r=>r.json()).then(g=>{GEO=g;renderExplorer();
+ $('expLead').textContent=lang=='bn'?`আসল উন্মুক্ত ডেটা: ${g.divisions.length} বিভাগ • ${g.districts.length} জেলা • ${g.upazilas.length} উপজেলা/থানা • ${g.unions.length.toLocaleString('bn-BD')} ইউনিয়ন — নাম লিখে খুঁজুন।`:`Real open data: ${g.divisions.length} divisions, ${g.districts.length} districts, ${g.upazilas.length} upazilas, ${g.unions.length} unions.`;}).catch(()=>{});
+function renderExplorer(){const q=($('expQ').value||'').trim().toLowerCase();let out=[];
+ if(GEO){const D=GEO.districts,U=GEO.upazilas,V=GEO.divisions;
+  GEO.unions.forEach(u=>{const up=U[u[2]],d=D[up[2]];if(!q||u[0].includes(q)||u[1].toLowerCase().includes(q)||up[0].includes(q)||d[0].includes(q))out.push({t:u[0]+' ইউনিয়ন',s:`${V[d[2]][0]} বিভাগ › ${d[0]} জেলা › ${up[0]} উপজেলা › ${u[0]} (${u[1]})`});});
+  if(q)U.forEach(u=>{const d=D[u[2]];if(u[0].includes(q)||u[1].toLowerCase().includes(q))out.unshift({t:u[0]+' উপজেলা',s:`${V[d[2]][0]} বিভাগ › ${d[0]} জেলা › ${u[0]} (${u[1]})`});});
+ }else{for(const [dist,list] of Object.entries(UPAZILAS))for(const u of list)if(!q||u.includes(q))out.push({t:u,s:dist+' জেলা • উপজেলা/থানা'});}
  $('expGrid').innerHTML=out.slice(0,120).map(o=>`<div class="card"><h3><span class="emo">📍</span> ${o.t}</h3><p>${o.s}</p></div>`).join('')||'<p>—</p>';
 }
+function renderHosp(){const q=($('hospQ').value||'').trim().toLowerCase();if(!HOSP){$('hospGrid').innerHTML='<p>লোড হচ্ছে…</p>';return;}
+ const out=HOSP.filter(h=>!q||h[0].includes(q)||h[1].toLowerCase().includes(q)||h[2].toLowerCase().includes(q)).slice(0,60);
+ $('hospGrid').innerHTML=out.map(h=>`<div class="card"><h3><span class="emo">🏥</span> ${h[0]}</h3><p>${h[1]}<br>${h[2]} • ${h[3]}${h[4]?' • '+h[4]+' শয্যা':''}${h[5]?'<br>📞 '+h[5]:''}</p></div>`).join('')||'<p>—</p>';}
+fetch('data/hospitals.json').then(r=>r.json()).then(d=>{HOSP=d.hospitals;renderHosp();}).catch(()=>{});
+(function(){const cats=[['🗺️ ভূগোল','geography','বিভাগ, জেলা, উপজেলা, ইউনিয়ন, পোস্টাল কোড, GeoJSON'],['🎓 শিক্ষা','education','স্কুল, কলেজ, মাদ্রাসা পরিসংখ্যান'],['🏥 স্বাস্থ্য','healthcare','৩,৫৯০ হাসপাতাল, ডাক্তার, ব্লাড ব্যাংক'],['✈️ পরিবহন','transport','বিমানবন্দর, ট্রেন, লঞ্চ, বাস রুট'],['🏛️ ঐতিহ্য','heritage','দর্শনীয় স্থান ও ল্যান্ডমার্ক'],['🌾 কৃষি','agriculture','ফসল ও কৃষি তথ্য'],['💰 অর্থনীতি','economy','অর্থনৈতিক সূচক'],['🏦 ব্যাংকিং','banking','ব্যাংক ও শাখা'],['⚖️ আইন','law','আইন ও বিধান'],['🌦️ জলবায়ু','climate','আবহাওয়া ও জলবায়ু'],['🐟 মৎস্য','fisheries','মাছ ও জলাশয়'],['🗳️ নির্বাচন','elections','নির্বাচনী তথ্য']];
+ const g=document.getElementById('dbCats');if(g)g.innerHTML=cats.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[2]}</p><p><a class="ext" target="_blank" rel="noopener" href="https://github.com/salman-anik/bangladesh-biggest-public-database/tree/main/${c[1]}">ডেটাসেট দেখুন ↗</a></p></div>`).join('');})();
 function renderMapDots(){const svg=document.querySelector('.bd-map');if(!svg||svg.dataset.dots)return;svg.dataset.dots=1;
  const NS='http://www.w3.org/2000/svg';
  DISTRICT_COORDS.forEach(c=>{const i=DISTRICTS.findIndex(d=>d.en==c.en);
@@ -2210,7 +2226,7 @@ function renderMapDots(){const svg=document.querySelector('.bd-map');if(!svg||sv
   const tx=document.createElementNS(NS,'text');tx.setAttribute('x',c.x+7);tx.setAttribute('y',c.y+3);tx.setAttribute('class','district-label');tx.textContent=c.bn;svg.appendChild(tx);});
  svg.querySelectorAll('.division').forEach(p=>p.addEventListener('click',()=>{const m={dhaka:'Dhaka',chattogram:'Chattogram',khulna:'Khulna',rajshahi:'Rajshahi',barishal:'Barishal',sylhet:'Sylhet',rangpur:'Rangpur',mymensingh:'Mymensingh'};selectDiv(m[p.dataset.div])}));
 }
-document.addEventListener('input',e=>{if(e.target.id=='expQ')renderExplorer()});
+document.addEventListener('input',e=>{if(e.target.id=='expQ')renderExplorer();if(e.target.id=='hospQ')renderHosp()});
 addEventListener('scroll',()=>{const h=document.documentElement;$('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 addEventListener('pointermove',e=>{const g=$('cursorGlow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
 // hook into render
