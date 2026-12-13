@@ -88,6 +88,31 @@ body:before{content:'';position:fixed;inset:-40%;z-index:-2;background:radial-gr
 .july-tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
 .july-card{position:relative}.july-card .dt{display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,#006a4e,#00a86b);color:#fff;font-weight:900;font-size:13px;margin-bottom:8px}
 .july-card p{opacity:.92}.july-note{margin-top:16px}
+
+/* ===== OSM 3D map ===== */
+.osm3d-head{font-size:clamp(28px,5vw,46px);font-weight:1000;line-height:1.15;background:linear-gradient(90deg,#34d399,#facc15,#f87171,#38bdf8,#a78bfa,#34d399);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:osmHue 7s linear infinite}
+@keyframes osmHue{to{background-position:300% 0}}
+.osm3d-shell{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 4px rgba(52,211,153,.08);background:#071a12}
+#osm3d{height:min(78svh,680px);min-height:460px;width:100%}
+.osm3d-bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:linear-gradient(90deg,rgba(0,106,78,.92),rgba(2,44,34,.94),rgba(127,29,29,.85));align-items:center}
+.osm3d-bar button,.osm3d-bar select{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.13);color:#fff;border-radius:999px;padding:9px 14px;font-weight:900;cursor:pointer;font-family:inherit}
+.osm3d-bar button.on{background:#facc15;color:#052e1b}
+.osm3d-bar select{max-width:190px}.osm3d-bar select option{color:#111}
+.osm3d-panel{position:absolute;z-index:5;left:14px;top:14px;max-width:290px;padding:14px 16px;border-radius:18px;color:#fff;background:rgba(3,25,17,.68);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);box-shadow:0 18px 50px rgba(0,0,0,.4);animation:osmFloat 5s ease-in-out infinite}
+@keyframes osmFloat{50%{transform:translateY(-7px)}}
+.osm3d-panel b{font-size:19px}.osm3d-panel p{margin:5px 0 0;font-size:14px;line-height:1.5;opacity:.92}
+.osm3d-legend{position:absolute;z-index:5;right:12px;bottom:34px;display:flex;flex-wrap:wrap;gap:5px;max-width:330px;justify-content:flex-end}
+.osm3d-legend span{font-size:11px;font-weight:900;color:#fff;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25)}
+.osm3d-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;box-shadow:0 0 9px currentColor}
+.osm-pin{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;cursor:pointer;box-shadow:0 0 0 4px rgba(255,255,255,.18),0 0 18px currentColor;animation:osmPulse 2.2s infinite}
+@keyframes osmPulse{50%{box-shadow:0 0 0 9px rgba(255,255,255,.05),0 0 26px currentColor}}
+.osm-tour{font-size:24px;cursor:pointer;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));animation:osmBob 2.4s ease-in-out infinite}
+@keyframes osmBob{50%{transform:translateY(-6px)}}
+.osm-pop{font-family:inherit;min-width:190px}.osm-pop img{width:100%;height:110px;object-fit:cover;border-radius:12px}.osm-pop h3{margin:7px 0 3px}.osm-pop p{margin:0;line-height:1.45}
+.maplibregl-popup-content{border-radius:16px!important;padding:12px!important}
+.osm3d-status{padding:12px 16px;font-weight:800;color:#d1fae5;background:#052e1b}
+@media(max-width:700px){#osm3d{height:68svh;min-height:430px}.osm3d-panel{max-width:225px;padding:10px 12px}.osm3d-panel p{display:none}.osm3d-legend{display:none}}
+@media(prefers-reduced-motion:reduce){.osm3d-head,.osm3d-panel,.osm-pin,.osm-tour{animation:none}}
 </style><style>
 /* Amar Bangladesh v3 map — tilt, glow border, division fills, river flow, pulsing pins, district dots */
 .bd-map-wrap{perspective:1100px;max-width:600px;margin:0 auto}
@@ -223,6 +248,26 @@ input[type=search]{position:sticky;top:66px;z-index:20;background:#0a2a1ef2;box-
 <div class="stat"><b data-count="700">0</b><span data-i="rivers"></span></div>
 </div></div></header>
 
+
+<section id="osm3dSec" class="reveal"><h2 class="osm3d-head">🌍 OpenStreetMap 3D বাংলাদেশ</h2>
+<p class="lead">আসল রাস্তা, নদী, শহর ও ভবনসহ ত্রিমাত্রিক মানচিত্র — ৬৪ জেলার রঙিন পিনে চাপ দিন, জেলা খুঁজুন, স্যাটেলাইটে উড়ে যান।</p>
+<div class="osm3d-shell" id="osm3dShell">
+<div class="osm3d-bar">
+<button data-osm-style="liberty" class="on">🎨 রঙিন</button>
+<button data-osm-style="bright">🛣️ রাস্তা</button>
+<button data-osm-style="satellite">🛰️ স্যাটেলাইট</button>
+<button id="osm3dToggle" class="on">🏙️ 3D</button>
+<button id="osmRotate">🔄 ঘূর্ণন</button>
+<button id="osmLocate">📍 আমার অবস্থান</button>
+<select id="osmDistrict" aria-label="জেলা খুঁজুন"><option value="">🔎 জেলা খুঁজুন…</option></select>
+<button id="osmFull">⛶ ফুলস্ক্রিন</button>
+<button id="osmSvgToggle">🗺️ অফলাইন মানচিত্র</button>
+</div>
+<div style="position:relative"><div id="osm3d" role="application" aria-label="OpenStreetMap 3D map of Bangladesh"></div>
+<div class="osm3d-panel"><b>🇧🇩 আমার বাংলাদেশ 3D</b><p>দুই আঙুলে ঘোরান ও জুম করুন। ঢাকায় জুম করলে 3D ভবন দেখা যাবে। ⭐ পিন = পর্যটন স্থান।</p></div>
+<div class="osm3d-legend" id="osmLegend"></div></div>
+<div class="osm3d-status" id="osmStatus">মানচিত্রের কাছে এলে লোড হবে…</div>
+</div></section>
 <section id="map" class="reveal"><h2 id="mapH"></h2><p class="lead" id="mapLead"></p>
 <div class="mapwrap"><div class="mapbox" id="bdmapbox"><div class="bd-map-wrap">
 <svg class="bd-map" viewBox="0 0 600 700" role="img" aria-label="Map of Bangladesh with 8 divisions, major rivers and tourist pins" xmlns="http://www.w3.org/2000/svg">
@@ -2571,6 +2616,83 @@ function load(){
 }
 var sec=document.getElementById('gallery'),dsec=document.getElementById('districts');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();io.disconnect()}})},{rootMargin:'600px'});io.observe(sec);if(dsec)io.observe(dsec);}else load();
+})();
+</script>
+
+<script>
+/* ===== OpenStreetMap 3D (MapLibre GL + OpenFreeMap) ===== */
+(function(){
+var DIVC={Dhaka:'#ef4444',Chattogram:'#f97316',Khulna:'#22c55e',Rajshahi:'#f59e0b',Barishal:'#06b6d4',Sylhet:'#84cc16',Rangpur:'#38bdf8',Mymensingh:'#a855f7'};
+var TOUR=[['কক্সবাজার',91.9738,21.4432],['সেন্ট মার্টিন',92.322,20.627],['সুন্দরবন',89.183,21.95],['সাজেক',92.293,23.382],['জাফলং',92.016,25.163],['শ্রীমঙ্গল',91.729,24.306],['কুয়াকাটা',90.117,21.817],['পাহাড়পুর',88.977,25.031],['বান্দরবান',92.218,22.195],['রাঙ্গামাটি',92.175,22.656],['পদ্মা সেতু',90.253,23.447],['লালবাগ কেল্লা',90.388,23.719]];
+var map=null,started=false,rotating=false,is3d=true,photos=null,markers=[];
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function status(t){var e=document.getElementById('osmStatus');if(e)e.textContent=t}
+function loadAssets(cb){
+ if(window.maplibregl)return cb();
+ var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(l);
+ var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js';
+ sc.onload=cb;sc.onerror=function(){var s2=document.createElement('script');s2.src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';s2.onload=cb;s2.onerror=function(){status('⚠️ ইন্টারনেট নেই — নিচের অফলাইন মানচিত্র ব্যবহার করুন।')};document.head.appendChild(s2)};
+ document.head.appendChild(sc);
+}
+function districtLL(c){return [88+(c.x-30)/540*4.7, 26.6-(c.y-20)/660*6]}
+function photoFor(en){if(!photos)return '';var p=photos.find(function(x){return x.c=='district'&&x.en.toLowerCase().indexOf(en.toLowerCase())==0});return p?p.t:''}
+function addMarkers(){
+ markers.forEach(function(m){m.remove()});markers=[];
+ DISTRICT_COORDS.forEach(function(c){
+  var d=DISTRICTS.find(function(x){return x.en==c.en})||{},col=DIVC[d.div]||'#34d399',ll=districtLL(c);
+  var el=document.createElement('div');el.className='osm-pin';el.style.background=col;el.style.color=col;el.title=c.bn;
+  var img=photoFor(c.en);
+  var pop=new maplibregl.Popup({offset:18,maxWidth:'270px'}).setHTML('<div class="osm-pop">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="">':'')+'<h3>'+esc(c.bn)+' • '+esc(c.en)+'</h3><p>'+esc(d.famous_bn||'')+'</p><p style="opacity:.7">'+esc((d.spots||[]).join(' • '))+'</p></div>');
+  var mk=new maplibregl.Marker({element:el}).setLngLat(ll).setPopup(pop).addTo(map);markers.push(mk);
+  el.addEventListener('click',function(){map.flyTo({center:ll,zoom:9.5,pitch:is3d?55:0,duration:2200})});
+ });
+ TOUR.forEach(function(t){
+  var el=document.createElement('div');el.className='osm-tour';el.textContent='⭐';el.title=t[0];
+  var mk=new maplibregl.Marker({element:el}).setLngLat([t[1],t[2]]).setPopup(new maplibregl.Popup({offset:16}).setHTML('<div class="osm-pop"><h3>⭐ '+esc(t[0])+'</h3><p>বাংলাদেশের দর্শনীয় স্থান</p></div>')).addTo(map);markers.push(mk);
+ });
+}
+function styleURL(name){
+ if(name=='satellite')return {version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,attribution:'Esri, Maxar, Earthstar Geographics'}},layers:[{id:'sat',type:'raster',source:'sat'}]};
+ return 'https://tiles.openfreemap.org/styles/'+name;
+}
+function ensure3D(){
+ if(!map||!map.getSource('openmaptiles'))return;
+ try{if(map.getLayer('building-3d'))map.setLayoutProperty('building-3d','visibility',is3d?'visible':'none');
+ else if(!map.getLayer('osm-buildings-3d'))map.addLayer({id:'osm-buildings-3d',source:'openmaptiles','source-layer':'building',type:'fill-extrusion',minzoom:13,paint:{'fill-extrusion-color':'#7dd3fc','fill-extrusion-height':['coalesce',['get','render_height'],12],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}});}catch(e){}
+}
+function init(){
+ if(started)return;started=true;status('🌍 3D মানচিত্র লোড হচ্ছে…');
+ loadAssets(function(){
+  map=new maplibregl.Map({container:'osm3d',style:styleURL('liberty'),center:[90.35,23.85],zoom:6.35,pitch:55,bearing:-12,antialias:true,attributionControl:{compact:true}});
+  map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+  map.addControl(new maplibregl.ScaleControl({unit:'metric'}));
+  map.on('load',function(){ensure3D();addMarkers();status('✅ OpenStreetMap 3D প্রস্তুত — পিনে চাপ দিন, ঢাকায় জুম করে 3D ভবন দেখুন। © OpenStreetMap contributors • OpenFreeMap')});
+  map.on('style.load',function(){ensure3D();if(markers.length)addMarkers()});
+  map.on('error',function(){status('⚠️ টাইল লোডে সমস্যা — ইন্টারনেট দেখে আবার চেষ্টা করুন, অথবা অফলাইন মানচিত্র খুলুন।')});
+  fetch('data/photos.json').then(function(r){return r.json()}).then(function(p){photos=p;if(map&&map.loaded())addMarkers()}).catch(function(){});
+ });
+}
+var sel=document.getElementById('osmDistrict');
+DISTRICT_COORDS.slice().sort(function(a,b){return a.bn.localeCompare(b.bn,'bn')}).forEach(function(c){var o=document.createElement('option');o.value=c.en;o.textContent=c.bn+' • '+c.en;sel.appendChild(o)});
+sel.addEventListener('change',function(){var c=DISTRICT_COORDS.find(function(x){return x.en==sel.value});if(c&&map)map.flyTo({center:districtLL(c),zoom:10,pitch:is3d?55:0,bearing:20,duration:2600})});
+document.getElementById('osmLegend').innerHTML=Object.keys(DIVC).map(function(k){return '<span style="color:'+DIVC[k]+'"><i style="background:'+DIVC[k]+'"></i><span style="color:#fff;padding:0;background:none;border:0">'+({Dhaka:'ঢাকা',Chattogram:'চট্টগ্রাম',Khulna:'খুলনা',Rajshahi:'রাজশাহী',Barishal:'বরিশাল',Sylhet:'সিলেট',Rangpur:'রংপুর',Mymensingh:'ময়মনসিংহ'}[k])+'</span></span>'}).join('');
+document.querySelectorAll('[data-osm-style]').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('[data-osm-style]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ if(map){map.setStyle(styleURL(b.dataset.osmStyle));status(b.dataset.osmStyle=='satellite'?'🛰️ স্যাটেলাইট দৃশ্য (Esri World Imagery)':'🎨 OpenStreetMap রঙিন দৃশ্য © OpenStreetMap contributors')}
+})});
+document.getElementById('osm3dToggle').addEventListener('click',function(){is3d=!is3d;this.classList.toggle('on',is3d);this.textContent=is3d?'🏙️ 3D':'🗺️ 2D';if(map){map.easeTo({pitch:is3d?55:0,bearing:is3d?-12:0,duration:1200});ensure3D()}});
+document.getElementById('osmRotate').addEventListener('click',function(){rotating=!rotating;this.classList.toggle('on',rotating);
+ (function spin(){if(!rotating||!map)return;map.rotateTo(map.getBearing()+8,{duration:900,easing:function(t){return t}});setTimeout(spin,950)})();});
+document.getElementById('osmLocate').addEventListener('click',function(){
+ if(!navigator.geolocation)return status('⚠️ এই ডিভাইসে অবস্থান পাওয়া যায় না।');
+ status('📍 অবস্থান খুঁজছি…');
+ navigator.geolocation.getCurrentPosition(function(pos){var ll=[pos.coords.longitude,pos.coords.latitude];
+  if(map){new maplibregl.Marker({color:'#f43f5e'}).setLngLat(ll).setPopup(new maplibregl.Popup().setText('আপনি এখানে')).addTo(map);map.flyTo({center:ll,zoom:13,pitch:is3d?55:0,duration:2400})}status('✅ আপনার অবস্থান দেখানো হয়েছে।')},
+  function(){status('⚠️ অবস্থানের অনুমতি পাওয়া যায়নি।')},{timeout:10000});
+});
+document.getElementById('osmFull').addEventListener('click',function(){var e=document.getElementById('osm3dShell');if(document.fullscreenElement)document.exitFullscreen();else if(e.requestFullscreen)e.requestFullscreen()});
+document.getElementById('osmSvgToggle').addEventListener('click',function(){document.getElementById('map').scrollIntoView({behavior:'smooth'})});
+var sec=document.getElementById('osm3dSec');new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();init()}},{rootMargin:'500px'}).observe(sec);function near(){var r=sec.getBoundingClientRect();if(r.top<innerHeight+500&&r.bottom>-500){removeEventListener('scroll',near);init()}}addEventListener('scroll',near,{passive:true});if(location.hash=='#osm3dSec'||location.hash=='#map')setTimeout(init,600);setTimeout(near,1200);
 })();
 </script>
 </body></html>
