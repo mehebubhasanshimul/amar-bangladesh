@@ -247,6 +247,60 @@ input[type=search]{position:sticky;top:66px;z-index:20;background:#0a2a1ef2;box-
 <div class="stat"><b data-count="495">0</b><span data-i="upazilas"></span></div>
 <div class="stat"><b data-count="700">0</b><span data-i="rivers"></span></div>
 </div></div></header>
+<section id="todayBD" class="reveal" aria-label="আজকের বাংলাদেশ" style="max-width:1100px;margin:22px auto 6px;padding:0 16px">
+<div style="background:linear-gradient(135deg,rgba(0,106,78,.92),rgba(0,80,60,.92));border:1px solid rgba(244,42,65,.55);border-radius:20px;padding:20px 18px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.28)">
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+<div style="min-width:240px;flex:1">
+<div style="font-size:13px;letter-spacing:.08em;opacity:.85;font-weight:800">🇧🇩 আজকের বাংলাদেশ • TODAY IN BANGLADESH</div>
+<div id="todayBDDate" style="font-size:26px;font-weight:900;margin:6px 0 4px">আজকের তারিখ লোড হচ্ছে…</div>
+<div id="todayBDMsg" style="font-size:16px;line-height:1.65;opacity:.96"></div>
+<div id="todayBDNext" style="font-size:14px;margin-top:8px;opacity:.9"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<a href="#history" style="background:#f42a41;color:#fff;text-decoration:none;font-weight:900;padding:12px 18px;border-radius:999px;text-align:center">📜 ইতিহাস পড়ুন</a>
+<button id="todayBDShare" type="button" style="background:#fff;color:#006a4e;border:0;font-weight:900;padding:12px 18px;border-radius:999px;cursor:pointer;font-size:15px">🔗 শেয়ার করুন</button>
+</div>
+</div>
+</div>
+</section>
+<script>
+(function(){
+var days=[
+{m:2,d:21,bn:"ভাষা শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস",msg:"১৯৫২ সালের এই দিনে বাংলা ভাষার জন্য প্রাণ দিয়েছিলেন ভাষা শহীদরা। শ্রদ্ধা সকল ভাষা শহীদের প্রতি।"},
+{m:3,d:26,bn:"স্বাধীনতা ও জাতীয় দিবস",msg:"১৯৭১ সালের এই দিনে বাংলাদেশের স্বাধীনতার ঘোষণা দেওয়া হয়।"},
+{m:4,d:14,bn:"পহেলা বৈশাখ — বাংলা নববর্ষ",msg:"নতুন বাংলা বছরকে স্বাগতম। শুভ নববর্ষ!"},
+{m:5,d:1,bn:"মে দিবস — আন্তর্জাতিক শ্রমিক দিবস",msg:"সকল শ্রমজীবী মানুষের প্রতি সম্মান ও শুভেচ্ছা।"},
+{m:12,d:16,bn:"মহান বিজয় দিবস",msg:"১৯৭১ সালের এই দিনে ঢাকায় পাকিস্তানি বাহিনী আত্মসমর্পণ করে — জন্ম নেয় স্বাধীন সার্বভৌম বাংলাদেশ। শ্রদ্ধা সকল মুক্তিযোদ্ধা ও শহীদের প্রতি।"}
+];
+var bnNum=function(n){return String(n).replace(/[0-9]/g,function(c){return "০১২৩৪৫৬৭৮৯"[+c]})};
+var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+try{document.getElementById("todayBDDate").textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);}catch(e){document.getElementById("todayBDDate").textContent=now.toDateString();}
+var todays=null,next=null;
+days.forEach(function(x){
+ var dt=new Date(now.getFullYear(),x.m-1,x.d);
+ if(dt.getTime()===today.getTime())todays=x;
+ var cand=dt<today?new Date(now.getFullYear()+1,x.m-1,x.d):dt;
+ if(!next||cand<next.dt)next={dt:cand,day:x};
+});
+var msgEl=document.getElementById("todayBDMsg"),nextEl=document.getElementById("todayBDNext");
+if(todays){
+ var yrs=now.getFullYear()-(todays.m===12?1971:todays.m===3?1971:todays.m===2?1952:0);
+ msgEl.innerHTML="<b>আজ "+todays.bn+"।</b> "+todays.msg+(yrs>0&&yrs<200?" ("+bnNum(yrs)+" বছর পূর্তি)":"");
+}else{
+ msgEl.textContent="আজ কোনো জাতীয় দিবস নয় — নিচে বাংলাদেশের মানচিত্র, ইতিহাস আর ৬৪ জেলার তথ্য ঘুরে দেখুন।";
+}
+if(next){
+ var diff=Math.round((next.dt-today)/86400000);
+ nextEl.textContent=diff===0?"":("পরের জাতীয় দিবস: "+next.day.bn+" — আর "+bnNum(diff)+" দিন বাকি।");
+}
+var shareText=(todays?("আজ "+todays.bn+"। "):"")+"আমার বাংলাদেশ — ইতিহাস, মানচিত্র আর ৬৪ জেলার তথ্য: https://amar-bangladesh-jet.vercel.app/";
+document.getElementById("todayBDShare").addEventListener("click",function(){
+ if(navigator.share){navigator.share({title:"আমার বাংলাদেশ",text:shareText,url:"https://amar-bangladesh-jet.vercel.app/"}).catch(function(){});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(shareText).then(function(){alert("শেয়ারের লেখা কপি হয়েছে — যেখানে খুশি পেস্ট করুন।")});}
+ else{prompt("কপি করুন:",shareText);}
+});
+})();
+</script>
 
 
 <section id="osm3dSec" class="reveal"><h2 class="osm3d-head">🌍 OpenStreetMap 3D বাংলাদেশ</h2>
